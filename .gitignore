@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Superseded drafts kept on disk but not in history
+_old-superseded/
+
+# Local tool output
+03-SRS/tools/__pycache__/
+02-Diagrams/tools/__pycache__/
+
+# OS cruft
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Windows console device phantom that MSYS can create
+CON

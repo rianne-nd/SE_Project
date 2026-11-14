@@ -1,0 +1,12 @@
+flowchart TD
+    S([Start]) --> A[Open the payment queue]
+    A --> B[Select a booking]
+    B --> C[View the amount due and the uploaded proof]
+    C --> D{Is the proof clear and correct?}
+    D -->|no| E[Mark the proof as rejected with a reason]
+    E --> E2[Record the rejection, the staff member, and the timestamp]
+    E2 --> F[Notify the customer to submit a new proof]
+    F --> G([End])
+    D -->|yes| H[Mark the payment as verified and update the payment status on the booking]
+    H --> I[Record the verifying staff member and the timestamp]
+    I --> G

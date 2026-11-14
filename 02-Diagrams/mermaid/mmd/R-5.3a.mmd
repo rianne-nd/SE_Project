@@ -1,0 +1,29 @@
+flowchart TD
+    S([Start]) --> A[Create a new booking request]
+    A --> B[Enter name]
+    B --> C[Enter email address]
+    C --> D[Enter contact number]
+    D --> E[Enter number of guests]
+    E --> F[Choose an activity]
+    F --> G[Choose a timeslot]
+    G --> H{Are there sufficient slots?}
+    H -->|no| I[Offer the next available timeslot or date]
+    I --> G
+    H -->|yes| J[Add the activity to the itinerary]
+    J --> K{Add another activity?}
+    K -->|yes| F
+    K -->|no| L[Review the itinerary]
+    L --> M[Display the total price and accepted payment methods]
+    M --> N{Confirm the booking request?}
+    N -->|no| O[Edit the booking details]
+    O --> L
+    N -->|yes| P[Press the submit button]
+    P --> Q{All required fields complete?}
+    Q -->|no| R[Name the missing field and what is needed]
+    R --> O
+    Q -->|yes| T[FORK]
+    T --> U[Send the acknowledgment email with the saved details and the estimated confirmation time]
+    T --> V[Save the booking as pending and upload it to Admin Booking Records]
+    U --> W[JOIN]
+    V --> W
+    W --> X([End])

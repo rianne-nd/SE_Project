@@ -1,0 +1,12 @@
+flowchart LR
+    C([Customer]) --- UC1([Login])
+    C --- UC2([Manage Services])
+    C --- UC3([Manage Booking])
+    C --- UC4([Manage Inquiries])
+    C --- UC5([Manage Payments])
+
+    A([Admin]) --- UC1
+    A --- UC2
+    A --- UC3
+    A --- UC4
+    A --- UC5

@@ -1,0 +1,32 @@
+flowchart TD
+    S([Start]) --> A[Open Manage Services]
+    A --> T{Which task?}
+    T -->|add| AD1[Enter the service details]
+    AD1 --> AD2[Set the price, inclusions, duration, and age suitability]
+    AD2 --> AD3[Assign the provider]
+    AD3 --> AD4[Save the service]
+    T -->|edit| ED1[Select an existing service]
+    ED1 --> ED2[Update the fields]
+    ED2 --> ED3[Save the service]
+    T -->|remove| RM1[Select the service]
+    RM1 --> RM2{Has existing bookings?}
+    RM2 -->|yes| RM3[Archive the service instead of deleting it]
+    RM2 -->|no| RM4[Delete the service]
+    T -->|view| VW1[Open the service list]
+    VW1 --> VW2[Filter the list by category]
+    T -->|set capacity| CP1[Choose the service, date, and time]
+    CP1 --> CP2[Set the slots and capacity for the date]
+    CP2 --> CP3{Did the provider report the slot full?}
+    CP3 -->|yes| CP4[Toggle the slot to full]
+    CP3 -->|no| CP5[Keep the slot available]
+    T -->|check availability| CK1[Choose the activity, date, time, and group size]
+    CK1 --> CK2[Display full, slots remaining, or a warning that the pax cannot fit]
+    AD4 --> U[Update the customer-facing catalog]
+    ED3 --> U
+    RM3 --> U
+    RM4 --> U
+    CP4 --> U
+    CP5 --> U
+    U --> Z([End])
+    VW2 --> Z
+    CK2 --> Z

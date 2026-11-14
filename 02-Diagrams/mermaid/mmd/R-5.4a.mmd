@@ -1,0 +1,21 @@
+flowchart TD
+    S([Start]) --> A[Open Manage Inquiries]
+    A --> B{What does the customer need?}
+    B -->|ask a question| C{Browse the FAQ first?}
+    C -->|yes| D[Read the FAQ entries]
+    D --> E{Is the question answered?}
+    E -->|yes| Z([End answered from the FAQ])
+    E -->|no| F[Fill in the inquiry form]
+    C -->|no| F
+    F --> G[Enter name]
+    G --> H[Enter email address or contact number]
+    H --> I[Enter the question]
+    I --> J[Submit the inquiry]
+    J --> K[Send an automatic acknowledgment with the expected reply time]
+    K --> L([End inquiry or rating recorded])
+    B -->|rate a completed experience| M[Select the completed booking]
+    M --> N[Give a rating]
+    N --> O[Upload a photo]
+    O --> P[Enter the date of the experience]
+    P --> Q[Submit the rating]
+    Q --> L

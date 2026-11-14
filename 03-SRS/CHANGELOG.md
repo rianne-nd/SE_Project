@@ -1,0 +1,261 @@
+# SRS Changelog
+
+**What this file is:** the dated history of the `03-SRS` area. It records changes to the canonical SRS, the R-5 blueprint, and the AI navigation layer.
+
+**Rule:** add an entry whenever a requirement, use case, entity, diagram trace, count, or generated index changes.
+
+---
+
+## 2026-11-15, sixth entry. All diagrams consolidated into one Mermaid file
+
+### One file to read every diagram
+
+`02-Diagrams/MERMAID-DIAGRAMS.md` now holds all eleven diagrams, R-3 plus the ten R-5 canvases, as Mermaid, with an index and every precondition and postcondition.
+
+**Why.** The Mermaid already existed but was split across eleven files two folders deep. A reader could not find it. The single file is the entry point.
+
+### Raw source added
+
+`02-Diagrams/mermaid/mmd/` holds the same eleven as plain `.mmd`, for pasting into mermaid.live when Obsidian is not available.
+
+### Connector tables
+
+Every file in `02-Diagrams/mermaid/` now carries a table of every connector, with the guard on each arrow. That table is the statement of what a diagram should contain, independent of how it happens to be routed.
+
+### Pointers added
+
+`README.md` at the project root gained a Diagrams section. `PROJECT-INDEX.md` lists the same paths.
+
+### Counts unchanged
+
+FR 45, NFR 30, UC 10, entities 17. The validator prints PASS.
+
+---
+
+## 2026-11-14, fifth entry. Connector routing rebuilt to match the team's style
+
+### The team sent their own drawio file, which settled the style
+
+`Activitydiagram_Grp4 - 3ITE_Login.drawio` uses `edgeStyle=orthogonalEdgeStyle`, `rounded=0`, `orthogonalLoop=1`, `endArrow=open`, Helvetica 11. The generator had used `curved=1` with a filled arrowhead. Both now match.
+
+### A correctness bug, not just a style bug
+
+A reader looking at the Login canvas saw the recover-password loop appear to leave **Click the login button**. It does not. Only one arrow enters that node, from Enter password. Three arrows enter Enter email address or username, from Start, from the `no` guard of Recover the password, and from Save the password as a salted hash. The curve was misleading.
+
+### Four routing defects found and fixed
+
+| Defect | Effect | Fix |
+|---|---|---|
+| Breadth-first layering | A node could sit in the same row as its own parent, so joining arrows were treated as loop-backs | Longest-path layering, with back edges detected by DFS first |
+| Same-row arrows misread as loop-backs | Long detours out to the margin and back | Same-row arrows get their own route below both shapes |
+| All lanes clamped to one line | Every branch of a five-way decision ran along one horizontal | Row spacing raised from 130 to 176, lane step reduced, so lanes fit |
+| Long drop down one column | The arrow ran along the spine, on top of other arrows | Such arrows step out to the side |
+
+### Measured result
+
+- 209 arrows in the source, 209 connectors in the output
+- 29 decisions, 29 rhombuses
+- Node overlaps: 0
+- Shared-segment overlaps: **4** of 209 connectors, down from 34
+- All 11 files parse as valid XML
+
+**Four remain** and are accepted. They are forward arrows that happen to share one column. Fixing them risks worse paths elsewhere.
+
+### Documentation
+
+Every file in `mermaid/` now carries a **connector table**, one row per arrow with its guard. That table is the definitive statement of what each diagram should contain, independent of how the drawing is routed.
+
+---
+
+## 2026-11-14, fourth entry. Decision shapes and connector routing corrected
+
+### Every yes or no branch is now a rhombus
+
+**The defect.** The parser read the Mermaid brace shape as a decision, then a second pass overwrote every node kind with a label-only check that could only return start, end, bar, or action. The result was that **all 29 decisions were drawn as rounded rectangles**.
+
+**The fix.** The second pass no longer discards the parsed shape. `detect_kind` now also treats a question label as a decision, so a decision survives even if the Mermaid used the wrong bracket.
+
+**Verified.** 29 decisions across the ten canvases, 29 rhombus shapes in the output, zero question labels left as pills.
+
+### Colour scheme, confirmed by the team
+
+Shape fill `#FFFFC0`, outline `#FF0000`, text black, connectors red, start and end states black fill with a red outline, white canvas.
+
+### Connectors no longer stack
+
+Orthogonal routing produced shared vertical and horizontal segments. The count of connectors drawn on top of one another went from 77 to 0 by switching to curved connectors, which cannot stack. Crossings remain, which is normal in a flowchart.
+
+### Related layout fixes
+
+- A stretched fork bar could run through a shape in the same row. It is now clamped to avoid neighbours.
+- Node overlaps: zero across all ten canvases.
+- All 11 files parse as valid XML.
+
+**Counts unchanged.** FR 45, NFR 30, UC 10, entities 17. The validator prints PASS.
+
+---
+
+## 2026-11-14, third entry. SRS figures generated
+
+### Figure R-3 and all ten R-5 canvases now exist as editable files
+
+**Generated.** `02-Diagrams/drawio/` holds 11 `.drawio` files. `02-Diagrams/svg/` holds the same 11 as SVG previews.
+
+**How.** `02-Diagrams/tools/build_r5.py` parses the Mermaid already in `R5-Steps-For-Aurora.md` and lays out each canvas. `build_r3.py` builds the use case diagram. `build_diagrams.py` holds the shared drawing code. No external dependency, no network.
+
+**Why generated rather than drawn.** The flows live in one place, the Mermaid in the R-5 blueprint. Generating from it means the diagram and the specification cannot drift apart.
+
+**What is on each canvas.** Title, precondition, postcondition, every node, every edge, every guard label.
+
+**What is not generated.** The PNG exports. draw.io has no offline exporter here. Open each `.drawio` and use File, Export as, PNG.
+
+**Counts are unchanged.** FR 45, NFR 30, UC 10, entities 17. The validator prints PASS.
+
+**Still open.** The SDD figures. The STP. The six open decisions.
+
+---
+
+## 2026-11-14, second entry. Actor decision applied
+
+### The team decided the owner and staff are one actor, named Admin, for now
+
+The decision reverses the earlier note in this changelog that retired Admin. It is deliberate and temporary. The owner and staff split returns in a later phase.
+
+**Why Admin rather than a new name.** The original use case and swimlane diagrams already used Admin. Reusing it means the existing PNGs stay close to valid, and the redraw work is smaller.
+
+**How the client's restriction survives.** The rule that only the owner manages the catalog, and the rule that payment records are restricted, move from the actor level to the **account level**. An Admin account carries an owner level or staff level flag, and FR-AC-04 is enforced on that flag. The diagrams show one actor. The permission check still uses two levels.
+
+**What changed.**
+
+| File | Change |
+|---|---|
+| `SRS.md` section 1.3 | Admin is the single back office actor. Owner and Staff are permission levels, not actors |
+| `SRS.md` section 2.1 | Interface context row now names Admin |
+| `SRS.md` section 2.2 | User classes table has Customer and Admin. The permission matrix has two columns. A note records that the owner only rules moved to the account level |
+| `SRS.md` section 5.1 | The change list now says Admin stays one actor. The five function rows name Customer and Admin. The text diagram has two actors |
+| `SRS.md` section 5.2 | All ten use case actor rows name Admin. UC-10 step 6 adds the slot lookup |
+| `SRS.md` section 3 | FR-AC-03, FR-AC-04, FR-SC-05, and FR-SC-06 name Admin. NFR-PRIV-03, NFR-PERF-02, and NFR-USA-01 name Admin |
+| `SRS.md` section 2.5 | AS-02 names Admin |
+| `SRS.md` section 5.3 | Canvas titles say Admin side |
+| `SRS.md` section 6.2 | `verified_by` and `assigned_to` name an Admin account |
+| `SRS.md` section 8.1 | Two conflicts marked resolved, and a new row records the decision |
+| `SRS.md` section 9 | Open decision 6 is closed. Six decisions remain |
+| `R5-Steps-For-Aurora.md` | All ten canvas titles and actor cells name Admin. Staff Booking Records renamed Admin Booking Records |
+| `02-Diagrams/Blueprint-SRS-Diagrams.md` | Figure R-3 has two actors. The five function table, canvas table, and checklist name Admin |
+| `02-Diagrams/Blueprint-SDD-Diagrams.md` | Swimlanes use Admin. The Services swimlane merges the owner and staff lanes |
+| `AGENTS.md` | Rule 5 reversed, gaps closed, do not do list updated |
+| `DECISIONS-NEEDED.md` | Decision 1 recorded as decided. Decisions 2 and 3 marked resolved |
+
+**Counts are unchanged.** FR 45, NFR 30, UC 10, entities 17. The validator prints PASS.
+
+**Still open.** Decision 4 on S9.5. The notification channel. The S4.1 meaning. Experiments 5, 6, and 7. Peak volume. The real business name.
+
+---
+
+## 2026-11-14
+
+### R-5 activity blueprint finished
+
+- Reviewed the full R-5 blueprint against the five main functions in SRS section 5.1.
+- Settled on ten canvases for five functions: R-5.1 Login, R-5.2a and R-5.2b Services, R-5.3a, R-5.3b, and R-5.3c Booking, R-5.4a and R-5.4b Inquiries, and R-5.5a and R-5.5b Payments.
+- Added Manage Payments, which had no diagram even though it is a main function.
+- Added R-5.3c for batch work and Coast Guard advisories.
+- Restored the staff search and sort step and the incomplete-bookings tab in R-5.3b.
+- Added the customer rating branch to R-5.4a.
+- Added the staff slot lookup to R-5.2b.
+- Added OTP resend and the failed-attempt log to R-5.1.
+- Split the reject path from the propose-slot path in Booking.
+- Added pax, price, payment methods, required-field checks, and saved details with the confirmation time to R-5.3a.
+- Added audit entries before notifications in the affected canvases.
+- Tightened the postconditions for Services, Booking batch, and Payments.
+- Corrected the bar misuse in the Services menu. A menu of choices is a decision, not parallel work.
+- Corrected actor names to Customer, Staff, and Owner. Retired Admin and Manage Login.
+- Added review findings, requirement traces, per-canvas narratives, an assignment table, fixes for the two existing PNGs, and a checklist.
+
+### SRS and project documents aligned
+
+- Updated `SRS.md` section 5.3 to point at the ten-canvas blueprint.
+- Rewrote `../02-Diagrams/Blueprint-SRS-Diagrams.md` as the current Figure R-3 and drawing-convention reference, with the ten-canvas map.
+- Updated `README.md`, `Ed-R5-Activity-Diagram-Brief.md`, `SRS-Reasoning-and-Guide.md`, `../02-Diagrams/README.md`, `../PROJECT-CHECKLIST.md`, `../PROJECT-INDEX.md`, `../PROJECT-MEMORY.md`, `../PROJECT-TIMELINE.md`, and `../00-Lessons/Diagram-Rules-From-Weekly-Notes.md`.
+- Removed stale R-5 references that described fewer canvases or the retired Admin role.
+
+### AI navigation layer added
+
+- Added `AGENTS.md`, the read order, invariants, gaps, and change protocol for an AI agent.
+- Added `SOURCES.md`, the source hierarchy, section-to-source map, and unresolved source conflicts.
+- Added `CHANGELOG.md`, this file.
+- Added `tools/build_srs_index.py`, the generator for the derived indexes.
+- Generated `SRS-MAP.md`, `REQUIREMENTS-INDEX.md`, `TRACEABILITY-MAP.md`, and `GLOSSARY.md` from `SRS.md`.
+- Updated `README.md` to link the AI suite and state the canonical-source rule.
+
+### Corrections
+
+- Corrected the non-functional requirement count from 26 to 30 in `README.md` and the project status files. `SRS.md` section 4 contains 30 NFR.
+- Fixed the generator so section 7.1 skips the table header and does not treat it as an evidence row.
+- Fixed the FR to canvas map so FR-BK-05 traces to both R-5.3a and R-5.3b.
+- Added FR-IQ-04 to the R-5.2a trace, matching the requirement trace in the blueprint.
+- Changed use case line ranges in the generated map to use the real heading end instead of a fixed offset.
+- Added a use case to canvas column and direct UC links to the generated map.
+- Removed unnumbered headings from the generated subsection table.
+- Corrected the generated open-decisions pointer.
+- Changed the generated glossary to read all data enums from SRS section 6.2. The earlier hardcoded payment status list was wrong.
+- Standardized the S9.5 wording across the timeline, memory, reasoning guide, STP notes, and generated intros. Three solutions are excluded. S9.5 is deferred, not deleted.
+
+### Diagram and SDD consistency review
+
+- Fixed the Owner association in `SRS.md` section 5.1 and the R-3 blueprint. Owner is not associated with Manage Inquiries.
+- Added the third redraw change for the existing use case PNG, removing the subfunction side notes.
+- Corrected the email dependency count. Six requirements depend on the notification channel, and five name email explicitly.
+- Mapped FR-UP-06 to UC-03 in `SRS.md` section 7.4, closing the last FR-to-use-case gap.
+- Recorded the FR-SC-05 and UC-10 actor conflict in `SRS.md` section 8.1, `AGENTS.md`, `SOURCES.md`, and the generated trace map.
+- Replaced the stale four-swimlane SDD blueprint with five swimlanes and one combined five-function detailed use case.
+- Removed Register Account from the detailed use case, because the SRS has no registration requirement.
+- Fixed the Manage Inquiries swimlane so the FAQ display precedes the read step, the FAQ choice is a diamond, and the dead-end path is removed.
+- Updated the SDD README, diagram README, project index, checklist, timeline, memory, AGENTS, SOURCES, and reasoning guide for the five-function SDD status.
+- Changed the generated canvas trace note from Drawn to Mapped and added a canvas status table.
+- Added FR-IQ-04 to the R-5.2a requirement list in `R5-Steps-For-Aurora.md` section 2, so the summary matches the canvas trace.
+- Moved FR-IQ-04 to the Manage Services row in `SRS.md` section 5.1, because UC-02 and R-5.2a carry it as a catalog presentation requirement.
+- Moved FR-SC-03 to the Manage Booking row in `SRS.md` section 5.1, because UC-03 and R-5.3a carry it as the booking sequence.
+- Listed FR-SC-07 in both the Manage Services and Manage Booking rows, because the derived count is displayed in one and changed by the other.
+- Corrected the SRS section 5.3 note to point to `R5-Steps-For-Aurora.md` section 11 for the four Booking additions.
+- Extended the generated `SRS-MAP.md` to include the four unnumbered subsections, so the five-function table, the ASCII actor map, the SDD handover list, and the branch list are directly addressable.
+
+### Decision brief
+
+- Added `DECISIONS-NEEDED.md` with the four design-blocking decisions: Owner and Staff, the capacity toggle, the staff slot lookup, and S9.5.
+- Updated the handoff to put the four decisions before the SRS figures and to add a decision-gate subsection.
+
+### Transfer preparation
+
+- Added `03-SRS/tools/validate_docs.py`, a reusable check for punctuation, links, Mermaid blocks, and counts.
+- Added `HANDOFF-TO-NEXT-HARNESS.md` at the project root for the harness transfer.
+- Updated `AGENTS.md` and `03-SRS/README.md` to list the validator.
+
+### Validation
+
+- Counts: 45 functional requirements, 30 non-functional requirements, 10 use cases, 17 entities, 5 main functions, 10 activity canvases.
+- Functional priority split: 19 Must, 23 Should, 3 Could.
+- Excluded or deferred: S5.1, S4.2, S13.2, and S9.5. S9.5 is deferred, not deleted.
+- Pending experiments: 5, 6, and 7.
+- Open decisions: 7.
+- The ten Mermaid blocks in `R5-Steps-For-Aurora.md`, the five in `../02-Diagrams/Blueprint-SDD-Diagrams.md`, and the one in `../02-Diagrams/Blueprint-SRS-Diagrams.md` are bracket-balanced.
+- The edited Markdown files contain no em dash, en dash, or semicolon.
+
+---
+
+## Baseline
+
+The SRS reached version 1.0 before this changelog existed. The baseline has 9 sections, 45 functional requirements, 30 non-functional requirements, 10 use case descriptions, and 17 entities. The baseline date is not recorded in the files.
+
+Older project notes said 26 non-functional requirements. That figure was stale. The canonical count is 30, and the generated indexes now read it directly from `SRS.md`.
+
+---
+
+## How to add an entry
+
+1. Put the newest date first, in `YYYY-MM-DD` form.
+2. Group the entry under a short heading.
+3. Say what changed and which files were touched.
+4. State any count change.
+5. Note any validation performed.
+6. Do not rewrite older entries. Add a correction entry if an earlier statement was wrong.

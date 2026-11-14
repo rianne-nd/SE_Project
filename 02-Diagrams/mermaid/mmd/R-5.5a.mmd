@@ -1,0 +1,14 @@
+flowchart TD
+    S([Start]) --> A[Open the confirmation email with the payment methods and the upload link]
+    A --> B[Open the confirmed booking]
+    B --> C[Open the payment section]
+    C --> D[View the price breakdown, total, and accepted payment methods]
+    D --> E[Pay outside the system by bank transfer, GCash, or cash]
+    E --> F[Upload the proof of payment as an image or PDF]
+    F --> G{Is the file type and size accepted?}
+    G -->|no| H[Display the accepted formats and the reason]
+    H --> F
+    G -->|yes| I[Submit the proof of payment]
+    I --> J[Store the file privately against the booking]
+    J --> K[Display Waiting for verification]
+    K --> L([End waiting for staff verification])

@@ -1,0 +1,24 @@
+flowchart TD
+    S([Start]) --> A[Open Admin Booking Records]
+    A --> B[Search or sort the record by name, date, or pax]
+    B --> C[Select a booking record]
+    C --> D[Review the booking request]
+    D --> E{All required details present?}
+    E -->|no| F[Mark the booking as incomplete and highlight the missing fields]
+    F --> G[List it on the incomplete-bookings tab, oldest waiting first]
+    G --> H[Contact the customer for the missing details]
+    H --> I[Update the booking record]
+    I --> I2[Show the updated indicator on the record]
+    I2 --> E
+    E -->|yes| J[Contact the provider to confirm capacity]
+    J --> K{Did the provider confirm?}
+    K -->|no| L{Can another slot be offered?}
+    L -->|yes| L1[Propose another slot to the customer]
+    L -->|no| L2[Reject the booking]
+    K -->|yes| M[Approve the booking]
+    M --> N[Set the status to confirmed]
+    L1 --> P[Record the decision, the staff member, and the time in the same transaction as the status change]
+    L2 --> P
+    N --> P
+    P --> O[Send the email with the outcome and the next step]
+    O --> Q([End])

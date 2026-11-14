@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="3162" viewBox="0 0 880 3162">
+<rect width="880" height="3162" fill="#ffffff"/>
+<text x="40" y="45" fill="#000000" font-family="Segoe UI,Arial" font-size="19" font-weight="bold">Login</text>
+<text x="40" y="75" fill="#000000" font-family="Segoe UI,Arial" font-size="12">Precondition. The user is on the login page and has an existing account.</text>
+<text x="40" y="3132" fill="#000000" font-family="Segoe UI,Arial" font-size="12">Postcondition. The user has an authenticated session with access to the dashboard for their role. Failed attempts are logged.</text>
+<path d="M 158.0 196 L 158.0 210 L 245.0 210 L 245.0 336" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 245.0 392 L 245.0 406 L 245.0 406 L 245.0 512" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 245.0 568 L 245.0 582 L 245.0 582 L 245.0 688" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 245.0 744 L 245.0 758 L 245.0 758 L 245.0 864" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 237.0 960 L 237.0 974 L 245.0 974 L 245.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="227.0" y="955" width="28" height="16" fill="#ffffff"/>
+<text x="241.0" y="967" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">no</text>
+<path d="M 245.0 1096 L 245.0 1110 L 245.0 1110 L 245.0 1216" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 245.0 1272 L 245.0 1286 L 245.0 1286 L 245.0 1392" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 237.0 1488 L 237.0 1510 L 728 1510 L 728 364.0 L 350 364.0" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="253.0" y="1492" width="28" height="16" fill="#ffffff"/>
+<text x="267.0" y="1504" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">no</text>
+<path d="M 253.0 1488 L 253.0 1502 L 245.0 1502 L 245.0 1568" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="235.0" y="1483" width="28" height="16" fill="#ffffff"/>
+<text x="249.0" y="1495" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">yes</text>
+<path d="M 245.0 1624 L 245.0 1638 L 245.0 1638 L 245.0 1744" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 245.0 1800 L 245.0 1814 L 245.0 1814 L 245.0 1920" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 245.0 1976 L 245.0 1990 L 245.0 1990 L 245.0 2096" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 245.0 2152 L 245.0 2166 L 245.0 2166 L 245.0 2272" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 237.0 2368 L 237.0 2382 L 245.0 2382 L 245.0 2448" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="227.0" y="2363" width="28" height="16" fill="#ffffff"/>
+<text x="241.0" y="2375" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">no</text>
+<path d="M 237.0 2544 L 237.0 2566 L 756 2566 L 756 1772.0 L 350 1772.0" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="253.0" y="2548" width="28" height="16" fill="#ffffff"/>
+<text x="267.0" y="2560" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">yes</text>
+<path d="M 253.0 2544 L 253.0 2575 L 784 2575 L 784 2124.0 L 350 2124.0" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="269.0" y="2557" width="28" height="16" fill="#ffffff"/>
+<text x="283.0" y="2569" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">no</text>
+<path d="M 253.0 2368 L 253.0 2392 L 545.0 2392 L 545.0 2448" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="385.0" y="2373" width="28" height="16" fill="#ffffff"/>
+<text x="399.0" y="2385" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">yes</text>
+<path d="M 545.0 2504 L 545.0 2518 L 245.0 2518 L 245.0 2624" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 245.0 2680 L 245.0 2694 L 245.0 2694 L 245.0 2800" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 237.0 2896 L 237.0 2910 L 245.0 2910 L 245.0 2976" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="227.0" y="2891" width="28" height="16" fill="#ffffff"/>
+<text x="241.0" y="2903" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">no</text>
+<path d="M 245.0 3032 L 245.0 3054 L 812 3054 L 812 2476.0 L 650 2476.0" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 253.0 2896 L 253.0 2920 L 545.0 2920 L 545.0 2976" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="385.0" y="2901" width="28" height="16" fill="#ffffff"/>
+<text x="399.0" y="2913" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">yes</text>
+<path d="M 545.0 3032 L 545.0 3054 L 840 3054 L 840 378.56 L 350 378.56" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 253.0 960 L 253.0 984 L 545.0 984 L 545.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="385.0" y="965" width="28" height="16" fill="#ffffff"/>
+<text x="399.0" y="977" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">yes</text>
+<path d="M 545.0 1096 L 545.0 1120 L 458.0 1120 L 458.0 1216" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<circle cx="158.0" cy="178.0" r="18.0" fill="#000000" stroke="#ff0000" stroke-width="2"/>
+<rect x="140" y="336" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="361.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Enter email address or</text>
+<text x="245.0" y="373.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">username</text>
+<rect x="140" y="512" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="543.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Enter password</text>
+<rect x="140" y="688" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="719.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Click the login button</text>
+<polygon points="245.0,864 350,912.0 245.0,960 140,912.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
+<text x="245.0" y="915.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Credentials valid?</text>
+<rect x="140" y="1040" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="1065.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Display Invalid</text>
+<text x="245.0" y="1077.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">credentials</text>
+<rect x="140" y="1216" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="1247.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Log the failed attempt</text>
+<polygon points="245.0,1392 350,1440.0 245.0,1488 140,1440.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
+<text x="245.0" y="1443.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Recover the password?</text>
+<rect x="140" y="1568" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="1593.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Enter the registered email</text>
+<text x="245.0" y="1605.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">address</text>
+<rect x="140" y="1744" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="1769.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Generate a one-time</text>
+<text x="245.0" y="1781.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">passcode</text>
+<rect x="140" y="1920" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="1951.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Send the passcode by email</text>
+<rect x="140" y="2096" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="2121.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Enter the one-time</text>
+<text x="245.0" y="2133.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">passcode</text>
+<polygon points="245.0,2272 350,2320.0 245.0,2368 140,2320.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
+<text x="245.0" y="2317.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Passcode correct and not</text>
+<text x="245.0" y="2329.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">expired?</text>
+<polygon points="245.0,2448 350,2496.0 245.0,2544 140,2496.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
+<text x="245.0" y="2499.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Resend the passcode?</text>
+<rect x="440" y="2448" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="545.0" y="2479.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Enter a new password</text>
+<rect x="140" y="2624" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="2655.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Confirm the new password</text>
+<polygon points="245.0,2800 350,2848.0 245.0,2896 140,2848.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
+<text x="245.0" y="2845.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Passwords match and meet</text>
+<text x="245.0" y="2857.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">the rules?</text>
+<rect x="140" y="2976" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="3001.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Display the password rule</text>
+<text x="245.0" y="3013.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">that failed</text>
+<rect x="440" y="2976" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="545.0" y="3001.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Save the password as a</text>
+<text x="545.0" y="3013.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">salted hash</text>
+<rect x="440" y="1040" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="545.0" y="1065.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Load the dashboard for the</text>
+<text x="545.0" y="1077.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">user role</text>
+<circle cx="458.0" cy="1234.0" r="18.0" fill="#000000" stroke="#ff0000" stroke-width="2"/>
+<circle cx="458.0" cy="1234.0" r="23.0" fill="none" stroke="#ff0000" stroke-width="2"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff0000"/></marker></defs>
+</svg>

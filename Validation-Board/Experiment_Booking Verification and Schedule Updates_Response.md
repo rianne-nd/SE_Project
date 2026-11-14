@@ -1,0 +1,199 @@
+# Survey Responses: Booking Verification and Schedule Updates
+
+## Response 1
+- **Timestamp:** 10/7/2026 22:38:13
+- **What is your role?** Owner
+- **Do you agree to participate...** I agree to participate
+- **Email address (optional):** jaydanielmsualog@gmail.com
+- **Which sources do you normally use to verify booking details?** Physical board, Paper booking list, form, or notebook, Calendar, Customer chats or messages
+- **How many different sources do you usually check to verify one booking?** 2
+- **How often do you switch between physical and digital records when verifying bookings?** Often
+- **Which types of records did you check during the activity?** Both physical and digital records
+- **How difficult was it to locate the booking information you needed?** 1
+- **How often did you need to check another source to confirm booking details?** Often
+- **How often were all required booking details available in the first source you checked?** Often
+- **What difficulties, if any, did you encounter?** Finding missing or incomplete details
+- **How did checking multiple sources affect the time needed to verify bookings?** Made verification slightly faster
+- **Which part of booking verification took the most time during the activity?** Reading and checking booking details
+- **How often do customers request schedule changes, reschedules, or updates to their booking details?** Rarely
+- **Which communication channels or apps do you monitor to recieve booking updates from customers?** Messenger / WhatsApp / Viber, Social Media DMs (Instagram/Facebook), Phone Call / SMS
+- **How many digital applications or windows do you usually keep open at the same time to process a single schedule update?** 4 or more apps
+- **When you recieve a schedule change or new booking update in a chat, roughly how long does it take you to manually copy or log those changes into your main booking record?** 5 - 10 minutes
+- **What causes delays when transferring schedule updates to the main booking record?** Having to message the customer back to clarify incomplete details
+- **How often do schedule updates get missed or delayed due to manual entry accross multiple platforms?** Rarely
+- **When many bookings must be cancelled or moved at once, who usually decides and announces the change?** Coast Guard advisory
+- **How often has this happened in the past year?** 4 or more times
+- **Roughly how many bookings are usually affected at once?** More than 10
+- **Approximately how long does it take to coordinate all affected bookings?** 1 to 3 hours
+- **What must be done for the affected bookings?** Find each booking's details, Message each guest
+- **When moving a booking, how easy was it to find that booking's original details?** Fairly easy
+- **Which part took the longest?** Processing refunds
+- **Which of these makes this situation hardest?** Processing refunds 
+- **What, if anything, was difficult about verifying the booking records?** Sometimes it takes time to check the physical booking board and calendar, especially when we have many bookings on the same day.
+- **What, if anything, could make booking verification easier or faster?** A digital system where we can easily search and update booking details would make verification faster and easier.
+- **Do you have any additional comments or feedbacks?** Our current system works, but having a digital booking system would help us become more organized and reduce mistakes.
+
+## Response 2
+- **Timestamp:** 10/7/2026 23:06:28
+- **What is your role?** Staff
+- **Do you agree to participate...** I agree to participate
+- **Email address (optional):** 
+- **Which sources do you normally use to verify booking details?** Physical board, Paper booking list, form, or notebook, Calendar, Customer chats or messages
+- **How many different sources do you usually check to verify one booking?** 4 or more
+- **How often do you switch between physical and digital records when verifying bookings?** Rarely
+- **Which types of records did you check during the activity?** Both physical and digital records
+- **How difficult was it to locate the booking information you needed?** 1
+- **How often did you need to check another source to confirm booking details?** Always
+- **How often were all required booking details available in the first source you checked?** Always
+- **What difficulties, if any, did you encounter?** Finding missing or incomplete details, Finding messages in chats
+- **How did checking multiple sources affect the time needed to verify bookings?** Made verification much faster
+- **Which part of booking verification took the most time during the activity?** Resolving missing or conflicting information
+- **How often do customers request schedule changes, reschedules, or updates to their booking details?** Rarely
+- **Which communication channels or apps do you monitor to recieve booking updates from customers?** Messenger / WhatsApp / Viber, Social Media DMs (Instagram/Facebook), Phone Call / SMS
+- **How many digital applications or windows do you usually keep open at the same time to process a single schedule update?** 4 or more apps
+- **When you recieve a schedule change or new booking update in a chat, roughly how long does it take you to manually copy or log those changes into your main booking record?** Under 5 minutes
+- **What causes delays when transferring schedule updates to the main booking record?** Having to message the customer back to clarify incomplete details
+- **How often do schedule updates get missed or delayed due to manual entry accross multiple platforms?** Rarely
+- **When many bookings must be cancelled or moved at once, who usually decides and announces the change?** Coast Guard advisory
+- **How often has this happened in the past year?** 4 or more times
+- **Roughly how many bookings are usually affected at once?** More than 10
+- **Approximately how long does it take to coordinate all affected bookings?** 30 minutes to 1 hour
+- **What must be done for the affected bookings?** Find each booking's details, Message each guest
+- **When moving a booking, how easy was it to find that booking's original details?** Very easy, all in one place
+- **Which part took the longest?** Finding each booking's details
+- **Which of these makes this situation hardest?** Everything is manageable and we can handle it.
+- **What, if anything, was difficult about verifying the booking records?** Minsan mahirap mag-verify lalo na kapag maraming bookings, kasi handwritten pa yung ibang records and kailangan isa-isahin sa physical board.
+- **What, if anything, could make booking verification easier or faster?** Mas magiging mabilis and convenient kung may digital booking system na madaling ma-search yung guest name, date, and number of pax.
+- **Do you have any additional comments or feedbacks?** malaking tulong kung magkakaroon ng simple and organized digital system para mas madaling ma-manage yung bookings and mabawasan yung possible mistakes.
+
+## Response 3
+- **Timestamp:** 10/13/2026 7:10:55
+- **What is your role?** Owner
+- **Do you agree to participate...** I agree to participate
+- **Email address (optional):** 
+- **Which sources do you normally use to verify booking details?** Paper booking list, form, or notebook, Customer chats or messages
+- **How many different sources do you usually check to verify one booking?** 2
+- **How often do you switch between physical and digital records when verifying bookings?** Always
+- **Which types of records did you check during the activity?** Both physical and digital records
+- **How difficult was it to locate the booking information you needed?** 1
+- **How often did you need to check another source to confirm booking details?** Always
+- **How often were all required booking details available in the first source you checked?** Always
+- **What difficulties, if any, did you encounter?** No difficulties encountered
+- **How did checking multiple sources affect the time needed to verify bookings?** Made verification slightly slower
+- **Which part of booking verification took the most time during the activity?** Reading and checking booking details
+- **How often do customers request schedule changes, reschedules, or updates to their booking details?** Rarely
+- **Which communication channels or apps do you monitor to recieve booking updates from customers?** Messenger / WhatsApp / Viber
+- **How many digital applications or windows do you usually keep open at the same time to process a single schedule update?** 2
+- **When you recieve a schedule change or new booking update in a chat, roughly how long does it take you to manually copy or log those changes into your main booking record?** 5 - 10 minutes
+- **What causes delays when transferring schedule updates to the main booking record?** Having to message the customer back to clarify incomplete details
+- **How often do schedule updates get missed or delayed due to manual entry accross multiple platforms?** Never
+- **When many bookings must be cancelled or moved at once, who usually decides and announces the change?** Coast Guard advisory
+- **How often has this happened in the past year?** 4 or more times
+- **Roughly how many bookings are usually affected at once?** 6 to 10
+- **Approximately how long does it take to coordinate all affected bookings?** Under 30 minutes
+- **What must be done for the affected bookings?** Message each guest
+- **When moving a booking, how easy was it to find that booking's original details?** Very easy, all in one place
+- **Which part took the longest?** Informing guests
+- **Which of these makes this situation hardest?** Time limit
+- **What, if anything, was difficult about verifying the booking records?** No difficulty.
+- **What, if anything, could make booking verification easier or faster?** Nothing.
+- **Do you have any additional comments or feedbacks?** Nothing.
+
+## Response 4
+- **Timestamp:** 10/13/2026 9:44:29
+- **What is your role?** Owner
+- **Do you agree to participate...** I agree to participate
+- **Email address (optional):** 
+- **Which sources do you normally use to verify booking details?** Paper booking list, form, or notebook, Customer chats or messages
+- **How many different sources do you usually check to verify one booking?** 2
+- **How often do you switch between physical and digital records when verifying bookings?** Always
+- **Which types of records did you check during the activity?** Both physical and digital records
+- **How difficult was it to locate the booking information you needed?** 1
+- **How often did you need to check another source to confirm booking details?** Always
+- **How often were all required booking details available in the first source you checked?** Always
+- **What difficulties, if any, did you encounter?** No difficulties encountered
+- **How did checking multiple sources affect the time needed to verify bookings?** Made verification slightly slower
+- **Which part of booking verification took the most time during the activity?** Reading and checking booking details
+- **How often do customers request schedule changes, reschedules, or updates to their booking details?** Rarely
+- **Which communication channels or apps do you monitor to recieve booking updates from customers?** Messenger / WhatsApp / Viber
+- **How many digital applications or windows do you usually keep open at the same time to process a single schedule update?** 2
+- **When you recieve a schedule change or new booking update in a chat, roughly how long does it take you to manually copy or log those changes into your main booking record?** 5 - 10 minutes
+- **What causes delays when transferring schedule updates to the main booking record?** Having to message the customer back to clarify incomplete details
+- **How often do schedule updates get missed or delayed due to manual entry accross multiple platforms?** Rarely
+- **When many bookings must be cancelled or moved at once, who usually decides and announces the change?** Coast Guard advisory
+- **How often has this happened in the past year?** 4 or more times
+- **Roughly how many bookings are usually affected at once?** 6 to 10
+- **Approximately how long does it take to coordinate all affected bookings?** Under 30 minutes
+- **What must be done for the affected bookings?** Message each guest
+- **When moving a booking, how easy was it to find that booking's original details?** Very easy, all in one place
+- **Which part took the longest?** Informing guests
+- **Which of these makes this situation hardest?** Rearranging records
+- **What, if anything, was difficult about verifying the booking records?** No difficulties.
+- **What, if anything, could make booking verification easier or faster?** No difficulties.
+- **Do you have any additional comments or feedbacks?** None.
+
+## Response 5
+- **Timestamp:** 10/13/2026 15:36:42
+- **What is your role?** Staff
+- **Do you agree to participate...** I agree to participate
+- **Email address (optional):** 
+- **Which sources do you normally use to verify booking details?** Physical board, Paper booking list, form, or notebook, Customer chats or messages
+- **How many different sources do you usually check to verify one booking?** 2
+- **How often do you switch between physical and digital records when verifying bookings?** Always
+- **Which types of records did you check during the activity?** Both physical and digital records
+- **How difficult was it to locate the booking information you needed?** 1
+- **How often did you need to check another source to confirm booking details?** Always
+- **How often were all required booking details available in the first source you checked?** Always
+- **What difficulties, if any, did you encounter?** No difficulties encountered
+- **How did checking multiple sources affect the time needed to verify bookings?** Made verification slightly slower
+- **Which part of booking verification took the most time during the activity?** Reading and checking booking details
+- **How often do customers request schedule changes, reschedules, or updates to their booking details?** Rarely
+- **Which communication channels or apps do you monitor to recieve booking updates from customers?** Messenger / WhatsApp / Viber
+- **How many digital applications or windows do you usually keep open at the same time to process a single schedule update?** 2
+- **When you recieve a schedule change or new booking update in a chat, roughly how long does it take you to manually copy or log those changes into your main booking record?** 5 - 10 minutes
+- **What causes delays when transferring schedule updates to the main booking record?** Having to message the customer back to clarify incomplete details
+- **How often do schedule updates get missed or delayed due to manual entry accross multiple platforms?** Never
+- **When many bookings must be cancelled or moved at once, who usually decides and announces the change?** Coast Guard advisory
+- **How often has this happened in the past year?** 4 or more times
+- **Roughly how many bookings are usually affected at once?** 6 to 10
+- **Approximately how long does it take to coordinate all affected bookings?** Under 30 minutes
+- **What must be done for the affected bookings?** Message each guest
+- **When moving a booking, how easy was it to find that booking's original details?** Very easy, all in one place
+- **Which part took the longest?** Informing guests
+- **Which of these makes this situation hardest?** So far kaya naman po
+- **What, if anything, was difficult about verifying the booking records?** No difficulty at all
+- **What, if anything, could make booking verification easier or faster?** None
+- **Do you have any additional comments or feedbacks?** None
+
+## Response 6
+- **Timestamp:** 10/13/2026 16:19:54
+- **What is your role?** Staff
+- **Do you agree to participate...** I agree to participate
+- **Email address (optional):** 
+- **Which sources do you normally use to verify booking details?** Paper booking list, form, or notebook, Customer chats or messages
+- **How many different sources do you usually check to verify one booking?** 2
+- **How often do you switch between physical and digital records when verifying bookings?** Always
+- **Which types of records did you check during the activity?** Both physical and digital records
+- **How difficult was it to locate the booking information you needed?** 1
+- **How often did you need to check another source to confirm booking details?** Always
+- **How often were all required booking details available in the first source you checked?** Always
+- **What difficulties, if any, did you encounter?** No difficulties encountered
+- **How did checking multiple sources affect the time needed to verify bookings?** Made verification slightly slower
+- **Which part of booking verification took the most time during the activity?** Reading and checking booking details
+- **How often do customers request schedule changes, reschedules, or updates to their booking details?** Rarely
+- **Which communication channels or apps do you monitor to recieve booking updates from customers?** Messenger / WhatsApp / Viber
+- **How many digital applications or windows do you usually keep open at the same time to process a single schedule update?** 2
+- **When you recieve a schedule change or new booking update in a chat, roughly how long does it take you to manually copy or log those changes into your main booking record?** 5 - 10 minutes
+- **What causes delays when transferring schedule updates to the main booking record?** Having to message the customer back to clarify incomplete details
+- **How often do schedule updates get missed or delayed due to manual entry accross multiple platforms?** Never
+- **When many bookings must be cancelled or moved at once, who usually decides and announces the change?** Coast Guard advisory
+- **How often has this happened in the past year?** 4 or more times
+- **Roughly how many bookings are usually affected at once?** 6 to 10
+- **Approximately how long does it take to coordinate all affected bookings?** Under 30 minutes
+- **What must be done for the affected bookings?** Message each guest
+- **When moving a booking, how easy was it to find that booking's original details?** Very easy, all in one place
+- **Which part took the longest?** Informing guests
+- **Which of these makes this situation hardest?** Managable naman po
+- **What, if anything, was difficult about verifying the booking records?** Kaya naman po
+- **What, if anything, could make booking verification easier or faster?** It depends sa booking po
+- **Do you have any additional comments or feedbacks?** Wala naman po

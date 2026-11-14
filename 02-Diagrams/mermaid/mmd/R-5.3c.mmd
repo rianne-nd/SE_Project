@@ -1,0 +1,27 @@
+flowchart TD
+    S([Start]) --> A[Open the booking list]
+    A --> B{What is the trigger?}
+    B -->|schedule change| C[Select the bookings with checkboxes]
+    C --> D[Choose the new date or status]
+    D --> E[Show the affected bookings before saving]
+    E --> F{Confirm the change?}
+    F -->|no| G([End without changes])
+    F -->|yes| H[Apply the change to all selected bookings]
+    H --> J[Record the change and the actor]
+    J --> I[Email every affected guest]
+    I --> K([End])
+    B -->|Coast Guard advisory| L[Open the advisory section]
+    L --> M[Select the water activities and the date range from the advisory]
+    M --> N[List every affected booking as one grouped view, marking transfers and hotel nights separately]
+    N --> O{Are any bookings affected?}
+    O -->|no| P[Display that no bookings are affected]
+    P --> K
+    O -->|yes| Q[Choose the action for each booking, reschedule, refund, or cancel]
+    Q --> R{Does every booking take the same action?}
+    R -->|no| S2[Resolve the exceptions one at a time]
+    S2 --> T[Apply the action to the selected bookings]
+    R -->|yes| T
+    T --> V[Set the refund status where a refund applies]
+    V --> W[Record the change and the actor]
+    W --> U[Email each affected guest]
+    U --> K

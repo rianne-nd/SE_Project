@@ -1,0 +1,26 @@
+flowchart TD
+    S([Start]) --> A[Enter email address or username]
+    A --> B[Enter password]
+    B --> C[Click the login button]
+    C --> D{Credentials valid?}
+    D -->|no| E[Display Invalid credentials]
+    E --> F[Log the failed attempt]
+    F --> G{Recover the password?}
+    G -->|no| A
+    G -->|yes| H[Enter the registered email address]
+    H --> I[Generate a one-time passcode]
+    I --> J[Send the passcode by email]
+    J --> K[Enter the one-time passcode]
+    K --> L{Passcode correct and not expired?}
+    L -->|no| M{Resend the passcode?}
+    M -->|yes| I
+    M -->|no| K
+    L -->|yes| N[Enter a new password]
+    N --> O[Confirm the new password]
+    O --> P{Passwords match and meet the rules?}
+    P -->|no| Q[Display the password rule that failed]
+    Q --> N
+    P -->|yes| R[Save the password as a salted hash]
+    R --> A
+    D -->|yes| T[Load the dashboard for the user role]
+    T --> U([End])

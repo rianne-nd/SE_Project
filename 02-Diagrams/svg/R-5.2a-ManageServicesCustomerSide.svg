@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="786" height="2614" viewBox="0 0 786 2614">
+<rect width="786" height="2614" fill="#ffffff"/>
+<text x="40" y="45" fill="#000000" font-family="Segoe UI,Arial" font-size="19" font-weight="bold">Manage Services | Customer Side</text>
+<text x="40" y="75" fill="#000000" font-family="Segoe UI,Arial" font-size="12">Precondition. None. Browsing the catalog does not require an account.</text>
+<text x="40" y="2584" fill="#000000" font-family="Segoe UI,Arial" font-size="12">Postcondition. The customer has selected an available slot and moved into Manage Booking, or has left the catalog without choosing.</text>
+<path d="M 158.0 196 L 158.0 210 L 245.0 210 L 245.0 336" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 245.0 392 L 245.0 406 L 245.0 406 L 245.0 512" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 245.0 568 L 245.0 582 L 245.0 582 L 245.0 688" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 237.0 784 L 237.0 798 L 245.0 798 L 245.0 864" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="227.0" y="779" width="28" height="16" fill="#ffffff"/>
+<text x="241.0" y="791" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">yes</text>
+<path d="M 245.0 920 L 245.0 934 L 245.0 934 L 245.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 245.0 1096 L 245.0 1110 L 245.0 1110 L 245.0 1216" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 350 736.0 L 418 736.0 L 418 1244.0 L 350 1244.0" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="398.0" y="978.0" width="28" height="16" fill="#ffffff"/>
+<text x="412" y="990.0" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">no</text>
+<path d="M 245.0 1272 L 245.0 1286 L 245.0 1286 L 245.0 1392" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 245.0 1448 L 245.0 1462 L 245.0 1462 L 245.0 1568" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 245.0 1624 L 245.0 1638 L 245.0 1638 L 245.0 1744" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 245.0 1800 L 245.0 1814 L 245.0 1814 L 245.0 1920" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 237.0 2016 L 237.0 2030 L 245.0 2030 L 245.0 2096" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="227.0" y="2011" width="28" height="16" fill="#ffffff"/>
+<text x="241.0" y="2023" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">yes</text>
+<path d="M 245.0 2152 L 245.0 2166 L 245.0 2166 L 245.0 2272" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 237.0 2368 L 237.0 2390 L 728 2390 L 728 540.0 L 350 540.0" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="253.0" y="2372" width="28" height="16" fill="#ffffff"/>
+<text x="267.0" y="2384" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">yes</text>
+<path d="M 253.0 2368 L 253.0 2382 L 158.0 2382 L 158.0 2448" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="191.5" y="2363" width="28" height="16" fill="#ffffff"/>
+<text x="205.5" y="2375" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">no</text>
+<path d="M 253.0 2016 L 253.0 2040 L 545.0 2040 L 545.0 2096" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="385.0" y="2021" width="28" height="16" fill="#ffffff"/>
+<text x="399.0" y="2033" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">no</text>
+<path d="M 545.0 2152 L 545.0 2176 L 545.0 2176 L 545.0 2272" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 545.0 2328 L 545.0 2342 L 458.0 2342 L 458.0 2448" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<circle cx="158.0" cy="178.0" r="18.0" fill="#000000" stroke="#ff0000" stroke-width="2"/>
+<rect x="140" y="336" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="367.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Open the service catalog</text>
+<rect x="140" y="512" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="537.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Browse services by</text>
+<text x="245.0" y="549.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">category</text>
+<polygon points="245.0,688 350,736.0 245.0,784 140,736.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
+<text x="245.0" y="739.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Filter the catalog?</text>
+<rect x="140" y="864" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="883.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Enter a budget range,</text>
+<text x="245.0" y="895.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">duration, or age</text>
+<text x="245.0" y="907.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">preference</text>
+<rect x="140" y="1040" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="1071.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Show the matching services</text>
+<rect x="140" y="1216" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="1247.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Open a service</text>
+<rect x="140" y="1392" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="1411.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Read the description,</text>
+<text x="245.0" y="1423.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">inclusions, duration,</text>
+<text x="245.0" y="1435.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">price, and payment methods</text>
+<rect x="140" y="1568" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="1599.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Choose a preferred date</text>
+<rect x="140" y="1744" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="1769.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">View the availability</text>
+<text x="245.0" y="1781.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">badge for that date</text>
+<polygon points="245.0,1920 350,1968.0 245.0,2016 140,1968.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
+<text x="245.0" y="1971.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Is the slot full?</text>
+<rect x="140" y="2096" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="245.0" y="2121.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Display Fully Booked for</text>
+<text x="245.0" y="2133.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">that date</text>
+<polygon points="245.0,2272 350,2320.0 245.0,2368 140,2320.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
+<text x="245.0" y="2317.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Look at another service</text>
+<text x="245.0" y="2329.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">or date?</text>
+<circle cx="158.0" cy="2466.0" r="18.0" fill="#000000" stroke="#ff0000" stroke-width="2"/>
+<circle cx="158.0" cy="2466.0" r="23.0" fill="none" stroke="#ff0000" stroke-width="2"/>
+<rect x="440" y="2096" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="545.0" y="2127.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Select the slot</text>
+<rect x="440" y="2272" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="545.0" y="2297.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Continue to Manage</text>
+<text x="545.0" y="2309.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Booking, customer side</text>
+<circle cx="458.0" cy="2466.0" r="18.0" fill="#000000" stroke="#ff0000" stroke-width="2"/>
+<circle cx="458.0" cy="2466.0" r="23.0" fill="none" stroke="#ff0000" stroke-width="2"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff0000"/></marker></defs>
+</svg>

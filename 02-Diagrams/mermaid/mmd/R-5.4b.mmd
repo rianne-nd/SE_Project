@@ -1,0 +1,15 @@
+flowchart TD
+    S([Start]) --> A[Open the inquiry queue]
+    A --> B[Select an inquiry]
+    B --> C[Review the question]
+    C --> D{Can staff answer now?}
+    D -->|no| E[Gather the details from the provider]
+    E --> F[Add the details to the inquiry]
+    F --> D
+    D -->|yes| G[Reply to the customer]
+    G --> H{Does this become a booking?}
+    H -->|yes| I[Convert the inquiry into a booking request]
+    I --> J[Continue to Manage Booking, admin side]
+    J --> K([End])
+    H -->|no| L[Close the inquiry]
+    L --> K

@@ -1,0 +1,460 @@
+# PROJECT INDEX
+
+**What this file is:** the map of this folder. Start here. It says what every file is, which one is authoritative, and what is still open.
+
+**Last updated:** November 14, 2026, after the R-5 activity blueprint was reviewed, the SRS folder gained an AI navigation layer, and the harness handoff was prepared. Every path below is current.
+
+---
+
+## 1. Project snapshot
+
+| Item | Detail |
+|---|---|
+| Course | Software Engineering 1 (SE 1), continuing into SE 2 |
+| School | University of Santo Tomas |
+| Group | Group 4, eight members |
+| Roles | Project Manager, one Systems Analyst, one Business Analyst, three Developers, two QA |
+| Client | Client A, a family-run travel and tours business in Boracay. Anonymized in all deliverables. |
+| Areas in scope | Operations and Process (two areas, maximum is three) |
+| Nature of the work | Mini capstone. A full Waterfall. Planning, analysis, and design in SE1, then coding, testing, deployment, and maintenance in SE2 |
+| Timeline | Spans SE 1 and SE 2, through next year |
+| Current phase | Design. The SRS is written, version 1.0, with its figures in progress. The SDD is partly drawn. The STP was taught in Module 7 and is the next document |
+| Next milestone | Finish the SRS and SDD figures, write the STP per SE Manual Appendix D, then the proposal defense. `PROJECT-CHECKLIST.md` tracks the remaining work |
+
+**Business overview.** Client A acts as a booking intermediary between guests and accredited service providers. They sell airport transfers, water sports, land activities, and hotel accommodations. Two payment models coexist: no down payment for services and water sports, and a fifty percent deposit required for hotels.
+
+---
+
+## 2. Quick reference: where things are
+
+### Root
+
+| File | What it is |
+|---|---|
+| `README.md` | **The front door.** Project summary, folder map, status snapshot, standing rules |
+| `PROJECT-INDEX.md` | This file. The map of the folder |
+| `PROJECT-CHECKLIST.md` | **What is done and what is next,** phase by phase, through the SE2 sign-off |
+| `PROJECT-MEMORY.md` | Portable project context, written to be pasted into any AI tool |
+| `CHANGELOG.md` | **Document-level history, newest first.** Pairs with the git log |
+| `.gitignore` | Excludes `_old-superseded/`, `__pycache__`, and OS files |
+| `PROJECT-TIMELINE.md` | **What happened at each stage, in order.** For anyone who lost track after the Validation Board recording |
+| `HANDOFF-TO-NEXT-HARNESS.md` | **Harness transfer.** Paste-ready prompt, current state, remaining work, known gaps, silent-failure rules, and validation commands |
+| `DECISIONS-NEEDED.md` | **Decision brief for the group.** Four design-blocking decisions, with current SRS wording, options, impact, and a recommendation |
+
+### Questions
+
+| File | What it is |
+|---|---|
+| `Interview_Questions_Scoring_Matrix.xlsx` | The 15-sheet scoring workbook. Master Bank, eight member scoring sheets, Consensus, Shortlist, Settings, Rating Guide |
+| `Operations_Question_Bank.md` | Option bank for the Operations area, ten sub-areas with multiple main and probe choices |
+| `Question_Critique_v1.md` | Hard review of the original six questions. Identifies structural flaws and coverage gaps |
+
+### 01-Interview
+
+| File | What it is |
+|---|---|
+| `InterviewTranscript.md` | The cleaned, speaker-labeled transcript of the initial interview. Authoritative record of what was said. **Note the filename is InterviewTranscript, not Transcript** |
+| `FollowUpQuestions_AndAnswers.md` | Follow-up questions sent after the initial interview with the client's written answers. Covers AI consent, general, manpower, provider coordination, and bookings. **This is the most recent client input** |
+| `Interview_Synthesis_KeyFindings.md` | The synthesis. Business profile, end-to-end process, sixteen ranked findings, business rules, data artifacts, gaps |
+| `Interview_Guide.md` | Preparation guide for the initial interviewer. Opening script, question-by-question expectations, follow-up questions, scope test. Historical now, useful as a template for round two |
+
+### Validation-Board
+
+**The board is finalized.** The two draft files carry the final left and right content. The rendered export is preserved as images, and the canvas transcription is an earlier work in progress that lags behind.
+
+| File | What it is |
+|---|---|
+| `ValidationBoard_Final_LeftSide.md` | **FINAL LEFT SIDE, as submitted.** Thirteen problems, the solutions, and the assumptions, plus the riskiest assumptions table. Revised from the draft: S4.1 replaced, A4.1 reworded, S9.5 note removed |
+| `ValidationBoard_Draft (Left Side).md` | The previous left side revision. Superseded by `ValidationBoard_Final_LeftSide.md` |
+| `ValidationBoard_Draft (Right Side).md` | The right side content. Twelve experiments with criteria, results, and learnings |
+| `ValidationBoard_Final_RightSide_1.png` | **FINAL RIGHT SIDE, rendered.** Experiments 1 to 5 in the Javelin board layout |
+| `ValidationBoard_Final_RightSide_2.png` | **FINAL RIGHT SIDE, rendered, detail view.** Shows the Learning column for Experiments 2 and 5. **A partial screenshot, not the whole board** |
+| `Validation Board Presentation - Group 4.pptx` | **THE PRESENTATION THAT WAS DELIVERED.** 19 slides. It is the clearest summary of the final board narrative, and slide 15 settles the experiment count |
+| `Flow of Script.md` | **AUTHORITATIVE SCRIPT.** The 45-minute recording flow, with part assignments across the team |
+| `VB_ProfFeedback.md` | The professor's feedback on the **previous** submission, plus the recording logistics. A checklist, since the drafts already address most of it |
+| `ActualValidationBoard.md` | **WORK IN PROGRESS, BEHIND.** Transcription of the canvas mid assembly. Thirteen problems, thirty assumptions, five experiments. Not the content |
+| `ValidationBoard.md` | Consolidated status, the professor-feedback compliance check, and the remaining draft issues |
+| `DEV1-Script-Brief.md` | The brief and draft script for DEV1, covering P13 and P3, with the context block for a new chat |
+| `ValidationBoard_Template.md` | The blank Javelin Board template |
+| `README-Forms.md` | Index of the live Google Forms, their success criteria, and the retired files |
+| `Form-1-Corrected-AppsScript.gs` | Apps Script for the reply-time form |
+| `Experiment-B-Cancellation-Audit.gs` | Apps Script for the mass-cancellation form |
+| `Experiment-C-Storage-Audit.gs` | Apps Script for the scattered-storage form |
+| `Experiment-3-Intake-Format.md` | The intake-format experiment and the booking-button findings |
+| `Experiment_Booking Verification and Schedule Updates_Response.md` | Full survey responses for the owner and staff booking verification form |
+| `Experiment_Travel Booking Inquiry Experience Survey_Response.md` | Full survey responses for the customer inquiry form |
+| `Fishbone-Methods-Branch.md` | **SUPERSEDED.** The earlier Methods branch draft, with evidence labelling and 5 Whys chains. The final diagram is `../02-Diagrams/Fishbone-Final.md` |
+
+### 02-Diagrams
+
+| File | What it is |
+|---|---|
+| `Fishbone-Final.md` | **FINAL FISHBONE, transcribed.** The effect, four branches, and every sub-cause, plus the gap analysis and the anonymization issue |
+| `Fishbone-Diagram-Final-Full.png` | The finalized full diagram |
+| `Fishbone-Branch-Methods.png` | Methods branch crop |
+| `Fishbone-Branch-Machines.png` | Machines branch crop |
+| `Fishbone-Branch-Man.png` | Man branch crop |
+| `Fishbone-Branch-Measurements.png` | Measurements branch crop |
+| `Activitydiagram_Grp4 - 3ITE-Booking.drawio.png` | Booking activity flow |
+| `Activitydiagram_Grp4 - 3ITE-Login.drawio.png` | Login activity flow |
+| `UseCase_Activity.png` | Use case and activity reference |
+| `Blueprint-SRS-Diagrams.md` | **Blueprint for Figure R-3, the use case diagram.** Five main functions, the drawing convention, and the map of the ten activity canvases. The activity flows live in `03-SRS/R5-Steps-For-Aurora.md` |
+| `Blueprint-SDD-Diagrams.md` | **Blueprint for the SDD diagrams.** Five swimlanes and the one combined detailed use case, as Mermaid code plus written specifications |
+| `README.md` | What belongs here and the rules for diagrams |
+
+### 02-Diagrams generated output
+
+| Path | What it is |
+|---|---|
+| `02-Diagrams/MERMAID-DIAGRAMS.md` | **All eleven diagrams in one file, as Mermaid.** Open in Obsidian and each block renders. The fastest way to read or check a diagram without draw.io |
+| `02-Diagrams/mermaid/mmd/` | Raw `.mmd` source per diagram. Paste into mermaid.live |
+| `02-Diagrams/drawio/` | **Eleven editable diagrams.** Figure R-3 plus the ten R-5 canvases. Open in draw.io, adjust, export PNG |
+| `02-Diagrams/svg/` | The same eleven as SVG previews. Open in a browser |
+| `02-Diagrams/tools/build_r5.py` | Generates the ten R-5 canvases from the Mermaid in `03-SRS/R5-Steps-For-Aurora.md` |
+| `02-Diagrams/tools/build_r3.py` | Generates Figure R-3, the use case diagram |
+| `02-Diagrams/tools/build_diagrams.py` | Shared drawing code |
+| `02-Diagrams/tools/mermaid_flow.py` | Mermaid flowchart parser |
+
+**Regenerate.**
+
+```powershell
+python 02-Diagrams/tools/build_r5.py
+python 02-Diagrams/tools/build_r3.py
+```
+
+**Not generated.** The PNG exports. Export each `.drawio` by hand.
+
+### 03-SRS
+
+| File | What it is |
+|---|---|
+| `SRS.md` | **THE REQUIREMENTS SPECIFICATION.** 9 sections, 45 functional requirements across 8 modules, 30 non-functional requirements, 10 use case descriptions, 17 data entities, and full traceability |
+| `AGENTS.md` | **AI entry point.** Read order, canonical-source rule, hard invariants, known gaps, and the change protocol |
+| `SRS-MAP.md` | **Generated section map.** Sections, use cases, entities, exclusions, open decisions, and line links into `SRS.md` |
+| `REQUIREMENTS-INDEX.md` | **Generated requirement lookup.** Every FR and NFR with priority, source, use case, and line link |
+| `TRACEABILITY-MAP.md` | **Generated trace map.** Evidence chain, exclusions, pending experiments, requirement to canvas map, conflicts, and trace gaps |
+| `SOURCES.md` | **Source map.** Which files fed the SRS, what each contributes, what is superseded, and the unresolved source conflicts |
+| `GLOSSARY.md` | **Generated glossary.** Terms, actors, requirement ID scheme, data enum values, diagram IDs, and terms to avoid |
+| `CHANGELOG.md` | Dated changes to the SRS and the AI navigation layer |
+| `SRS-Reasoning-and-Guide.md` | **How the SRS was built and why.** The lesson review, the derivation rule, every judgement call, the seven open decisions, and the defence questions |
+| `Ed-R5-Activity-Diagram-Brief.md` | **The original Figure R-5 brief.** Narrative format, symbol rules, and drawing steps. Superseded for the flows by `R5-Steps-For-Aurora.md` |
+| `R5-Steps-For-Aurora.md` | **The reviewed R-5 blueprint.** Five functions and ten canvases, with Mermaid source, pre and post conditions, requirement traces, and the fixes to the two existing PNGs. Ready to send to Aurora |
+| `tools/build_srs_index.py` | Generator for `SRS-MAP.md`, `REQUIREMENTS-INDEX.md`, `TRACEABILITY-MAP.md`, and `GLOSSARY.md` |
+| `tools/validate_docs.py` | Validator for punctuation, local links, Mermaid blocks, and requirement counts |
+| `README.md` | Human and AI entry point, requirement scheme, current state, and the traceability rule |
+
+### 04-SDD
+
+| File | What it is |
+|---|---|
+| `SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png` | Detailed use case diagram |
+| `SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png` | Swimlane diagram |
+| `SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
+| `README.md` | What belongs here, the figure status per SRS section 5.4, and what the STP takes from the SDD |
+
+### 05-STP
+
+| File | What it is |
+|---|---|
+| `README.md` | **The Software Test Plan work area.** The manual's Appendix D structure mapped to our project, the inputs already available, the fill order, and the open questions. The document itself is not started |
+
+### 00-Lessons
+
+| File | What it is |
+|---|---|
+| `Activity_SRS_Writing interview Questions.md` | The professor's activity brief on writing interview questions |
+| `Lesson_ValidationBoard.md` | Lesson material on the Validation Board method |
+| `ValidationBoard_Rubric.md` | The grading rubric for the Validation Board |
+| `Fishbone_Diagrams_Workshop.md` | Lesson on fishbone diagrams, the 5 Whys, and how fishbone connects to SWOT and the Validation Board |
+| `fishbone diagram.md` | The continuous-improvement toolkit reference on fishbone diagrams and the 6 Ms |
+| `Diagram-Rules-From-Weekly-Notes.md` | **The course rules for the SRS and SDD diagrams**, extracted from the PM's weekly notes. Highest-value reference before drawing anything |
+| `Lesson_STP.md` | **The Module 7 lesson on the Software Test Plan**, November 13, 2026. Testing phases, STP sections, test case anatomy, the RTM. Cross-checked against SE Manual Appendix D |
+| `01 Teaching Responsible AI Use Across the SE1 and SE2.md` | Lesson on responsible AI use |
+| `02 Responsible Use of AI in SE Documents.md` | Lesson on AI use in documents. **Relevant to the AI disclosure form** |
+| `03 Responsible Use of GitHub Copilot for Debugging Code.md` | Lesson on Copilot use for debugging |
+
+### tools
+
+| File | What it is |
+|---|---|
+| `build_matrix_v2.py` | Current generator script for the workbook. Rebuilds the file from scratch if the structure changes |
+| `build_matrix.py` | Old generator script for version 1 of the workbook. Superseded, kept for reference |
+| `acl-report/` | Diagnostic output from a Windows file permission check run on this folder. Safe to delete |
+
+---
+
+## 3. Where each kind of information lives
+
+Use this when you need a fact and are not sure which file holds it.
+
+| You want | Go to |
+|---|---|
+| What the client said, verbatim | `01-Interview/InterviewTranscript.md` |
+| What the client said in writing, after the interview | `01-Interview/FollowUpQuestions_AndAnswers.md` |
+| The analysis of what it all means | `01-Interview/Interview_Synthesis_KeyFindings.md` |
+| Business rules, stated formally | `01-Interview/Interview_Synthesis_KeyFindings.md`, section 5 |
+| The problems the group is testing | `Validation-Board/ValidationBoard.md` |
+| How the Validation Board is graded | `00-Lessons/ValidationBoard_Rubric.md` |
+| What questions exist and how they scored | `Questions/Interview_Questions_Scoring_Matrix.xlsx` |
+| Which questions made the shortlist | The `Consensus` and `Shortlist` tabs of the workbook |
+| The activity requirements | `00-Lessons/Activity_SRS_Writing interview Questions.md` |
+| The original six questions, and their flaws | `Questions/Question_Critique_v1.md` |
+| Spare question options for Operations | `Questions/Operations_Question_Bank.md` |
+| The team's definitions of fact and assumption | `PROJECT-MEMORY.md`, section 1b |
+| What the survey responses showed | `PROJECT-MEMORY.md`, section 6b |
+| **The current problems, solutions, and assumptions** | `Validation-Board/ValidationBoard_Draft (Left Side).md` |
+| **Which experiment tests what, and its result** | `Validation-Board/ValidationBoard_Draft (Right Side).md` |
+| **What to say in the recording, and in what order** | `Validation-Board/Flow of Script.md` |
+| **What to fix before recording** | `Validation-Board/ValidationBoard.md`, "Issues to fix before recording" |
+| The Methods branch causes and their evidence | `Validation-Board/Fishbone-Methods-Branch.md` |
+| Raw survey answers, owner and staff | `Validation-Board/Experiment_Booking Verification and Schedule Updates_Response.md` |
+| Raw survey answers, customers | `Validation-Board/Experiment_Travel Booking Inquiry Experience Survey_Response.md` |
+| **What is done and what is next** | `PROJECT-CHECKLIST.md` |
+| **The lesson on testing and the Software Test Plan** | `00-Lessons/Lesson_STP.md` |
+| **Where the STP will be written, and from what** | `05-STP/README.md` |
+| The SE2 week-by-week plan and final deliverables | `PROJECT-CHECKLIST.md` section 3, and `PROJECT-MEMORY.md` section 12e |
+
+---
+
+## 4. Key facts pulled from the interviews
+
+Compact reference so you do not have to reread the transcripts.
+
+**Business model.** Booking intermediary or middleman. Three partner providers for water sports, two for land activities, one hotel partner. No formal contracts with most providers. Partnerships run on working relationships.
+
+**Team.** Six people directly working with the business, including the owner. Two of them hold two roles each. Three manage online inquiries. Marketing content is handled by the owner and his father.
+
+**Current tools.** Facebook, Messenger, TikTok including a daily live at 5 p.m., Excel, calendars, a physical booking board, group chats, phone calls, and physical visits to provider tables. There is no single system of record.
+
+**Documentation.** A paper manifest is completed per tour. It records name, age, sex, origin, and hotel. Guest information is otherwise kept in messages and digital records.
+
+**Payment.** No down payment for services and water sports. Cash is preferred, with GCash, bank transfer, and card accepted. Hotels require fifty percent upfront. Payment for services is collected on arrival or at the activity area before signing.
+
+**Why no deposits.** Protection against scam risk. The client has seen agencies collect money and then become unreachable. They do not want to hold guest money they cannot guarantee.
+
+**Availability.** No fixed schedule or capacity is given by providers. Availability must be checked by contacting them every time, because schedules and capacity change.
+
+**Cancellations.** A Philippine Coast Guard memorandum suspends operations for a date range. Affected bookings are rescheduled or refunded. Because no prepayment was collected, this creates no refund obligation.
+
+**Records after the tour.** Guest information is kept in messages and digital records for future reference. The client also keeps copies of board entries digitally as backup.
+
+**Privacy requirement stated by the client.** Payment records, guest information, and contact details should only be accessible to authorized people.
+
+---
+
+## 5. Where the project stands
+
+**Done:**
+- Initial interview conducted and transcribed
+- Synthesis and key findings produced
+- Follow-up questions answered in writing by the client
+- Survey sent and answered. **Six owner and staff responses, seven customer responses**
+- **Validation Board finalized.** The left side and the rendered right side are both in the folder
+- **Fishbone diagram finalized with four branches**, transcribed into `02-Diagrams/Fishbone-Final.md`
+- **Recording script drafted with parts assigned across the team**, and the recording delivered
+- **DEV1 brief written**, covering P13 and P3
+- Three live Google Forms built with success criteria set before collection
+- **SRS written, version 1.0.** 45 functional requirements across 8 modules, 30 non-functional requirements, 10 use cases, 17 data entities, full traceability
+- **The Module 7 lesson on the Software Test Plan documented** in `00-Lessons/Lesson_STP.md`, with the STP work area created in `05-STP/`
+
+**In progress:**
+- **SRS figures.** Figure R-3, the use case diagram, by Nae and Rick. Figure R-5, five functions and ten canvases, by Ed and Aurora. The blueprint is reviewed in `03-SRS/R5-Steps-For-Aurora.md`. Two canvases exist, eight are to draw
+- **SDD figures.** Two exist: one detailed use case for Manage Services, one swimlane for Manage Booking. Both still use Admin. The SDD needs one combined five-function detailed use case and five swimlanes. The rest are listed in the checklist
+- Anonymization fixes, including the real business name that appears in the fishbone
+- The Customer riskiest assumption is still blank
+
+**Next milestone:** the STP, the fourth and last SE1 document, alongside finishing the SRS and SDD figures. Everything is tracked item by item in `PROJECT-CHECKLIST.md`.
+
+**Open items and gaps, highest priority first:**
+
+1. **The real business name appears in three places.** The fishbone Methods branch says "between Boracay Jade and their partner service providers". **Slide 1 of the presentation deck says "Client: Boracay Jade"** in the title block. And `FollowUpQuestions_AndAnswers.md` still carries it. Every other document uses Client A. Fix the diagram source first, since the SRS and SDD will inherit it.
+2. **S4.1 disagrees between the final left side and the presentation.** The left side defines S4.1 as a **visual indicator, a red dot and highlight for updates in the past 24 hours**. Slide 9 of the deck defines S4.1 as a **structured-field booking entry, written once**. These are different features. The left side version matches the revised A4.1 about overlooked updates, so the left side is probably right and the deck is stale.
+3. **A13.1 still contradicts itself in the final left side.** The assumptions column says refund details make tracking "difficult", the riskiest table says "possible". Both in `ValidationBoard_Final_LeftSide.md`.
+4. **Experiment 2's Success Criterion still says 50%** while the result reads 100%. The professor asked for 100%.
+5. **Experiment 2's learning still does not name the two parallel records**, which was the professor's main point.
+6. **Three experiments are still pending: 5, 6, and 7.** The deck presents those problems as standard flow instead. That is a fair choice, but the board and the deck should agree.
+7. **The fishbone uses four of the six Ms.** Materials and Environment are omitted. Confirm that is deliberate.
+8. **The fishbone Methods branch still contains a working note** asking whether to remove the "unclear if they have a written procedure" block.
+9. **The Customer riskiest assumption** is blank while every other column has one.
+10. **Revenue model.** Percentage, markup, or a mix. The client deferred this twice and gave an example of 500 with 200 for them. Billing, pricing, and reporting cannot be specified without it.
+11. **Group size ranges.** The client gave overlapping numbers, five to seven and five to ten. Confirm the real ranges.
+12. **Volume figures.** Bookings per week or month, and peak versus slow season.
+13. **Guest confirmation and after-tour follow-up.** Not yet covered.
+
+---
+
+## 6. Naming and identifiers
+
+**Current state:** identifiers are not yet unified. Three systems exist and do not map to each other cleanly.
+
+| Where | Scheme | Example |
+|---|---|---|
+| Scoring workbook | Q-001 to Q-022 | `Q-013` |
+| Interview document | Numbered mains with lettered sub-items | `3a` |
+| Validation Board | P-prefix and A-prefix | `P1`, `A2.1` |
+
+**Recommended going forward:** keep `Q-nnn` for questions as the master identifier, and always state the interview item number alongside it when a question is used in the interview. For requirements, start a fresh `FR-nnn` and `NFR-nnn` series so question IDs and requirement IDs never collide.
+
+---
+
+## 7. Anonymization status
+
+The activity requires client information to be anonymized. Most files use Client A. **Three exceptions to fix before anything is submitted:**
+
+- **`02-Diagrams/Fishbone-Branch-Methods.png` and the full fishbone diagram name the client's business directly.** The Methods branch reads "between Boracay Jade and their partner service providers". This is the most serious one, because it is an image that would go into the SRS or SDD.
+- `FollowUpQuestions_AndAnswers.md` carries the real business name in its title and first section.
+- The client's written answers in that file contain personal details, including a family reference and an owner identifier.
+
+Fix all three before submission.
+
+---
+
+## 8. Folder structure
+
+The reorganization has been applied. Every file now lives at the path shown below. The root also still holds the five duplicate files and the `_old-superseded` folder described in section 9.
+
+```
+SE/
+  README.md
+  PROJECT-INDEX.md
+  PROJECT-MEMORY.md
+  PROJECT-CHECKLIST.md
+  PROJECT-TIMELINE.md
+  SE Manual_VER3_2026.pdf
+  Weekly Notes.pdf
+  Group4-3ITE.pptx/            unpacked presentation assets
+  00-Lessons/
+    Activity_SRS_Writing interview Questions.md
+    Lesson_ValidationBoard.md
+    ValidationBoard_Rubric.md
+    Fishbone_Diagrams_Workshop.md
+    fishbone diagram.md
+    Diagram-Rules-From-Weekly-Notes.md
+    Lesson_STP.md
+    01 Teaching Responsible AI Use Across the SE1 and SE2.md
+    02 Responsible Use of AI in SE Documents.md
+    03 Responsible Use of GitHub Copilot for Debugging Code.md
+    SRS-Lessons/
+      ActivityDiagrams1.ppt
+      ActivityDiagrams2.ppt
+      SSE.ppt
+      UseCases.ppt
+      Writing the SRS_UML Diagrams.pdf
+  01-Interview/
+    InterviewTranscript.md
+    FollowUpQuestions_AndAnswers.md
+    Interview_Synthesis_KeyFindings.md
+    Interview_Guide.md
+  Questions/
+    Interview_Questions_Scoring_Matrix.xlsx
+    Question_Critique_v1.md
+    Operations_Question_Bank.md
+  Validation-Board/
+    ActualValidationBoard.md
+    VB_ProfFeedback.md
+    Flow of Script.md
+    ValidationBoard.md
+    ValidationBoard_Final_LeftSide.md
+    ValidationBoard_Final_RightSide_1.png
+    ValidationBoard_Final_RightSide_2.png
+    ValidationBoard_Draft (Left Side).md
+    ValidationBoard_Draft (Right Side).md
+    DEV1-Script-Brief.md
+    ValidationBoard_Template.md
+    README-Forms.md
+    Form-1-Corrected-AppsScript.gs
+    Experiment-B-Cancellation-Audit.gs
+    Experiment-C-Storage-Audit.gs
+    Experiment-3-Intake-Format.md
+    Experiment_Booking Verification and Schedule Updates_Response.md
+    Experiment_Travel Booking Inquiry Experience Survey_Response.md
+    Fishbone-Methods-Branch.md
+  02-Diagrams/
+    README.md
+    Fishbone-Final.md
+    Fishbone-Diagram-Final-Full.png
+    Fishbone-Branch-Methods.png
+    Fishbone-Branch-Machines.png
+    Fishbone-Branch-Man.png
+    Fishbone-Branch-Measurements.png
+    Activitydiagram_Grp4 - 3ITE-Booking.drawio.png
+    Activitydiagram_Grp4 - 3ITE-Login.drawio.png
+    UseCase_Activity.png
+    Blueprint-SRS-Diagrams.md
+    Blueprint-SDD-Diagrams.md
+  03-SRS/
+    README.md
+    AGENTS.md
+    SRS.md
+    SRS-Reasoning-and-Guide.md
+    SRS-MAP.md
+    REQUIREMENTS-INDEX.md
+    TRACEABILITY-MAP.md
+    SOURCES.md
+    GLOSSARY.md
+    CHANGELOG.md
+    Ed-R5-Activity-Diagram-Brief.md
+    R5-Steps-For-Aurora.md
+    tools/
+      build_srs_index.py
+  04-SDD/
+    README.md
+    SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png
+    SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png
+    SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png
+    AppendixC_Software design document.pdf
+  05-STP/
+    README.md
+  tools/
+    build_matrix_v2.py
+    build_matrix.py
+    acl-report/
+```
+
+**Changes applied:**
+
+1. The misspelled `Requirements Gatehering` folder no longer exists. Its contents were distributed into the four new top-level folders.
+2. `JavilinValidationBoard.md` became `Validation-Board/ValidationBoard.md`.
+3. `ValidationBoard_Rubrix.md` became `00-Lessons/ValidationBoard_Rubric.md`.
+4. `ActualInterview` became `01-Interview`.
+5. The long folder name with spaces and commas is gone.
+6. The two generator scripts moved into `tools/`.
+7. `build_matrix.py` was kept rather than deleted, in case it is useful for comparison.
+
+**Changes also applied to file contents:**
+
+- `01-Interview/FollowUpQuestions_AndAnswers.md` was anonymized. The title now reads "Client A Follow-Up Questions and Answers", and both references to the real business name in the manpower section were replaced with Client A.
+
+---
+
+## 9. Loose ends to clean up by hand
+
+**One manual step remains, and it needs you because the sandbox blocks it.**
+
+A single file could not be moved or deleted by the tools: the original `Lesson_ValidationBoard.md` inside the folder now named `_old-superseded`.
+
+**Why:** the file's Windows permissions are correct, and the current user already has full control over it. A diagnostic run confirmed no permission problem exists, so this is not something to repair. The file is readable but every write, rename, and delete attempt on it is refused.
+
+**What to do:** the good copy is already in `00-Lessons`. Delete the entire `_old-superseded` folder yourself in File Explorer, and that resolves it.
+
+`_old-superseded` contains only superseded originals:
+
+- `ActualInterview/` (four files, all copied to `01-Interview`)
+- `Requirements, instructions, and lesson/` (two files, both copied to `00-Lessons`)
+- `JavilinValidationBoard.md` (copied to `Validation-Board/`)
+- `Requirements, instructions, and lesson/Lesson_ValidationBoard.md` (the blocked file)
+
+**Two more files to delete at the root, for the same reason.** They are duplicates of copies already under `Questions/`:
+
+- `Interview_Questions_Scoring_Matrix.xlsx`
+- `Question_Critique_v1.md`
+- `Operations_Question_Bank.md`
+
+**Two more at the root, duplicates of copies already under `tools/`:**
+
+- `build_matrix.py`
+- `build_matrix_v2.py`
+
+Once those five root files and the `_old-superseded` folder are deleted, the structure will match the diagram above exactly.
+
+**If you would rather have me finish it:** switch this session to full access temporarily and I can complete the deletions, or I can retry with a permission request. Either way, deleting the folder in File Explorer takes about five seconds and needs no approval.

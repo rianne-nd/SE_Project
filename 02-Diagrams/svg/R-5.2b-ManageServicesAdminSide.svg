@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="1734" viewBox="0 0 1860 1734">
+<rect width="1860" height="1734" fill="#ffffff"/>
+<text x="40" y="45" fill="#000000" font-family="Segoe UI,Arial" font-size="19" font-weight="bold">Manage Services | Admin Side</text>
+<text x="40" y="75" fill="#000000" font-family="Segoe UI,Arial" font-size="12">Precondition. The owner or a staff member is logged in. Catalog changes are owner-only.</text>
+<text x="40" y="1704" fill="#000000" font-family="Segoe UI,Arial" font-size="12">Postcondition. The chosen task is complete. The catalog and slot availability reflect what the business sells, or staff have the availability answer they needed without changing anything.</text>
+<path d="M 78.0 196 L 78.0 210 L 165.0 210 L 165.0 336" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 165.0 392 L 165.0 406 L 165.0 406 L 165.0 512" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 125.0 608 L 125.0 622 L 165.0 622 L 165.0 688" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="131.0" y="603" width="28" height="16" fill="#ffffff"/>
+<text x="145.0" y="615" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">add</text>
+<path d="M 165.0 744 L 165.0 758 L 165.0 758 L 165.0 864" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 165.0 920 L 165.0 934 L 165.0 934 L 165.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 165.0 1096 L 165.0 1110 L 165.0 1110 L 165.0 1216" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 141.0 608 L 141.0 632 L 465.0 632 L 465.0 688" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="287.0" y="613" width="32" height="16" fill="#ffffff"/>
+<text x="303.0" y="625" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">edit</text>
+<path d="M 465.0 744 L 465.0 768 L 465.0 768 L 465.0 864" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 465.0 920 L 465.0 944 L 465.0 944 L 465.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 157.0 608 L 157.0 642 L 765.0 642 L 765.0 688" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="438.0" y="623" width="46" height="16" fill="#ffffff"/>
+<text x="461.0" y="635" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">remove</text>
+<path d="M 765.0 744 L 765.0 778 L 765.0 778 L 765.0 864" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 757.0 960 L 757.0 974 L 765.0 974 L 765.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="747.0" y="955" width="28" height="16" fill="#ffffff"/>
+<text x="761.0" y="967" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">yes</text>
+<path d="M 773.0 960 L 773.0 984 L 1065.0 984 L 1065.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="905.0" y="965" width="28" height="16" fill="#ffffff"/>
+<text x="919.0" y="977" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">no</text>
+<path d="M 173.0 608 L 173.0 652 L 1065.0 652 L 1065.0 688" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="603.0" y="633" width="32" height="16" fill="#ffffff"/>
+<text x="619.0" y="645" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">view</text>
+<path d="M 1065.0 744 L 1065.0 788 L 1065.0 788 L 1065.0 864" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 189.0 608 L 189.0 662 L 1365.0 662 L 1365.0 688" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="733.0" y="643" width="88" height="16" fill="#ffffff"/>
+<text x="777.0" y="655" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">set capacity</text>
+<path d="M 1365.0 744 L 1365.0 798 L 1365.0 798 L 1365.0 864" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 1365.0 920 L 1365.0 954 L 1365.0 954 L 1365.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 1357.0 1136 L 1357.0 1150 L 465.0 1150 L 465.0 1216" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="897.0" y="1131" width="28" height="16" fill="#ffffff"/>
+<text x="911.0" y="1143" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">yes</text>
+<path d="M 1373.0 1136 L 1373.0 1160 L 765.0 1160 L 765.0 1216" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="1055.0" y="1141" width="28" height="16" fill="#ffffff"/>
+<text x="1069.0" y="1153" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">no</text>
+<path d="M 205.0 608 L 205.0 672 L 1665.0 672 L 1665.0 688" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="870.0" y="653" width="130" height="16" fill="#ffffff"/>
+<text x="935.0" y="665" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">check availability</text>
+<path d="M 1665.0 744 L 1665.0 808 L 1665.0 808 L 1665.0 864" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 165.0 1272 L 165.0 1286 L 165.0 1286 L 165.0 1392" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 465.0 1096 L 465.0 1120 L 191.0 1120 L 191.0 1392" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 765.0 1096 L 765.0 1130 L 217.0 1130 L 217.0 1392" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 1065.0 1096 L 1065.0 1140 L 243.0 1140 L 243.0 1392" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 465.0 1272 L 465.0 1296 L 269.0 1296 L 269.0 1392" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 765.0 1272 L 765.0 1306 L 295.0 1306 L 295.0 1392" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 165.0 1448 L 165.0 1462 L 78.0 1462 L 78.0 1568" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 1065.0 920 L 1065.0 964 L 104.0 964 L 104.0 1568" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 1665.0 920 L 1665.0 995 L 130.0 995 L 130.0 1568" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<circle cx="78.0" cy="178.0" r="18.0" fill="#000000" stroke="#ff0000" stroke-width="2"/>
+<rect x="60" y="336" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="367.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Open Manage Services</text>
+<polygon points="165.0,512 270,560.0 165.0,608 60,560.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
+<text x="165.0" y="563.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Which task?</text>
+<rect x="60" y="688" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="719.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Enter the service details</text>
+<rect x="60" y="864" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="883.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Set the price, inclusions,</text>
+<text x="165.0" y="895.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">duration, and age</text>
+<text x="165.0" y="907.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">suitability</text>
+<rect x="60" y="1040" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="1071.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Assign the provider</text>
+<rect x="60" y="1216" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="1247.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Save the service</text>
+<rect x="360" y="688" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="465.0" y="719.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Select an existing service</text>
+<rect x="360" y="864" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="465.0" y="895.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Update the fields</text>
+<rect x="360" y="1040" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="465.0" y="1071.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Save the service</text>
+<rect x="660" y="688" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="765.0" y="719.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Select the service</text>
+<polygon points="765.0,864 870,912.0 765.0,960 660,912.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
+<text x="765.0" y="915.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Has existing bookings?</text>
+<rect x="660" y="1040" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="765.0" y="1065.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Archive the service</text>
+<text x="765.0" y="1077.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">instead of deleting it</text>
+<rect x="960" y="1040" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="1065.0" y="1071.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Delete the service</text>
+<rect x="960" y="688" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="1065.0" y="719.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Open the service list</text>
+<rect x="960" y="864" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="1065.0" y="889.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Filter the list by</text>
+<text x="1065.0" y="901.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">category</text>
+<rect x="1260" y="688" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="1365.0" y="713.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Choose the service, date,</text>
+<text x="1365.0" y="725.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">and time</text>
+<rect x="1260" y="864" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="1365.0" y="889.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Set the slots and capacity</text>
+<text x="1365.0" y="901.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">for the date</text>
+<polygon points="1365.0,1040 1470,1088.0 1365.0,1136 1260,1088.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
+<text x="1365.0" y="1085.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Did the provider report</text>
+<text x="1365.0" y="1097.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">the slot full?</text>
+<rect x="360" y="1216" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="465.0" y="1247.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Toggle the slot to full</text>
+<rect x="660" y="1216" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="765.0" y="1247.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Keep the slot available</text>
+<rect x="1560" y="688" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="1665.0" y="713.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Choose the activity, date,</text>
+<text x="1665.0" y="725.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">time, and group size</text>
+<rect x="1560" y="864" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="1665.0" y="883.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Display full, slots</text>
+<text x="1665.0" y="895.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">remaining, or a warning</text>
+<text x="1665.0" y="907.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">that the pax cannot fit</text>
+<rect x="60" y="1392" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="1417.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Update the customer-facing</text>
+<text x="165.0" y="1429.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">catalog</text>
+<circle cx="78.0" cy="1586.0" r="18.0" fill="#000000" stroke="#ff0000" stroke-width="2"/>
+<circle cx="78.0" cy="1586.0" r="23.0" fill="none" stroke="#ff0000" stroke-width="2"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff0000"/></marker></defs>
+</svg>
