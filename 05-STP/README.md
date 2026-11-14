@@ -25,11 +25,13 @@ The structure, from the manual.
 | 2.3 Test deliverables | All tables of test cases, plus the SE2 additions | This folder |
 | RTM | Mentioned here, **built in SE2** | Seeded from SRS section 7 |
 
+> **November 15, 2026 model change, pending SRS revision.** The new use case model uses six main functions, Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs, with the actors Customer, Owner, and Staff. `03-SRS/SRS.md` still lists five functions with Manage Payments. Test items follow the SDD and the SRS once the revision lands.
+
 ## What already exists that feeds this document
 
 | Input | Detail | Where |
 |---|---|---|
-| The five main functions | Login, Manage Services, Manage Booking, Manage Inquiries, Manage Payments | `../03-SRS/SRS.md` section 5.1 |
+| The main functions | New model: Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, Manage Logs. The SRS still lists five, with Manage Payments | `../03-SRS/SRS.md` section 5.1 and `../02-Diagrams/D2.1-DetailedUseCaseDiagram.md` |
 | Functional requirements | 45, across 8 modules: AC, SC, BK, UP, CX, PY, IQ, DB | SRS section 3 |
 | Non-functional requirements | 30, each with a stated reason | SRS section 4 |
 | Use cases | 10, with main flows and extensions | SRS section 5.2 |
@@ -40,7 +42,7 @@ The structure, from the manual.
 
 ## How we will fill it, in order
 
-1. **Test items.** List the five main functions first, then the subfunctions, then the units and modules worth testing individually, such as password encryption and file type handling.
+1. **Test items.** List the main functions first, then the subfunctions, then the units and modules worth testing individually, such as password encryption and file type handling.
 2. **Test approach.** Describe the strategy in prose. Manual testing, Waterfall shape: alpha, then beta, then system test. Name the environment: locally hosted during alpha, live for beta and system test.
 3. **Test cases.** One table per case, scenarios inside. Start with one per main function, as required for SE1, then extend toward all requirements. Fields: test steps, test data, expected result, actual result, status, post-condition, dependencies.
 4. **Features to be tested.** Restate the items from the user's point of view, mirroring the technical list.

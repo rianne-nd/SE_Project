@@ -12,6 +12,17 @@ The system being built is an internal booking and coordination system. It gives 
 
 **Switching AI harnesses?** Start with [`HANDOFF-TO-NEXT-HARNESS.md`](HANDOFF-TO-NEXT-HARNESS.md). It has the paste-ready prompt, the current state, the remaining work, and the validation commands.
 
+### Starting a new AI session
+
+When you open a fresh conversation in any AI chat, follow this order.
+
+1. **Paste [`PROJECT-MEMORY.md`](PROJECT-MEMORY.md) first.** It holds the project's durable facts, evidence, ground rules, and definitions. It is written to be pasted as-is.
+2. **Then send the task.** For live state, remaining work, and validation commands, point the AI at [`HANDOFF-TO-NEXT-HARNESS.md`](HANDOFF-TO-NEXT-HARNESS.md).
+3. **If the AI lacks a detail, tell it where to look.** The AI may know a fact exists without having the file. Ask it which file it needs, then send that file or folder path. [`PROJECT-INDEX.md`](PROJECT-INDEX.md) section 3 maps each kind of information to the file that holds it.
+4. **If the AI still cannot find it, grant the folder.** Send the directory that contains the file, for example `03-SRS/`, rather than one file, if several files may be needed.
+
+**Rule for the AI:** never invent a client statement or a requirement. If the source is not available, say so and ask for the file.
+
 | File | What it is |
 |---|---|
 | `PROJECT-INDEX.md` | **The full map of this folder.** What every file is, which is authoritative, what is open |
@@ -27,7 +38,7 @@ The system being built is an internal booking and coordination system. It gives 
 
 **Repository:** https://github.com/rianne-nd/SE_Project, **private**.
 
-**First push pending.** The initial commit exists locally. No credential helper is configured here, so the push needs your GitHub sign-in. One-time steps: [`GIT-SETUP.md`](GIT-SETUP.md).
+**Pushed and current.** `origin/main` matches the local `main`, so the earlier push-pending note is resolved. On this machine the bundled `niugit` cannot complete TLS, so use the standard Git for Windows at `C:/Program Files/Git/cmd/git.exe` for any push. One-time notes: [`GIT-SETUP.md`](GIT-SETUP.md).
 
 Commit history is the line-by-line record. [`CHANGELOG.md`](CHANGELOG.md) is the narrative version, one entry per session, saying what changed and why.
 
@@ -59,18 +70,33 @@ Commit history is the line-by-line record. [`CHANGELOG.md`](CHANGELOG.md) is the
 | `Validation-Board/` | The finalized Javelin board, experiments, survey responses, and the delivered deck |
 | `tools/` | Generator scripts and diagnostics. Safe to ignore for the project itself |
 
-## Status, November 14, 2026
+## Status, November 15, 2026
 
 | Phase | State |
 |---|---|
 | Requirements gathering | Done. Interview, follow-up, two surveys, synthesis |
 | Validation Board and Fishbone | Done and delivered |
 | SRS | Written, version 1.0. Figures in progress. Seven open decisions |
-| SDD | In progress. Two figures exist, the rest are listed in the checklist |
+| SDD | In progress. The detailed use case D2.1 is drafted pending approval. The rest are listed in the checklist |
 | STP | Lessons received in Module 7. Not started. The last SE1 document |
 | Proposal defense | Ahead, on the adviser's schedule |
 
 The detailed to-do list is in `PROJECT-CHECKLIST.md`. The full open items list is in `PROJECT-INDEX.md` section 5.
+
+## Current model change, pending SRS revision
+
+The team adopted a new use case model on November 15, 2026. **Actors are Customer, Owner, and Staff.** `Admin` is retired. The **six main functions** are Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. Manage Payments leaves the use case model and Register Account is added for the Customer.
+
+**`03-SRS/SRS.md` and its generated indexes are deliberately unchanged.** They still describe the earlier five-function, Customer-and-Admin model, and they wait on approval of the detailed use case. The draft is at [`02-Diagrams/D2.1-DetailedUseCaseDiagram.md`](02-Diagrams/D2.1-DetailedUseCaseDiagram.md).
+
+**The strict diagram order.** Each diagram depends on the one before it, so work follows this sequence.
+
+1. Use case diagram, the foundation.
+2. Detailed use case, finalized from the use case diagram.
+3. Activity diagrams, started only after the detailed use case.
+4. Swimlane diagrams, which need the finished activity diagrams.
+
+Open items created by the change are in [`DECISIONS-NEEDED.md`](DECISIONS-NEEDED.md) and in section 5 of the transcription.
 
 ## Standing rules
 

@@ -78,7 +78,7 @@ These came from the PM and the SA during the Validation Board stage. They decide
 | Client | Client A, family-run travel and tours business in Boracay |
 | Areas in scope | Operations and Process. Two areas, maximum three. |
 | Timeline | Spans SE 1 and SE 2, through next year |
-| Current phase | Design. SRS written, version 1.0, figures in progress. SDD partly drawn. STP taught in Module 7 and next to write |
+| Current phase | Design. SRS written, version 1.0, figures in progress. SDD partly drawn. STP taught in Module 7 and next to write. The use case model changed on November 15, 2026 and the SRS revision is pending |
 | Next milestone | Finish the SRS and SDD figures, write the STP per SE Manual Appendix D, then the SE1 proposal defense |
 
 ---
@@ -1095,7 +1095,7 @@ Template: `04-SDD/AppendixC_Software design document.pdf`. It requires eight fig
 
 ### What this changes for us
 
-1. The STP's test items come from our SRS and SDD. The five main functions are the top level of the list.
+1. The STP's test items come from our SRS and SDD. The main functions are the top level of the list. Under the November 15 model there are six, pending the SRS revision.
 2. SRS section 7 is the seed for the SE2 RTM.
 3. Pivoted solutions never become test cases. S5.1, S4.2, and S13.2 stay excluded. S9.5 stays out until its assumption is restated and tested.
 4. The open SRS decisions block test cases. The notification channel, S4.1, S9.5, the three pending experiments, and the role split need answers first.
@@ -1104,6 +1104,8 @@ Template: `04-SDD/AppendixC_Software design document.pdf`. It requires eight fig
 ---
 
 ## 12f. Actor decision, Admin covers Owner and Staff
+
+> **REVERSED, November 15, 2026.** The team adopted a new use case model. Actors are **Customer, Owner, and Staff**, and Admin is retired. See section 12h below and `DECISIONS-NEEDED.md`. The text under this heading is kept for the record and no longer describes the current model.
 
 **Decided November 14, 2026. Temporary.**
 
@@ -1153,6 +1155,31 @@ The team decided the owner and the staff remain **one back-office actor, named A
 **The Mermaid is the source.** The drawio and svg are output. If a diagram is wrong, fix the Mermaid in `R5-Steps-For-Aurora.md` and rerun the generator. Do not hand-edit the generated files, because the next regeneration overwrites them.
 
 **Counts.** 209 connectors, 29 decisions. Node overlaps zero. Four connectors still share a segment, documented in `02-Diagrams/README.md`.
+
+---
+
+## 12h. The new use case model, November 15, 2026
+
+> **Pending SRS revision.** `03-SRS/SRS.md` and its generated indexes still describe the earlier five-function, Customer-and-Admin model. They are deliberately unchanged until the detailed use case is approved.
+
+**Actors.** Customer, Owner, and Staff. `Admin` is retired. This restores the three user classes in `SRS.md` section 2.2.
+
+**Six main functions.** Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs.
+
+**Manage Payments leaves the use case model.** Its five requirements, FR-PY-01 to FR-PY-05, and its two canvases, R-5.5a and R-5.5b, stay in the SRS and are an open decision.
+
+**Register Account is added** for the Customer. It has no SRS requirement yet, so it is an open decision.
+
+**Six functions exceeds the class cap** of five including Login. The team accepted the deviation and it is recorded as an open item.
+
+**The strict diagram order.**
+
+1. Use case diagram, the foundation.
+2. Detailed use case, finalized from the use case diagram.
+3. Activity diagrams, started only after the detailed use case. Two deadlines.
+4. Swimlane diagrams, after the activity diagrams.
+
+**The detailed use case D2.1** is drafted at `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio`, with the transcription `02-Diagrams/D2.1-DetailedUseCaseDiagram.md`. Regenerate with `python 02-Diagrams/tools/build_d21.py`. It is a draft pending approval.
 
 ---
 

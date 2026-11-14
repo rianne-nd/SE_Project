@@ -6,7 +6,7 @@
 
 **Sources.** The SE Manual VER3_2026 (timetables and appendices), the Module 7 class notes of November 13, 2026, and the project's own files.
 
-**Last checked:** November 14, 2026.
+**Last checked:** November 15, 2026.
 
 ---
 
@@ -32,6 +32,17 @@ Transcribed from the class whiteboard. Chapter markers are course coverage, not 
 ---
 
 ## 2. SE1, what is done and what is left
+
+### 2.0 Scope change, November 15, 2026
+
+Actors are now **Customer, Owner, and Staff**, and `Admin` is retired. The **six main functions** are Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. Manage Payments leaves the use case model and Register Account is added for the Customer. **`03-SRS/SRS.md` is deliberately unchanged** and waits on approval of the detailed use case D2.1.
+
+**The strict diagram order.** Each diagram depends on the one before it.
+
+1. Use case diagram.
+2. Detailed use case.
+3. Activity diagrams, two deadlines.
+4. Swimlane diagrams, after the activity diagrams.
 
 ### 2.1 By deliverable
 
@@ -73,8 +84,8 @@ Source of truth is `03-SRS/SRS.md` section 5.4. The manual's Appendix C is the t
 
 | Figure | What | State |
 |---|---|---|
-| D2.1 | Detailed use case, all main functions plus subfunctions, one combined diagram | Partly exists, Manage Services only. One of five functions |
-| D2.2 | Swimlane diagram, one per main function, five total | One of five exists, Manage Booking. Admin is correct for now, so the file only needs the title fixed and the missing steps added |
+| D2.1 | Detailed use case, all main functions plus subfunctions, one combined diagram | **Drafted, pending approval.** `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` covers six functions with Customer, Owner, and Staff. The older PNG covers Manage Services only |
+| D2.2 | Swimlane diagram, one per main function, six total | One exists, Manage Booking. It still uses Admin and needs the Owner, Staff, and Customer split. Blocked on the detailed use case |
 | D2.3 | System sequence diagram, one, actor to system | Missing |
 | D2.4.x | Subsystem sequence diagrams | **SE2 only** per the manual |
 | D3 | E-R diagram, crow's foot, primary key underlined | Missing |
@@ -87,7 +98,7 @@ Source of truth is `03-SRS/SRS.md` section 5.4. The manual's Appendix C is the t
 Full guidance is in `00-Lessons/Lesson_STP.md` and `05-STP/README.md`.
 
 - [ ] Confirm the appendix reference. The class note said "Appendix B". The VER3_2026 manual places the STP in **Appendix D** and the SRS in Appendix B
-- [ ] 1.1 Test items, from the SRS and the SDD. Top level, the five main functions. Lower level, units and modules such as password encryption
+- [ ] 1.1 Test items, from the SRS and the SDD. Top level, the main functions. Under the November 15 model there are six, pending the SRS revision. Lower level, units and modules such as password encryption
 - [ ] 1.2 Test approach, Master Test Plan. Manual testing as the strategy, alpha and beta and system test as the levels, environment, pre- and post-conditions
 - [ ] 1.2 Acceptance Test Plan. UAT scope, sign-off basis, mention the RTM to be built in SE2
 - [ ] 2.1 Features to be tested, from the user's point of view

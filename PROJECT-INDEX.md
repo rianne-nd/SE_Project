@@ -2,7 +2,9 @@
 
 **What this file is:** the map of this folder. Start here. It says what every file is, which one is authoritative, and what is still open.
 
-**Last updated:** November 14, 2026, after the R-5 activity blueprint was reviewed, the SRS folder gained an AI navigation layer, and the harness handoff was prepared. Every path below is current.
+**Last updated:** November 15, 2026, after the use case model changed to three actors and six main functions and the detailed use case D2.1 was drafted. Every path below is current.
+
+> **Scope change, November 15, 2026, pending SRS revision.** Actors are Customer, Owner, and Staff. The six main functions are Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. `03-SRS/SRS.md` and its generated indexes are unchanged until the detailed use case is approved.
 
 ---
 
@@ -98,9 +100,13 @@
 | `Fishbone-Branch-Measurements.png` | Measurements branch crop |
 | `Activitydiagram_Grp4 - 3ITE-Booking.drawio.png` | Booking activity flow |
 | `Activitydiagram_Grp4 - 3ITE-Login.drawio.png` | Login activity flow |
-| `UseCase_Activity.png` | Use case and activity reference |
+| `UseCase_Activity.png` | Use case and activity reference. Stale, Admin and four functions |
+| `Grp4_UseCase-[UPDATED] Use-Case.drawio.png` | **The revised use case diagram, uploaded November 15, 2026.** Three actors, Customer, Owner, and Staff, and six main functions. The new authoritative model, not yet reflected in Figure R-3 |
+| `D2.1-DetailedUseCaseDiagram.md` | **Transcription of the D2.1 detailed use case diagram.** Every bubble and every connector, with the include and extend directions |
+| `Grp4_UseCase-Notes _ Detailed Use-Case.drawio.png` | Class reference. The detailed use case example from the lesson |
+| `Grp4_UseCase_[Example] DetailedUseCaseDiagram.drawio.xml` | Class reference. The example drawio source, used for the shape styles |
 | `Blueprint-SRS-Diagrams.md` | **Blueprint for Figure R-3, the use case diagram.** Five main functions, the drawing convention, and the map of the ten activity canvases. The activity flows live in `03-SRS/R5-Steps-For-Aurora.md` |
-| `Blueprint-SDD-Diagrams.md` | **Blueprint for the SDD diagrams.** Five swimlanes and the one combined detailed use case, as Mermaid code plus written specifications |
+| `Blueprint-SDD-Diagrams.md` | **Blueprint for the SDD diagrams.** Six swimlanes and the one combined detailed use case, revised to Customer, Owner, and Staff, as Mermaid code plus written specifications |
 | `README.md` | What belongs here and the rules for diagrams |
 
 ### 02-Diagrams generated output
@@ -109,10 +115,13 @@
 |---|---|
 | `02-Diagrams/MERMAID-DIAGRAMS.md` | **All eleven diagrams in one file, as Mermaid.** Open in Obsidian and each block renders. The fastest way to read or check a diagram without draw.io |
 | `02-Diagrams/mermaid/mmd/` | Raw `.mmd` source per diagram. Paste into mermaid.live |
-| `02-Diagrams/drawio/` | **Eleven editable diagrams.** Figure R-3 plus the ten R-5 canvases. Open in draw.io, adjust, export PNG |
-| `02-Diagrams/svg/` | The same eleven as SVG previews. Open in a browser |
+| `02-Diagrams/drawio/` | **Twelve editable diagrams.** Figure R-3, the ten R-5 canvases, and D2.1. Open in draw.io, adjust, export PNG |
+| `02-Diagrams/svg/` | The same twelve as SVG previews. Open in a browser |
+| `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` | **The detailed use case diagram, D2.1.** Six main functions, three actors, includes and extends. Draft pending approval |
+| `02-Diagrams/svg/D2.1-DetailedUseCaseDiagram.svg` | SVG preview of D2.1 |
 | `02-Diagrams/tools/build_r5.py` | Generates the ten R-5 canvases from the Mermaid in `03-SRS/R5-Steps-For-Aurora.md` |
 | `02-Diagrams/tools/build_r3.py` | Generates Figure R-3, the use case diagram |
+| `02-Diagrams/tools/build_d21.py` | Generates the D2.1 detailed use case diagram, its SVG preview, and its transcription. Self-checks overlaps and counts |
 | `02-Diagrams/tools/build_diagrams.py` | Shared drawing code |
 | `02-Diagrams/tools/mermaid_flow.py` | Mermaid flowchart parser |
 
@@ -121,6 +130,7 @@
 ```powershell
 python 02-Diagrams/tools/build_r5.py
 python 02-Diagrams/tools/build_r3.py
+python 02-Diagrams/tools/build_d21.py
 ```
 
 **Not generated.** The PNG exports. Export each `.drawio` by hand.
@@ -148,7 +158,7 @@ python 02-Diagrams/tools/build_r3.py
 
 | File | What it is |
 |---|---|
-| `SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png` | Detailed use case diagram |
+| `SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png` | Older detailed use case diagram. Manage Services only, five-function model, Admin actor. Superseded by the new D2.1 draft |
 | `SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png` | Swimlane diagram |
 | `SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
 | `README.md` | What belongs here, the figure status per SRS section 5.4, and what the STP takes from the SDD |

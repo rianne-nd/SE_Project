@@ -6,6 +6,27 @@
 
 ---
 
+## 2026-11-15, seventh entry. The use case model change, SRS revision pending
+
+### What changed outside the SRS
+
+- The team adopted a new use case model. Actors are **Customer, Owner, and Staff**, and `Admin` is retired.
+- Six main functions: Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs.
+- Manage Payments leaves the use case model and Register Account is added for the Customer.
+- The detailed use case diagram D2.1 is drafted at `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio`, with the transcription `02-Diagrams/D2.1-DetailedUseCaseDiagram.md`.
+
+### SRS.md is deliberately unchanged
+
+- The canonical SRS still describes five main functions with Customer and Admin. It waits on approval of the detailed use case.
+- The generated files, `SRS-MAP.md`, `REQUIREMENTS-INDEX.md`, `TRACEABILITY-MAP.md`, and `GLOSSARY.md`, were **not regenerated**, because `SRS.md` did not change.
+- `AGENTS.md` invariants 5 and 6 now mark the new model as pending rather than settled. The FR-SC-06 and FR-SC-05 gap rows are reopened by the actor split.
+
+### Open items
+
+Manage Payments drop, the six-function deviation from the class cap, Register Account, and the booking subfunction overlap. See `../DECISIONS-NEEDED.md`.
+
+---
+
 ## 2026-11-15, sixth entry. All diagrams consolidated into one Mermaid file
 
 ### One file to read every diagram

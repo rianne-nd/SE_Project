@@ -1,6 +1,8 @@
 # Decisions before the SRS figures and the SDD
 
 > **Status update, November 14, 2026.** Decision 1 is **DECIDED**: the owner and staff are one back-office actor named **Admin**, temporarily. This resolves Decisions 2 and 3 as well, because Admin covers both roles. Only Decision 4, on S9.5, is still open. The rows below are kept for the record.
+>
+> **Status update, November 15, 2026. Decision 1 is REVERSED.** The team adopted a new use case model. Actors are **Customer, Owner, and Staff**, and Admin is retired. This restores the three user classes in `03-SRS/SRS.md` section 2.2. Decisions 2 and 3 are open again under the new actor split. Four new decisions follow.
 
 **What this file is.** A one-page brief for the group. Four decisions block the SRS figures and the SDD. Each decision has the current SRS wording, the options, the impact, and a recommendation.
 
@@ -12,7 +14,56 @@
 
 ---
 
-## Decision 1: Are Owner and Staff one back-office role or two? DECIDED
+## New decisions from the November 15 model change
+
+These block the SRS revision and the approval of the detailed use case.
+
+### Decision A: Manage Payments leaves the use case model
+
+**What changed.** The updated use case diagram has no Manage Payments ellipse. It shows Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs.
+
+**Why it matters.** The SRS has FR-PY-01 to FR-PY-05 and two activity canvases, R-5.5a and R-5.5b, built on Manage Payments. Dropping the main function leaves those without a home in the use case model.
+
+| Option | What it means | Consequence |
+|---|---|---|
+| **A. Drop it, current** | Remove Manage Payments as a main function and reach payments through Manage Booking | The five FRs and two canvases need remapping or retiring |
+| **B. Restore it** | Add Manage Payments back, making seven main functions | Further over the class cap of five |
+| **C. Fold it into Manage Booking** | Payment steps become Manage Booking subfunctions | Fewer functions, but the booking flow grows |
+
+**Recommendation: A or C.** Keep the five payment requirements and decide whether they attach to Manage Booking or retire.
+
+### Decision B: Six main functions against a cap of five
+
+**What changed.** The weekly-notes rule caps main functions at five including Login. The updated diagram has six.
+
+| Option | What it means | Consequence |
+|---|---|---|
+| **A. Accept six, current** | Record the deviation and proceed | Needs the PM to confirm before the defense |
+| **B. Merge to five** | Combine Manage Account and Manage Logs, or fold Manage Logs into Manage Account | Keeps the cap, changes the diagram |
+| **C. Count non-login only** | Treat the cap as five business functions plus Login | Needs the professor to confirm |
+
+**Recommendation: confirm with the PM.** The cap is a course rule, so a deviation should be a recorded team decision.
+
+### Decision C: Register Account is new scope
+
+**What changed.** The Customer legend adds Register Account under Login. The SRS has no registration requirement, and the earlier blueprint said registration is not in the SRS.
+
+| Option | What it means | Consequence |
+|---|---|---|
+| **A. Add registration** | A new use case and a new requirement with evidence | New scope and new tests |
+| **B. Remove the bubble** | Customer accounts are created by the Owner through Register Staff | No new scope, but the diagram changes |
+
+**Recommendation: B unless the client confirmed self-registration.** Registration without evidence violates the no evidence no requirement rule.
+
+### Decision D: Booking subfunction overlap
+
+**What changed.** The updated diagram lists View Booking, View Bookings, and View Booking Request, plus Update Booking and Edit Booking.
+
+**Recommendation.** Confirm the intended split before the activity and swimlane diagrams, because they inherit the subfunctions.
+
+---
+
+## Decision 1: Are Owner and Staff one back-office role or two? DECIDED, THEN REVERSED
 
 **The question.** Do we keep Owner and Staff as two separate actors, or merge them into one back-office role?
 

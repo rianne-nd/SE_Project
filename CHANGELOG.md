@@ -6,6 +6,41 @@
 
 ---
 
+## 2026-11-15, the use case model change and the detailed use case diagram
+
+### The model
+
+- The team adopted a new use case model. Actors are **Customer**, **Owner**, and **Staff**. `Admin` is retired. This restores the three user classes already in `03-SRS/SRS.md` section 2.2 and reverses Decision 1, the temporary Admin merge.
+- Six main functions: Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs.
+- **Manage Payments leaves the use case model**, following the updated diagram. Its five requirements and two activity canvases stay in the SRS and are recorded as an open decision.
+- **Register Account** is added for the Customer. The SRS has no requirement for it, so it is recorded as an open decision.
+- Six main functions exceeds the weekly-notes cap of five including Login. The team accepted the deviation and it is recorded as an open item.
+
+### Diagram built
+
+- `02-Diagrams/tools/build_d21.py` generates the SDD figure **D2.1**, the one combined detailed use case diagram.
+- Outputs: `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio`, `02-Diagrams/svg/D2.1-DetailedUseCaseDiagram.svg`, and the transcription `02-Diagrams/D2.1-DetailedUseCaseDiagram.md`.
+- 36 bubbles, 16 associations, 10 includes, 20 extends. Zero overlaps. The builder self-checks overlaps and counts on every run.
+- Style is the plain drawio default from the class example. White fill, black outline, black text.
+- The diagram is a **draft pending approval**. The SRS figures are not redrawn.
+
+### The strict diagram order
+
+The diagrams depend on one another, so the order is enforced.
+
+1. Use case diagram, the foundation.
+2. Detailed use case, which can only be finalized from the use case diagram.
+3. Activity diagrams, split into two deadlines, started only after the detailed use case.
+4. Swimlane diagrams, which require the finished activity diagrams.
+
+### Documentation
+
+- `README.md`, `PROJECT-CHECKLIST.md`, `PROJECT-INDEX.md`, `PROJECT-MEMORY.md`, `HANDOFF-TO-NEXT-HARNESS.md`, `DECISIONS-NEEDED.md`, `02-Diagrams/README.md`, `02-Diagrams/Blueprint-SDD-Diagrams.md`, `04-SDD/README.md`, and `03-SRS/AGENTS.md` were updated to record the new model and its pending status.
+- **`03-SRS/SRS.md`, the generated indexes, and the SRS figures are deliberately unchanged.** They wait on approval of the detailed use case.
+- The repository is pushed. Commit history is current on `origin/main`.
+
+---
+
 ## 2026-11-15, version control and diagram consolidation
 
 ### Repository

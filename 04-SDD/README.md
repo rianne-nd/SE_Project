@@ -25,20 +25,20 @@ A solution is only useful if the developers know what it looks like. From the fe
 
 | File | What it is |
 |---|---|
-| `SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png` | Detailed use case diagram, currently Manage Services only and using Admin. One of five functions |
-| `SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png` | Swimlane diagram, currently Manage Booking and using Admin. One of five functions |
+| `SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png` | Older detailed use case diagram, Manage Services only and using Admin. Superseded by the new D2.1 draft |
+| `SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png` | Swimlane diagram, Manage Booking, still using Admin. Needs the Customer, Owner, and Staff split |
 | `SAMPLE_SDD diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
 | `SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
 | `AppendixC_Software design document.pdf` | **The manual's template.** All eight required figures are defined there |
 
 ## Figure status
 
-Cross-checked against `../03-SRS/SRS.md` section 5.4, which is the handover list. The five main functions are Login, Manage Services, Manage Booking, Manage Inquiries, and Manage Payments.
+Cross-checked against `../03-SRS/SRS.md` section 5.4, which is the handover list. The SRS still lists five main functions: Login, Manage Services, Manage Booking, Manage Inquiries, and Manage Payments. **The November 15 model uses six**, adding Manage Account and Manage Logs and dropping Manage Payments. The SRS revision is pending.
 
 | Figure | What it is | State |
 |---|---|---|
-| D2.1 | Detailed use case, all main functions plus subfunctions, one combined diagram | Partly exists, Manage Services only. One of five functions |
-| D2.2 | Swimlane diagram, one per main function, five total | One of five exists, Manage Booking. It still uses Admin and needs the Staff and Owner split |
+| D2.1 | Detailed use case, all main functions plus subfunctions, one combined diagram | **Drafted, pending approval.** `../02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio`, six functions and 36 bubbles. The older PNG covers Manage Services only |
+| D2.2 | Swimlane diagram, one per main function, six under the new model | One exists, Manage Booking. It still uses Admin and needs the Customer, Owner, and Staff split. Blocked on the detailed use case |
 | D2.3 | System sequence diagram, one, actor to system | Missing |
 | D2.4.x | Subsystem sequence diagrams | **SE2 only**, per the manual |
 | D3 | E-R diagram, crow's foot, attributes, primary key underlined | Missing |
@@ -58,6 +58,6 @@ The Software Test Plan uses this folder twice. See `../05-STP/README.md`.
 ## Rules
 
 - Keep the `.drawio` source beside every `.png`.
-- One swimlane per main function, five total, with a lane for each actor involved. Use Customer and Admin. Admin covers the owner and the staff for now, so keep one Admin lane and do not split it yet.
+- One swimlane per main function, six under the new model, with a lane for each actor involved. Use Customer, Owner, and Staff. Admin is retired. The swimlanes are blocked until the detailed use case is approved.
 - Anonymize the client as **Client A**.
 - Follow the build order in `PROJECT-MEMORY.md` section 12 unless the SRS overrides it.

@@ -8,7 +8,7 @@
 
 **Last prepared:** November 15, 2026.
 
-**Repository:** https://github.com/rianne-nd/SE_Project, **private**. Initial commit made locally. **Push pending GitHub sign-in**, see `GIT-SETUP.md`. Commit history plus `CHANGELOG.md` at the root.
+**Repository:** https://github.com/rianne-nd/SE_Project, **private**. **Pushed and current.** `origin/main` matches the local `main`. On this machine the bundled `niugit` cannot complete TLS, so use the standard Git for Windows at `C:/Program Files/Git/cmd/git.exe` for any push. Commit history plus `CHANGELOG.md` at the root.
 
 ---
 
@@ -31,24 +31,26 @@ Treat 03-SRS/SRS.md as canonical. Do not hand-edit SRS-MAP.md, REQUIREMENTS-INDE
     python 03-SRS/tools/build_srs_index.py
     python 03-SRS/tools/validate_docs.py
 
-Current baseline: FR 45, NFR 30, UC 10, entities 17, 5 main functions, 10 activity canvases. The validator must print Result: PASS.
+Current baseline in the SRS: FR 45, NFR 30, UC 10, entities 17, 5 main functions, 10 activity canvases. The validator must print Result: PASS.
+
+**Scope change, November 15, 2026, pending SRS revision.** The team adopted a new use case model. Actors are **Customer, Owner, and Staff**, and Admin is retired. The six main functions are Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. Manage Payments leaves the use case model and Register Account is added for the Customer. The SDD detailed use case D2.1 is drafted for approval. **SRS.md, its generated indexes, and the SRS figures are deliberately unchanged** and still describe the earlier model.
 
 Preserve these rules:
 - Client A only. Never restore the real business name or personal names.
 - No em dash, en dash, or semicolon in deliverable prose.
-- Actors are **Customer and Admin**. Admin covers both the owner and the staff for now. This is a decided, temporary team decision, dated November 14, 2026. The split returns in a later phase. Do not use Manage Login.
-- The five functions are Login, Manage Services, Manage Booking, Manage Inquiries, and Manage Payments.
+- The new actors are **Customer, Owner, and Staff**. Do not use Admin in new work. Do not use Manage Login. The function is Login.
+- The new main functions are Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs.
 - Ten R-5 canvases: R-5.1, R-5.2a/b, R-5.3a/b/c, R-5.4a/b, R-5.5a/b.
 - No evidence, no requirement. Do not invent a P, A, S, experiment, or result.
 - S5.1, S4.2, and S13.2 are excluded. S9.5 is deferred, not deleted.
 
-Order of work:
-1. The actor decision is settled. **Admin is the single back-office actor** and covers the owner and the staff until the split returns. FR-SC-06 and the FR-SC-05 and UC-10 conflict are closed by it. Only S9.5 is still open, and the recommendation is to keep it deferred.
-2. Redraw the three stale PNGs: UseCase_Activity.png, the Login activity PNG, and the Booking activity PNG. The use case PNG now needs only two actors.
-3. Draw the eight missing R-5 canvases from the Mermaid source in 03-SRS/R5-Steps-For-Aurora.md.
-4. Validate the SRS.
-5. Redraw SDD D2.1 as one combined five-function detailed use case, and D2.2 as five swimlanes, one per function. Keep a single Admin lane. Do not split it yet.
-6. Then D2.3, mockups, and the STP. D3, Table 3, and D4 can run in parallel because they depend on the entities, not the figures.
+Order of work, strict, because each diagram depends on the one before it:
+1. **Use case diagram.** The foundation. A revised version exists as a PNG in 02-Diagrams. The SRS figure R-3 is not redrawn yet.
+2. **Detailed use case.** D2.1 is drafted at 02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio. It needs team approval before the SRS follows.
+3. **Activity diagrams.** Start only after the detailed use case is approved. Two deadlines.
+4. **Swimlane diagrams.** Require the finished activity diagrams.
+5. Then D2.3, mockups, and the STP. D3, Table 3, and D4 can run in parallel because they depend on the entities, not the figures.
+6. Validate the SRS with python 03-SRS/tools/validate_docs.py.
 
 See section 7 of the handoff for the full task list, section 8 for the unresolved gaps, and section 9 for the rules that fail silently.
 ```
@@ -63,14 +65,14 @@ See section 7 of the handoff for the full task list, section 8 for the unresolve
 | Course | Software Engineering 1, 3-IT3, Group 4 |
 | Current phase | Design. The SRS is written, version 1.0. SRS and SDD figures are in progress. The STP is not started |
 | Canonical document | `03-SRS/SRS.md` |
-| Main functions | Login, Manage Services, Manage Booking, Manage Inquiries, Manage Payments |
+| Main functions | New model, pending SRS revision: Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, Manage Logs. The SRS still lists Manage Payments |
 | Functional requirements | 45 across 8 modules |
 | Non-functional requirements | 30 |
 | Use case descriptions | 10 |
 | Data entities | 17 |
 | R-5 canvases | 10 for 5 functions |
-| Open decisions | 7 |
-| Git | No repository. All changes are local files |
+| Open decisions | 7 in the SRS, plus the scope-change items in DECISIONS-NEEDED.md |
+| Git | Pushed. origin/main matches local main |
 
 **The three deliverables in progress.**
 
@@ -119,9 +121,20 @@ The SRS is complete as a text document. It has nine sections, 45 functional requ
 | Main functions | 5 |
 | Activity canvases | 10 |
 
-**The five main functions and their actors.**
+**The main functions and their actors. New model, pending SRS revision.**
 
-Admin is the single back-office actor and covers both the owner and the staff, by team decision. The client's restriction is kept as an account level permission flag. The split returns in a later phase.
+The team adopted a new model on November 15, 2026. Actors are Customer, Owner, and Staff, and Admin is retired. Six main functions replace the earlier five. `03-SRS/SRS.md` is deliberately unchanged.
+
+| Function | Actors |
+|---|---|
+| Login | Customer, Owner, Staff |
+| Manage Services | Customer, Owner, Staff |
+| Manage Booking | Customer, Owner, Staff |
+| Manage Inquiries | Customer, Owner, Staff |
+| Manage Account | Customer, Owner, Staff |
+| Manage Logs | Owner |
+
+The earlier SRS model, still in `03-SRS/SRS.md` until approval.
 
 | Function | Actors |
 |---|---|
@@ -150,7 +163,9 @@ Admin is the single back-office actor and covers both the owner and the staff, b
 | R-5.5a | Manage Payments, customer side | `.drawio` and `.svg` generated |
 | R-5.5b | Manage Payments, admin side | `.drawio` and `.svg` generated |
 
-**Figure R-3** is also generated, at `02-Diagrams/drawio/R-3-UseCaseDiagram.drawio`. Two actors, Customer and Admin, five main functions, no subfunctions, no include or extend arrows.
+**Figure R-3** is also generated, at `02-Diagrams/drawio/R-3-UseCaseDiagram.drawio`. Two actors, Customer and Admin, five main functions, no subfunctions, no include or extend arrows. **This still matches `03-SRS/SRS.md` and is unchanged.**
+
+**A revised use case diagram exists separately**, uploaded November 15, 2026 as `02-Diagrams/Grp4_UseCase-[UPDATED] Use-Case.drawio.png`. It shows the new three actors and six functions. `R-3` is not regenerated from it yet, pending approval of the detailed use case.
 
 **Regenerate after any Mermaid edit.**
 
@@ -376,7 +391,7 @@ All eight exist now as `.drawio` and `.svg`. **What remains is the PNG export an
 
 ### 7.4 SDD figures
 
-**D2.1 Detailed use case.** One combined diagram covering all five main functions and their subfunctions. Use `02-Diagrams/Blueprint-SDD-Diagrams.md` section 3. Do not add Register Account. Do not put Owner on Manage Inquiries.
+**D2.1 Detailed use case.** **Drafted, pending approval.** One combined diagram covering all six main functions and their subfunctions. Generated by `02-Diagrams/tools/build_d21.py` into `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio`, with the transcription `02-Diagrams/D2.1-DetailedUseCaseDiagram.md`. Owner reaches all six functions. Customer and Staff reach five, all but Manage Logs. Register Account is included because the updated diagram shows it.
 
 **D2.2 Swimlanes.** Five, one per main function. Use Customer, Admin, System, and API lanes as appropriate. Keep one Admin lane and do not split it yet. The existing Manage Booking swimlane needs the title fixed and the missing pax, price, required-field, and acknowledgment steps added. Use sections 2.1 to 2.5 of the SDD blueprint.
 
@@ -395,7 +410,7 @@ All eight exist now as `.drawio` and `.svg`. **What remains is the PNG export an
 Follow `05-STP/README.md` and `00-Lessons/Lesson_STP.md`.
 
 - Confirm the appendix reference. The manual says Appendix D.
-- Test items come from the SRS and the SDD. The five main functions are the top level.
+- Test items come from the SRS and the SDD. The main functions are the top level. Under the November 15 model there are six, pending the SRS revision.
 - Test approach, acceptance test plan, features to be tested, pass or fail criteria, test deliverables.
 - Minimum one test case per main function in SE1.
 - Keep the SE1 STP mainly narrative. Execution, results, and the RTM belong to SE2.

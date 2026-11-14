@@ -6,14 +6,16 @@
 
 ---
 
+> **November 15, 2026 model change.** Actors are now **Customer**, **Owner**, and **Staff**, and `Admin` is retired. The **six main functions** are Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. Manage Payments leaves the use case model. **Section 1 and section 3 are current. Section 2 is retained for its flow content but every Admin lane is stale** until the detailed use case is approved. The generated detailed use case is `D2.1-DetailedUseCaseDiagram.md`.
+
 ## 1. How many, exactly
 
 | Diagram | Rule from class | Count |
 |---|---|---|
-| **Swimlane** | Process flow, **one per main function**, one lane per actor | **5**, one for each of Login, Manage Services, Manage Booking, Manage Inquiries, Manage Payments |
-| **Detailed use case** | *"Need lang isa. But you need to create all main functions, and combine into one diagram."* | **1**, one combined diagram showing all five main functions with their subfunctions |
+| **Swimlane** | Process flow, **one per main function**, one lane per actor | **6** under the November 15 model, one for each of Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs |
+| **Detailed use case** | *"Need lang isa. But you need to create all main functions, and combine into one diagram."* | **1**, one combined diagram showing all six main functions with their subfunctions |
 
-**Why the count changed.** The earlier version said four swimlanes because it followed the old four-function sketch. SRS section 5.1 has five main functions, so the SDD needs five swimlanes. The detailed use case stays one combined diagram, as the class rule says.
+**Why the count changed.** The earlier version said four swimlanes because it followed the old four-function sketch. SRS section 5.1 has five main functions, and the November 15 model has six. The swimlane count follows the current model. The detailed use case stays one combined diagram, as the class rule says.
 
 ### What already exists
 
@@ -22,11 +24,13 @@
 | Swimlane, Manage Booking | **Exists, needs changes.** `../04-SDD/SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png`. Lanes are Customer, System, API, Admin. The title says Manage Bookings |
 | Swimlane, Login, Manage Services, Manage Inquiries, Manage Payments | **Missing** |
 | Detailed use case, Manage Services | **Exists, partial.** Shows Add, Remove, Update, View Services with Extends and Includes. Uses Admin and covers one function |
-| Detailed use case, combined | **Missing.** The existing one covers services only, not all five main functions |
+| Detailed use case, combined | **Drafted, pending approval.** `D2.1-DetailedUseCaseDiagram.md` covers all six functions with 36 bubbles and the Customer, Owner, and Staff actors |
 
 ---
 
 ## 2. Swimlane diagrams
+
+> **Stale under the November 15 model.** The flow content below is still useful, but every lane named **Admin** must become **Customer**, **Owner**, or **Staff** when the swimlanes are drawn. The swimlanes are blocked until the detailed use case is approved. Section 1 and section 3 are current.
 
 **The rules.** One per main function. One lane for each actor involved. The SRS actors are **Customer** and **Admin**. Admin covers both the owner and the staff for now, so the existing Admin lane in the Manage Booking swimlane is correct and can be kept. System and API lanes are allowed because they carry system work and email. In a later phase, Admin splits into separate Staff and Owner lanes.
 
@@ -275,11 +279,28 @@ flowchart TD
 
 ## 3. Detailed use case diagram, one combined
 
+> **Built, pending approval.** The generated diagram is `D2.1-DetailedUseCaseDiagram.md`, with the source at `drawio/D2.1-DetailedUseCaseDiagram.drawio`. Regenerate with `python 02-Diagrams/tools/build_d21.py`. **The Mermaid sketch below is superseded** by the generated diagram and is kept only for the arrow direction rules. It still shows five functions.
+
+### 3.1 What the generated diagram contains
+
+| Item | Value |
+|---|---|
+| Actors | Customer, Owner, Staff |
+| Main functions | Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, Manage Logs |
+| Subfunctions | 30 |
+| Bubbles | 36 |
+| Associations | Customer 5, Owner 6, Staff 5 |
+| Includes | 10, main function to subfunction |
+| Extends | 20, subfunction to main function |
+| Style | Plain drawio default. White fill, black outline, black text |
+
+The full bubble list and connector table are in `D2.1-DetailedUseCaseDiagram.md`. Do not restate them here.
+
 **The rule.** Main functions plus subfunctions. **Includes** means part of the function, drawn as a dashed arrow from the main function to the included use case. **Extends** means an optional subsequence, drawn as a dashed arrow from the extending use case **back to** the main function.
 
 **The class example, which sets the pattern.** Login is the main function. Forgot Password **extends** Login. Email Verification **includes** under Forgot Password. Register Account **extends** Login. Email Verification **includes** under Register Account.
 
-**What this project takes from the example.** The arrow pattern only. **Register Account is not in the SRS**, so it is not drawn. The SRS has login and password recovery, not registration. Do not add a registration bubble without a requirement and evidence.
+**What this project takes from the example.** The arrow pattern only. **Register Account is now drawn**, because the November 15 diagram lists it under Customer. It still has no SRS requirement, so it is an open decision. Do not treat it as settled scope.
 
 ```mermaid
 flowchart LR
@@ -370,7 +391,7 @@ flowchart LR
     P4 -.->|extends| M5
 ```
 
-**Actor associations.** These follow SRS section 5.1. Customer and Admin both reach Login. Admin reaches all five functions, including Manage Inquiries. At the account level, only the owner flag should manage the catalog and see payment records.
+**Actor associations.** These follow the November 15 model. Owner reaches all six functions. Customer and Staff reach five, all but Manage Logs. At the account level, only the owner manages the catalog, the staff accounts, and the logs.
 
 **Arrow direction rules, the part people get wrong.**
 
@@ -385,17 +406,17 @@ flowchart LR
 
 ## 4. Checklist before submitting the SDD diagrams
 
-- [ ] Five swimlanes, one per main function
-- [ ] Every swimlane uses Customer and Admin. Do not split Admin into Staff and Owner lanes yet
+- [ ] Six swimlanes under the current model
+- [ ] Every swimlane uses Customer, Owner, and Staff. Admin is retired
 - [ ] Every swimlane has a lane for each actor involved, and nothing in a lane the actor cannot do
 - [ ] Every message from an actor goes to System, not to another actor
 - [ ] The API lane is used only for email sending
-- [ ] **One** detailed use case diagram, combining all five main functions
+- [ ] **One** detailed use case diagram, combining all six main functions
 - [ ] Includes arrows point from main function to subfunction
 - [ ] Extends arrows point from subfunction back to main function
-- [ ] Register Account is not drawn, because it is not in the SRS
-- [ ] Admin is associated with all five functions, including Manage Inquiries
-- [ ] Every main function on the diagram exists on the SRS use case diagram too
-- [ ] Lane names match the actor names used in the SRS
+- [ ] Register Account is drawn, because the updated diagram shows it. Confirm whether it becomes a requirement
+- [ ] Owner is associated with all six functions. Customer and Staff are associated with five, all but Manage Logs
+- [ ] Every main function on the diagram belongs to the current model. The SRS use case diagram is not redrawn yet
+- [ ] Lane names match the current model. The SRS still says Admin until the revision
 - [ ] The `.drawio` source is beside every `.png`
 - [ ] No real business name in any label

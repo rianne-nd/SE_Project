@@ -85,12 +85,12 @@
 
 ## 4. Hard invariants
 
-1. **Counts are read, not remembered.** As of November 14, 2026 the counts are 45 functional requirements, 30 non-functional requirements, 10 use cases, 17 entities, 5 main functions, and 10 activity canvases. Re-read `SRS-MAP.md` before quoting them.
+1. **Counts are read, not remembered.** As of November 15, 2026 the SRS counts are 45 functional requirements, 30 non-functional requirements, 10 use cases, 17 entities, and 10 activity canvases. The new use case model uses **6** main functions and the SRS still uses 5. Re-read `SRS-MAP.md` before quoting SRS counts.
 2. **No evidence, no requirement.** Every functional requirement traces to a problem, an assumption, a solution, and an experiment or a direct client statement. Do not invent any part of that chain.
 3. **Three excluded solutions must never become features or test cases:** S5.1, S4.2, and S13.2. Their experiments pivoted.
 4. **S9.5 is deferred, not deleted.** Do not build it or write a test case for it until the assumption is restated positively and a new experiment supports it.
-5. **Actors are Customer and Admin.** Admin covers both the owner and the staff for now. This is a deliberate, temporary team decision. The owner and staff split returns in a later phase. The client's restriction is preserved as an account level permission flag, not as a separate actor. Do not use Manage Login. The function is Login.
-6. **Five main functions and ten canvases.** Do not add a function or a canvas without an explicit decision from the team.
+5. **Actor model, changed November 15, 2026, pending SRS revision.** The team adopted **Customer, Owner, and Staff** and retired Admin. `SRS.md` still says Customer and Admin and is deliberately unchanged until the detailed use case is approved. Use Customer, Owner, and Staff for new work. Do not use Manage Login. The function is Login.
+6. **Main functions, six under the new model.** The new model uses Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. `SRS.md` still lists five, with Manage Payments. The revision is pending. The ten R-5 canvases are unchanged. Do not add a function or a canvas without an explicit decision from the team.
 7. **R-5 notation.** Bars are only for work that runs at the same time. Alternative choices use diamonds with one guard per branch. Do not add swimlanes.
 8. **Client A in every deliverable.** Never restore the real business name or personal names.
 9. **House punctuation.** Do not use em dashes, en dashes, or semicolons in deliverable prose. Use a period or a comma.
@@ -108,10 +108,10 @@ These are real and unresolved. Do not silently fix them.
 |---|---|---|
 | Catalog maintenance has no FR | Add, edit, and remove exist only in UC-10 and the section 2.2 matrix. Admin owns the catalog, and only the owner level flag should change it | `SRS.md` UC-10 |
 | Inquiry reply has no FR | UC-09 step 5 says Admin answers, but no FR-IQ states the reply | `SRS.md` UC-09 |
-| FR-SC-06, resolved | The toggle now belongs to Admin, which is consistent with the catalog also belonging to Admin | Closed by the Admin decision |
-| FR-SC-05 and UC-10, resolved | UC-10 now names Admin and includes the slot lookup at step 6 | Closed by the Admin decision |
+| FR-SC-06, reopened | The toggle belonged to Admin, which merged the owner and the staff. The November 15 model separates them again | Reopened by the actor split |
+| FR-SC-05 and UC-10, reopened | UC-10 names Admin and includes the slot lookup at step 6. The actor split needs the Owner and Staff roles restated | Reopened by the actor split |
 | The STP appendix is unresolved | Class notes say Appendix B, the manual says Appendix D | `../05-STP/README.md` |
-| Six open decisions remain | Notification channel, S4.1 meaning, S9.5, experiments 5 and 6 and 7, peak volume, real business name. The Owner and Staff split is decided for now | `SRS.md` section 9 |
+| Open decisions | Notification channel, S4.1 meaning, S9.5, experiments 5 and 6 and 7, peak volume, real business name. Plus the November 15 items: Manage Payments, the six-function cap, Register Account, and the booking subfunction overlap | `SRS.md` section 9 and `../DECISIONS-NEEDED.md` |
 
 If a task depends on one of these, state the gap and ask before changing scope.
 
@@ -123,9 +123,9 @@ Stop and ask the user when a request would:
 
 1. Add a requirement with no P, A, S, experiment, result, or direct client statement.
 2. Reintroduce S5.1, S4.2, or S13.2 as a feature or a test case.
-3. Change the actor model, the five functions, or the exclusion list.
+3. Change the actor model, the main functions, or the exclusion list.
 4. Publish the real business name or a client personal name.
-5. Reverse the Admin decision without a team decision. Admin covers the owner and the staff on purpose for now.
+5. Reverse the actor model without a team decision. The team moved to Customer, Owner, and Staff on November 15, 2026, and the SRS revision is pending.
 6. Reconcile a conflict by deleting evidence instead of recording it.
 
 ---
@@ -249,7 +249,7 @@ Use this order:
 
 1. Purpose and scope, section 1.
 2. Users and permissions, section 2.
-3. Five main functions and the ten canvases, section 5.
+3. Main functions and the ten canvases, section 5.
 4. Requirement counts and priorities, section 3.10.
 5. Evidence and exclusions, section 7.
 6. Open decisions, section 9.

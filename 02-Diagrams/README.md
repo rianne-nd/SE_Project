@@ -10,10 +10,19 @@ Working area for the diagram deliverables. Everything here is a visual model of 
 |---|---|
 | Fishbone diagram | Final version is `Fishbone-Final.md`, with the branch crops |
 | Context diagram | System boundary, external entities |
-| Use case diagram | Actors and their goals at the system level. Maximum 5 main functions including Login |
+| Use case diagram | Actors and their goals at the system level. The class rule caps main functions at 5 including Login. The November 15 model uses six, recorded as an open deviation |
 | Activity diagrams | **One per main function** for the SRS, so five functions. The current plan draws ten canvases, because four functions have a customer side and a staff side, plus one batch and advisory canvas for Manage Booking |
 | ERD or class diagram | Entities and relationships. These live in `04-SDD` |
 | Data flow diagram | If the SRS calls for one |
+
+## The strict diagram order
+
+The diagrams depend on one another, so the order is enforced.
+
+1. Use case diagram, the foundation.
+2. Detailed use case, finalized from the use case diagram.
+3. Activity diagrams, started only after the detailed use case. Two deadlines.
+4. Swimlane diagrams, which require the finished activity diagrams.
 
 ## Which SRS figures come from here
 
@@ -21,7 +30,7 @@ Working area for the diagram deliverables. Everything here is a visual model of 
 |---|---|---|
 | R-1 | Fishbone diagram | Done. The image still needs the real business name removed |
 | R-2 | Validation Board | Done in `../Validation-Board/`. Use the final left side and the rendered right side |
-| R-3 | Main use case diagram | To draw, by Nae and Rick. Must show the five main functions from SRS section 5.1 |
+| R-3 | Main use case diagram | Generated as `drawio/R-3-UseCaseDiagram.drawio`, five functions with Customer and Admin, matching the SRS. **A revised diagram with three actors and six functions exists as `Grp4_UseCase-[UPDATED] Use-Case.drawio.png` and is not yet reflected in R-3** |
 | R-5 | Activity diagrams, five functions and ten canvases | **Login and Booking customer side exist.** Both need small additions. The other eight are blueprinted in `../03-SRS/R5-Steps-For-Aurora.md` and still to draw |
 
 **One note on the blueprints.** `Blueprint-SRS-Diagrams.md` now holds the **use case diagram for Figure R-3**, the drawing convention, and the map of the ten activity canvases. For the activity flows themselves, use `../03-SRS/R5-Steps-For-Aurora.md`. It is the reviewed version, and it carries every pre and post condition, Mermaid source, and requirement trace.
@@ -43,22 +52,27 @@ Working area for the diagram deliverables. Everything here is a visual model of 
 | `Activitydiagram_Grp4 - 3ITE-Booking.drawio.png` | Booking activity flow |
 | `Activitydiagram_Grp4 - 3ITE-Login.drawio.png` | Login activity flow |
 | `UseCase_Activity.png` | Older use case reference. Stale: Admin and four functions, with subfunction side notes. Redraw as R-3 |
+| `Grp4_UseCase-[UPDATED] Use-Case.drawio.png` | **The revised use case diagram, November 15, 2026.** Customer, Owner, and Staff, six main functions. The new model, pending the SRS revision |
+| `D2.1-DetailedUseCaseDiagram.md` | **Transcription of D2.1**, the detailed use case diagram. Every bubble and connector |
+| `Grp4_UseCase-Notes _ Detailed Use-Case.drawio.png` | Class reference. The detailed use case example |
+| `Grp4_UseCase_[Example] DetailedUseCaseDiagram.drawio.xml` | Class reference. The example drawio source, used for the shape styles |
 | `Blueprint-SRS-Diagrams.md` | Blueprint for Figure R-3, the use case diagram, with the drawing convention and the canvas map. For the activity flows, use `../03-SRS/R5-Steps-For-Aurora.md` |
-| `Blueprint-SDD-Diagrams.md` | Blueprint for the SDD diagrams, five swimlanes and the one combined detailed use case |
+| `Blueprint-SDD-Diagrams.md` | Blueprint for the SDD diagrams, six swimlanes and the one combined detailed use case, revised to Customer, Owner, and Staff |
 
 ## Generated diagram files
 
 | Folder | Contents |
 |---|---|
-| `drawio/` | Editable `.drawio` source for Figure R-3 and the ten R-5 canvases. Open in draw.io, adjust, then export a PNG |
+| `drawio/` | Editable `.drawio` source for Figure R-3, the ten R-5 canvases, and D2.1. Open in draw.io, adjust, then export a PNG |
 | `svg/` | An SVG preview of each of the same diagrams. Open in a browser or embed in a document |
-| `tools/` | The generators. `build_r5.py` reads the Mermaid in `03-SRS/R5-Steps-For-Aurora.md`, `build_r3.py` builds the use case diagram, `build_diagrams.py` holds the drawing code |
+| `tools/` | The generators. `build_r5.py` reads the Mermaid in `03-SRS/R5-Steps-For-Aurora.md`, `build_r3.py` builds the use case diagram, `build_d21.py` builds the detailed use case diagram, `build_diagrams.py` holds the drawing code |
 
 **Regenerate everything.**
 
 ```powershell
 python 02-Diagrams/tools/build_r5.py
 python 02-Diagrams/tools/build_r3.py
+python 02-Diagrams/tools/build_d21.py
 ```
 
 **The PNG exports are not generated.** draw.io has no offline exporter available here, so open each `.drawio` and use File, Export as, PNG. Save the PNG beside the source.
