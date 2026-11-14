@@ -36,6 +36,7 @@
 | `PROJECT-CHECKLIST.md` | **What is done and what is next,** phase by phase, through the SE2 sign-off |
 | `PROJECT-MEMORY.md` | Portable project context, written to be pasted into any AI tool |
 | `CHANGELOG.md` | **Document-level history, newest first.** Pairs with the git log |
+| `GIT-SETUP.md` | **One-time GitHub push steps.** No credential helper on this machine yet |
 | `.gitignore` | Excludes `_old-superseded/`, `__pycache__`, and OS files |
 | `PROJECT-TIMELINE.md` | **What happened at each stage, in order.** For anyone who lost track after the Validation Board recording |
 | `HANDOFF-TO-NEXT-HARNESS.md` | **Harness transfer.** Paste-ready prompt, current state, remaining work, known gaps, silent-failure rules, and validation commands |

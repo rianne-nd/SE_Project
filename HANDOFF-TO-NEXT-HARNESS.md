@@ -8,7 +8,7 @@
 
 **Last prepared:** November 15, 2026.
 
-**Repository:** https://github.com/rianne-nd/SE_Project, **private**. Commit history plus `CHANGELOG.md` at the root.
+**Repository:** https://github.com/rianne-nd/SE_Project, **private**. Initial commit made locally. **Push pending GitHub sign-in**, see `GIT-SETUP.md`. Commit history plus `CHANGELOG.md` at the root.
 
 ---
 

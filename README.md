@@ -27,6 +27,8 @@ The system being built is an internal booking and coordination system. It gives 
 
 **Repository:** https://github.com/rianne-nd/SE_Project, **private**.
 
+**First push pending.** The initial commit exists locally. No credential helper is configured here, so the push needs your GitHub sign-in. One-time steps: [`GIT-SETUP.md`](GIT-SETUP.md).
+
 Commit history is the line-by-line record. [`CHANGELOG.md`](CHANGELOG.md) is the narrative version, one entry per session, saying what changed and why.
 
 **Do not make the repository public** without scrubbing the client's real business name. It appears in the interview transcript, the delivered presentation, and the fishbone images. Everything else uses Client A.

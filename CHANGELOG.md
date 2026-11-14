@@ -10,7 +10,9 @@
 
 ### Repository
 
-- Added a Git repository and pushed to `https://github.com/rianne-nd/SE_Project`.
+- Added a Git repository for `https://github.com/rianne-nd/SE_Project`.
+- Initial commit made locally, 159 files, about 37 MB.
+- **Push pending your GitHub sign-in.** No credential helper is configured on this machine. The one-time steps are in `GIT-SETUP.md`.
 - Added `.gitignore`, excluding `_old-superseded/`, `__pycache__`, and OS files.
 - The repository is private. It contains the client's real business name in the interview transcript, the delivered presentation, and the fishbone images. Do not make it public without scrubbing those first.
 
