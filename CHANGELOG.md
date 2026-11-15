@@ -6,6 +6,28 @@
 
 ---
 
+## 2026-11-15, the D2.1 nesting rework and the proposal
+
+### The nesting rule
+
+- A main function now **includes a View first**. The other subfunctions **extend that View**, not the main function.
+- A subfunction may carry its own subfunctions, so the diagram runs several levels deep.
+- Login is the deepest at four levels. Login includes Authenticate User, which includes Enter Email and Enter Password, which include Validate Credentials, which is extended by Redirect to Dashboard and Show Error Message.
+
+### Rebuilt
+
+- `02-Diagrams/tools/build_d21.py` now builds the nested model from one spec.
+- D2.1 is now 42 bubbles, 13 includes, 23 extends, and 16 associations.
+- The earlier flat version connected every subfunction straight to the main function. That is replaced.
+
+### The proposal
+
+- New `02-Diagrams/drawio/D2.1-DetailedUseCase-Proposal.drawio`. Four pages, an expanded combined model and one page each for Customer, Owner, and Staff.
+- The per-actor pages match the per-actor scratch diagrams and drop the subfunctions the actor cannot reach.
+- The proposal is a suggestion only. It is not approved.
+
+---
+
 ## 2026-11-15, the use case model change and the detailed use case diagram
 
 ### The model

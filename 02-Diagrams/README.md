@@ -53,7 +53,7 @@ The diagrams depend on one another, so the order is enforced.
 | `Activitydiagram_Grp4 - 3ITE-Login.drawio.png` | Login activity flow |
 | `UseCase_Activity.png` | Older use case reference. Stale: Admin and four functions, with subfunction side notes. Redraw as R-3 |
 | `Grp4_UseCase-[UPDATED] Use-Case.drawio.png` | **The revised use case diagram, November 15, 2026.** Customer, Owner, and Staff, six main functions. The new model, pending the SRS revision |
-| `D2.1-DetailedUseCaseDiagram.md` | **Transcription of D2.1**, the detailed use case diagram. Every bubble and connector |
+| `D2.1-DetailedUseCaseDiagram.md` | **Transcription of D2.1 and the proposal.** Every bubble and connector, with the nesting rule and Mermaid |
 | `Grp4_UseCase-Notes _ Detailed Use-Case.drawio.png` | Class reference. The detailed use case example |
 | `Grp4_UseCase_[Example] DetailedUseCaseDiagram.drawio.xml` | Class reference. The example drawio source, used for the shape styles |
 | `Blueprint-SRS-Diagrams.md` | Blueprint for Figure R-3, the use case diagram, with the drawing convention and the canvas map. For the activity flows, use `../03-SRS/R5-Steps-For-Aurora.md` |
@@ -63,7 +63,7 @@ The diagrams depend on one another, so the order is enforced.
 
 | Folder | Contents |
 |---|---|
-| `drawio/` | Editable `.drawio` source for Figure R-3, the ten R-5 canvases, and D2.1. Open in draw.io, adjust, then export a PNG |
+| `drawio/` | Editable `.drawio` source for Figure R-3, the ten R-5 canvases, D2.1, and the D2.1 proposal. Open in draw.io, adjust, then export a PNG |
 | `svg/` | An SVG preview of each of the same diagrams. Open in a browser or embed in a document |
 | `tools/` | The generators. `build_r5.py` reads the Mermaid in `03-SRS/R5-Steps-For-Aurora.md`, `build_r3.py` builds the use case diagram, `build_d21.py` builds the detailed use case diagram, `build_diagrams.py` holds the drawing code |
 

@@ -24,7 +24,7 @@
 | Swimlane, Manage Booking | **Exists, needs changes.** `../04-SDD/SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png`. Lanes are Customer, System, API, Admin. The title says Manage Bookings |
 | Swimlane, Login, Manage Services, Manage Inquiries, Manage Payments | **Missing** |
 | Detailed use case, Manage Services | **Exists, partial.** Shows Add, Remove, Update, View Services with Extends and Includes. Uses Admin and covers one function |
-| Detailed use case, combined | **Drafted, pending approval.** `D2.1-DetailedUseCaseDiagram.md` covers all six functions with 36 bubbles and the Customer, Owner, and Staff actors |
+| Detailed use case, combined | **Drafted, pending approval.** `D2.1-DetailedUseCaseDiagram.md` covers all six functions with 42 bubbles and the Customer, Owner, and Staff actors. A main function includes a View first and the other subfunctions extend that View |
 
 ---
 
@@ -287,12 +287,17 @@ flowchart TD
 |---|---|
 | Actors | Customer, Owner, Staff |
 | Main functions | Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, Manage Logs |
-| Subfunctions | 30 |
-| Bubbles | 36 |
+| Subfunctions | 36 |
+| Bubbles | 42 |
 | Associations | Customer 5, Owner 6, Staff 5 |
-| Includes | 10, main function to subfunction |
-| Extends | 20, subfunction to main function |
+| Includes | 13 |
+| Extends | 23 |
+| Depth | Up to 4 levels. Login is the deepest |
 | Style | Plain drawio default. White fill, black outline, black text |
+
+**The nesting rule.** A main function includes a View first. The other subfunctions extend that View, not the main function. A subfunction may carry its own subfunctions.
+
+**The proposal.** `drawio/D2.1-DetailedUseCase-Proposal.drawio` holds four pages, an expanded combined model and one page per actor. A suggestion only, not approved.
 
 The full bubble list and connector table are in `D2.1-DetailedUseCaseDiagram.md`. Do not restate them here.
 

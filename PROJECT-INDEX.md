@@ -102,7 +102,7 @@
 | `Activitydiagram_Grp4 - 3ITE-Login.drawio.png` | Login activity flow |
 | `UseCase_Activity.png` | Use case and activity reference. Stale, Admin and four functions |
 | `Grp4_UseCase-[UPDATED] Use-Case.drawio.png` | **The revised use case diagram, uploaded November 15, 2026.** Three actors, Customer, Owner, and Staff, and six main functions. The new authoritative model, not yet reflected in Figure R-3 |
-| `D2.1-DetailedUseCaseDiagram.md` | **Transcription of the D2.1 detailed use case diagram.** Every bubble and every connector, with the include and extend directions |
+| `D2.1-DetailedUseCaseDiagram.md` | **Transcription of the D2.1 detailed use case diagram and the proposal.** Every bubble and connector, the nesting rule, and Mermaid |
 | `Grp4_UseCase-Notes _ Detailed Use-Case.drawio.png` | Class reference. The detailed use case example from the lesson |
 | `Grp4_UseCase_[Example] DetailedUseCaseDiagram.drawio.xml` | Class reference. The example drawio source, used for the shape styles |
 | `Blueprint-SRS-Diagrams.md` | **Blueprint for Figure R-3, the use case diagram.** Five main functions, the drawing convention, and the map of the ten activity canvases. The activity flows live in `03-SRS/R5-Steps-For-Aurora.md` |
@@ -115,10 +115,12 @@
 |---|---|
 | `02-Diagrams/MERMAID-DIAGRAMS.md` | **All eleven diagrams in one file, as Mermaid.** Open in Obsidian and each block renders. The fastest way to read or check a diagram without draw.io |
 | `02-Diagrams/mermaid/mmd/` | Raw `.mmd` source per diagram. Paste into mermaid.live |
-| `02-Diagrams/drawio/` | **Twelve editable diagrams.** Figure R-3, the ten R-5 canvases, and D2.1. Open in draw.io, adjust, export PNG |
+| `02-Diagrams/drawio/` | **Thirteen editable diagrams.** Figure R-3, the ten R-5 canvases, D2.1, and the D2.1 proposal. Open in draw.io, adjust, export PNG |
 | `02-Diagrams/svg/` | The same twelve as SVG previews. Open in a browser |
-| `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` | **The detailed use case diagram, D2.1.** Six main functions, three actors, includes and extends. Draft pending approval |
+| `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` | **The detailed use case diagram, D2.1.** Six main functions, three actors, 42 bubbles, nested includes and extends. Draft pending approval |
 | `02-Diagrams/svg/D2.1-DetailedUseCaseDiagram.svg` | SVG preview of D2.1 |
+| `02-Diagrams/drawio/D2.1-DetailedUseCase-Proposal.drawio` | **The D2.1 proposal.** Four pages, an expanded combined model and one page per actor. A suggestion only |
+| `02-Diagrams/svg/D2.1-DetailedUseCase-Proposal.svg` | SVG preview of the proposal |
 | `02-Diagrams/tools/build_r5.py` | Generates the ten R-5 canvases from the Mermaid in `03-SRS/R5-Steps-For-Aurora.md` |
 | `02-Diagrams/tools/build_r3.py` | Generates Figure R-3, the use case diagram |
 | `02-Diagrams/tools/build_d21.py` | Generates the D2.1 detailed use case diagram, its SVG preview, and its transcription. Self-checks overlaps and counts |

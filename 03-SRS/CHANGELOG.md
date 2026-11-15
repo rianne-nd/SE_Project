@@ -6,6 +6,16 @@
 
 ---
 
+## 2026-11-15, eighth entry. The D2.1 nesting rework
+
+- D2.1 was rebuilt so a main function includes a View first and the other subfunctions extend that View.
+- Subfunctions may carry their own subfunctions. Login is four levels deep.
+- D2.1 is now 42 bubbles, 13 includes, and 23 extends.
+- A proposal was added at `02-Diagrams/drawio/D2.1-DetailedUseCase-Proposal.drawio`, four pages, a suggestion only.
+- `SRS.md` and the generated indexes are unchanged.
+
+---
+
 ## 2026-11-15, seventh entry. The use case model change, SRS revision pending
 
 ### What changed outside the SRS

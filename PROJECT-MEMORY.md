@@ -1179,7 +1179,7 @@ The team decided the owner and the staff remain **one back-office actor, named A
 3. Activity diagrams, started only after the detailed use case. Two deadlines.
 4. Swimlane diagrams, after the activity diagrams.
 
-**The detailed use case D2.1** is drafted at `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio`, with the transcription `02-Diagrams/D2.1-DetailedUseCaseDiagram.md`. Regenerate with `python 02-Diagrams/tools/build_d21.py`. It is a draft pending approval.
+**The detailed use case D2.1** is drafted at `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio`, with the transcription `02-Diagrams/D2.1-DetailedUseCaseDiagram.md`. A main function includes a View first and the other subfunctions extend that View, so the diagram runs several levels deep. Regenerate with `python 02-Diagrams/tools/build_d21.py`. A proposal with per-actor pages is at `02-Diagrams/drawio/D2.1-DetailedUseCase-Proposal.drawio`. Both are drafts pending approval.
 
 ---
 
