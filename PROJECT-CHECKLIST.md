@@ -84,7 +84,7 @@ Source of truth is `03-SRS/SRS.md` section 5.4. The manual's Appendix C is the t
 
 | Figure | What | State |
 |---|---|---|
-| D2.1 | Detailed use case, all main functions plus subfunctions, one combined diagram | **Drafted, pending approval.** `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` covers six functions with Customer, Owner, and Staff. The older PNG covers Manage Services only |
+| D2.1 | Detailed use case, all main functions plus subfunctions, one combined diagram | **Drafted, pending approval.** `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` covers six functions with 42 bubbles and a View-first nesting. A proposal with per-actor pages also exists. The older PNG covers Manage Services only |
 | D2.2 | Swimlane diagram, one per main function, six total | One exists, Manage Booking. It still uses Admin and needs the Owner, Staff, and Customer split. Blocked on the detailed use case |
 | D2.3 | System sequence diagram, one, actor to system | Missing |
 | D2.4.x | Subsystem sequence diagrams | **SE2 only** per the manual |
