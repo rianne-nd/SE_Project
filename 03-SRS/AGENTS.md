@@ -47,6 +47,10 @@
 |---|---|---|
 | [`README.md`](README.md) | Human entry point. Same map in a shorter form | Yes |
 | [`SRS.md`](SRS.md) | **Canonical specification.** Requirements, models, data, traceability, validation, open decisions | Yes |
+| [`SRS-Document.md`](SRS-Document.md) | **The submittable SRS.** Template sections 1 to 6. A view of `SRS.md` | **No, generated** |
+| [`BA-Working/`](BA-Working/) | The BA's cleaned draft, the professor's template, the corrections note, and six recovered figures | Yes |
+| [`archive/`](archive/) | The original PDFs and the markdown sources with embedded images | Reference |
+| [`tools/build_srs_document.py`](tools/build_srs_document.py) | Generator for `SRS-Document.md` | Yes |
 | [`R5-Steps-For-Aurora.md`](R5-Steps-For-Aurora.md) | **Authoritative R-5 flow blueprint.** Ten canvases, Mermaid source, pre and post conditions, requirement traces | Yes |
 | [`SRS-Reasoning-and-Guide.md`](SRS-Reasoning-and-Guide.md) | Rationale, decisions, defense answers | Yes |
 | [`Ed-R5-Activity-Diagram-Brief.md`](Ed-R5-Activity-Diagram-Brief.md) | Original R-5 brief. Symbol and narrative rules only. The flows are superseded | Yes, with care |

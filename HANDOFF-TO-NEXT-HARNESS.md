@@ -394,6 +394,12 @@ All eight exist now as `.drawio` and `.svg`. **What remains is the PNG export an
 
 **D2.1 Detailed use case. APPROVED, November 16, 2026.** The approved artifacts are three per-actor PNGs in `02-Diagrams`, Customer, Owner, and Staff. Built by `02-Diagrams/tools/build_d21.py` into `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` as **four pages: Combined, Customer, Owner, and Staff**, with the transcription `02-Diagrams/D2.1-DetailedUseCaseDiagram.md`. **A main function includes a View first, and the other subfunctions extend that View.** Owner reaches all six functions. Customer and Staff reach five, all but Manage Logs. The superseded single-page and proposal files were retired.
 
+**The SRS document.** `03-SRS/SRS-Document.md` is the submittable SRS, sections 1 to 6, built by `03-SRS/tools/build_srs_document.py` from `SRS.md` as the fact hub. It is a first complete pass. It still needs the figure placeholders filled with the real figures, then a DOCX and PDF export.
+
+**The BA working files.** `03-SRS/BA-Working/` holds the cleaned draft, the professor's template, `BA-Corrections-Note.md`, and six recovered figures. Her draft names the real client, mislabels the figures, and leaves sections 2.2 to 6 empty.
+
+**The Validation Board.** `Validation-Board/ValidationBoard-Transcription.md` is the board as searchable markdown. Read it instead of the images. Superseded material is in `Validation-Board/archive/`.
+
 **D2.2 Swimlanes.** Five, one per main function. Use Customer, Admin, System, and API lanes as appropriate. Keep one Admin lane and do not split it yet. The existing Manage Booking swimlane needs the title fixed and the missing pax, price, required-field, and acknowledgment steps added. Use sections 2.1 to 2.5 of the SDD blueprint.
 
 **D2.3 System sequence diagram.** One, actor to system. Include the System and API lanes. Use alt, loop, and opt frames. The reference is the swimlane.

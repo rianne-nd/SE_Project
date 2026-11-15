@@ -39,7 +39,7 @@ These files contain what the client said or what the experiments measured.
 | [`Experiment_Travel Booking Inquiry Experience Survey_Response.md`](../Validation-Board/Experiment_Travel%20Booking%20Inquiry%20Experience%20Survey_Response.md) | Seven customer survey responses on inquiry, catalog, booking, and payment experience | FR-SC, FR-BK, FR-PY, FR-IQ, and the usability NFRs | **Primary** |
 | [`Interview_Guide.md`](../01-Interview/Interview_Guide.md) | The interview instrument and question plan | Helps interpret the transcript. Not evidence by itself | Secondary |
 | [`Interview_Synthesis_KeyFindings.md`](../01-Interview/Interview_Synthesis_KeyFindings.md) | Analyst synthesis of the first interview | Locating a topic in the transcript. Not a substitute for the client's words | Secondary |
-| [`ActualValidationBoard.md`](../Validation-Board/ActualValidationBoard.md) | A transcribed mirror of the board by role | Reading the Owner, Staff, and Customer columns together | Secondary |
+| [`ActualValidationBoard.md`](../Validation-Board/archive/ValidationBoard-Canvas-WorkInProgress.md) | A transcribed mirror of the board by role | Reading the Owner, Staff, and Customer columns together | Secondary |
 | [`VB_ProfFeedback.md`](../Validation-Board/VB_ProfFeedback.md) | Professor feedback on the board | Explains why the board is shaped this way | Secondary |
 
 ### Experiment working files
@@ -53,7 +53,7 @@ These support specific experiments. Cite one only when the experiment itself is 
 | [`Experiment-C-Storage-Audit.gs`](../Validation-Board/Experiment-C-Storage-Audit.gs) | Script for the storage audit experiment | Working evidence |
 | [`Form-1-Corrected-AppsScript.gs`](../Validation-Board/Form-1-Corrected-AppsScript.gs) | Corrected form script used in data collection | Working evidence |
 | [`Flow of Script.md`](../Validation-Board/Flow%20of%20Script.md) | Script flow for the experiment forms | Working evidence |
-| [`VBReport_WorkingScript.md`](../Validation-Board/VBReport_WorkingScript.md) | Working script for the board report | Working evidence |
+| [`ValidationBoard_Script.md`](../Validation-Board/ValidationBoard_Script.md) | Working script for the board report | Working evidence |
 | [`README-Forms.md`](../Validation-Board/README-Forms.md) | How the experiment forms were set up | Working evidence |
 | [`Fishbone-Methods-Branch.md`](../Validation-Board/Fishbone-Methods-Branch.md) | Working notes for the Methods branch of the fishbone | Diagram input |
 | [`DEV1-Script-Brief.md`](../Validation-Board/DEV1-Script-Brief.md) | Developer brief for the experiment script | Not SRS evidence |
@@ -65,8 +65,8 @@ These support specific experiments. Cite one only when the experiment itself is 
 | [`Group4-3ITE.pptx/ValidationBoard_LeftSide.md`](../Group4-3ITE.pptx/ValidationBoard_LeftSide.md) | Duplicate deck copy of the final left side | Use `ValidationBoard_Final_LeftSide.md` instead |
 | [`Group4-3ITE.pptx/ValidationBoard_RightSide.png`](../Group4-3ITE.pptx/ValidationBoard_RightSide.png) and [`ValidationBoard_RightSide2.png`](../Group4-3ITE.pptx/ValidationBoard_RightSide2.png) | Duplicate deck copies of the right side | Use the `Validation-Board` originals instead |
 | [`ValidationBoard.md`](../Validation-Board/ValidationBoard.md) | Earlier board | Historical. Do not cite |
-| [`ValidationBoard_Draft (Left Side).md`](../Validation-Board/ValidationBoard_Draft%20%28Left%20Side%29.md) | Draft left side | Historical. Do not cite |
-| [`ValidationBoard_Draft (Right Side).md`](../Validation-Board/ValidationBoard_Draft%20%28Right%20Side%29.md) | Draft right side | Historical. Do not cite |
+| [`ValidationBoard_Draft (Left Side).md`](../Validation-Board/archive/ValidationBoard-Draft-LeftSide.md) | Draft left side | Historical. Do not cite |
+| [`ValidationBoard_Draft (Right Side).md`](../Validation-Board/archive/ValidationBoard-Draft-RightSide.md) | Draft right side | Historical. Do not cite |
 | [`ValidationBoard_Template.md`](../Validation-Board/ValidationBoard_Template.md) | Empty template | Not evidence |
 | [`JavilinValidationBoard.md`](../_old-superseded/JavilinValidationBoard.md) | Superseded board | Historical. Do not cite |
 

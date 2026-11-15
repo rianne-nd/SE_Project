@@ -12,14 +12,18 @@
 |---|---|---|
 | `ValidationBoard_Final_LeftSide.md` | **FINAL LEFT SIDE, as submitted.** Problems, solutions, and assumptions for Owner, Staff, and Customer | **Authoritative** |
 | `ValidationBoard_Final_RightSide_1.png` and `_2.png` | **FINAL RIGHT SIDE, rendered images.** Experiments 1 to 5 with results and the learning column | **Authoritative** |
-| `ValidationBoard_Draft (Left Side).md` | The previous left side revision. Superseded by the final file | Reference |
-| `ValidationBoard_Draft (Right Side).md` | The right side content with twelve experiments | Reference |
+| `ValidationBoard-Final-Board.png` | **The whole board, rendered.** Both sides on one image | **Authoritative** |
+| `ValidationBoard-Transcription.md` | **The whole board as searchable markdown.** Every problem, solution, assumption, experiment, result, and learning | **Authoritative**, read this instead of the images |
+| `archive/ValidationBoard-Draft-LeftSide.md` | The previous left side revision. Superseded by the final file | Archived |
+| `archive/ValidationBoard-Draft-RightSide.md` | The right side work-in-progress. Its experiment detail is folded into the transcription | Archived |
 | `Flow of Script.md` | The recording script and part assignments | Authoritative for the presentation |
 | `VB_ProfFeedback.md` | The professor's feedback on the **previous** submission, plus reporting rules | A checklist. The drafts are meant to already satisfy it |
-| `ActualValidationBoard.md` | Transcription of the canvas as it currently stands | **Work in progress, behind the drafts. Do not treat as content** |
+| `archive/ValidationBoard-Canvas-WorkInProgress.md` | Transcription of the canvas as it stood mid-session | Archived, not content |
 | `DEV1-Script-Brief.md` | Brief and draft script for DEV1, covering P13 and P3 | Working notes |
 
-**Direction of travel:** the drafts are right, the canvas will catch up. If the canvas and a draft disagree, **the draft is correct**.
+**Direction of travel:** the drafts are right, the canvas caught up. If the canvas and a draft disagree, **the final files are correct**.
+
+**Folder layout.** Live files sit at the top level of this folder. Superseded material sits in `archive/`. Four intermediate board snapshots taken during the November 16 session are `archive/ValidationBoard-Snapshot-1.png` to `-3.png`. **No file is deleted**, so anything archived can be restored.
 
 ---
 
