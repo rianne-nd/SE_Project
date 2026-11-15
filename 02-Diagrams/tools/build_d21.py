@@ -1,11 +1,13 @@
-"""Build D2.1, the detailed use case diagram, and a proposal variant.
+"""Build D2.1, the detailed use case diagram, as one .drawio with four pages.
 
-D2.1 is the combined detailed use case diagram. Every main function includes a View
-subfunction first, and the other subfunctions extend that View rather than the main
-function. Subfunctions may carry their own subfunctions.
+Pages: Combined, Customer, Owner, and Staff.
 
-The proposal file, D2.1-DetailedUseCase-Proposal, carries an expanded model on the
-first page and per-actor pages for Customer, Owner, and Staff.
+The approved model, November 16, 2026. Six main functions: Authenticate Access,
+Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs.
+Login is a subfunction of Authenticate Access, not a main function.
+
+A main function includes a View first. The other subfunctions extend that View.
+A subfunction may carry its own subfunctions.
 
 Style. Use case bubbles are white with a black outline. Association lines are black
 in the .drawio deliverable and coloured by actor in the .svg preview.
@@ -29,19 +31,19 @@ TEXT = "#000000"
 BG = "#ffffff"
 ACTOR_COLOR = {"Customer": "#c05a00", "Owner": "#0b7a3b", "Staff": "#6a1fa2"}
 
-X0 = 250
-COLW = 265
-ROW = 95
-NW = 210
+X0 = 270
+COLW = 280
+ROW = 100
+NW = 215
 NH = 64
-TOP = 175
-BLOCK_GAP = 70
+TOP = 185
+BLOCK_GAP = 75
 ACT_X, ACT_W, ACT_H = 30, 40, 80
 
 ACTORS = [
-    ("Customer", ["Login", "Manage Services", "Manage Booking", "Manage Inquiries", "Manage Account"]),
-    ("Owner", ["Login", "Manage Services", "Manage Booking", "Manage Inquiries", "Manage Account", "Manage Logs"]),
-    ("Staff", ["Login", "Manage Services", "Manage Booking", "Manage Inquiries", "Manage Account"]),
+    ("Customer", ["Authenticate Access", "Manage Services", "Manage Booking", "Manage Inquiries", "Manage Account"]),
+    ("Owner", ["Authenticate Access", "Manage Services", "Manage Booking", "Manage Inquiries", "Manage Account", "Manage Logs"]),
+    ("Staff", ["Authenticate Access", "Manage Services", "Manage Booking", "Manage Inquiries", "Manage Account"]),
 ]
 AMAP = {"Customer": "C", "Owner": "O", "Staff": "S"}
 
@@ -52,78 +54,56 @@ def T(label, rel, *children):
 
 # (main function, subfunction) -> the actors that reach it. Absent means all three.
 RESTRICTED = {
-    ("Login", "Register Account"): ["Customer"],
-    ("Login", "Verify Email"): ["Customer"],
-    ("Login", "Set Password"): ["Customer"],
-    ("Login", "Send One-Time Passcode"): ["Owner", "Staff"],
+    ("Authenticate Access", "Create an Account"): ["Customer"],
     ("Manage Services", "Add Service"): ["Owner", "Staff"],
     ("Manage Services", "Update Service"): ["Owner", "Staff"],
     ("Manage Services", "Remove Service"): ["Owner", "Staff"],
-    ("Manage Services", "Search Services"): ["Owner", "Staff"],
-    ("Manage Services", "Check Availability"): ["Owner", "Staff"],
-    ("Manage Services", "Toggle Slot Full"): ["Owner", "Staff"],
-    ("Manage Services", "Set Price and Inclusions"): ["Owner", "Staff"],
-    ("Manage Services", "Assign Provider"): ["Owner", "Staff"],
-    ("Manage Services", "Set Slots and Capacity"): ["Owner", "Staff"],
-    ("Manage Services", "Archive Service"): ["Owner", "Staff"],
-    ("Manage Booking", "Approve Booking Request"): ["Owner", "Staff"],
-    ("Manage Booking", "Reject Booking Request"): ["Owner", "Staff"],
+    ("Manage Booking", "Create Booking Request"): ["Customer"],
     ("Manage Booking", "Update Booking Request"): ["Customer"],
     ("Manage Booking", "Cancel Booking Request"): ["Customer"],
-    ("Manage Booking", "Create Booking Request"): ["Customer"],
-    ("Manage Booking", "Select Service"): ["Customer"],
-    ("Manage Booking", "Enter Guest Details"): ["Customer"],
-    ("Manage Booking", "Show Total Price and Payment Methods"): ["Customer"],
-    ("Manage Booking", "Edit Booking"): ["Owner", "Staff"],
+    ("Manage Booking", "Approve Booking Request"): ["Owner", "Staff"],
+    ("Manage Booking", "Reject Booking Request"): ["Owner", "Staff"],
+    ("Manage Booking", "Update Request"): ["Customer"],
+    ("Manage Booking", "Cancel Request"): ["Customer"],
+    ("Manage Booking", "Update Booking"): ["Owner", "Staff"],
     ("Manage Booking", "Cancel Booking"): ["Owner", "Staff"],
-    ("Manage Booking", "Send Batch Notice"): ["Owner", "Staff"],
     ("Manage Inquiries", "Create Inquiry"): ["Customer"],
-    ("Manage Inquiries", "Select Topic"): ["Customer"],
-    ("Manage Inquiries", "Enter Details"): ["Customer"],
     ("Manage Inquiries", "Respond to Inquiry"): ["Owner", "Staff"],
     ("Manage Inquiries", "Delete Inquiry"): ["Owner", "Staff"],
-    ("Manage Inquiries", "Convert Inquiry to Booking"): ["Owner", "Staff"],
-    ("Manage Inquiries", "Filter by Status"): ["Owner", "Staff"],
+    ("Manage Account", "Delete Account"): ["Customer"],
     ("Manage Account", "View User Accounts"): ["Owner"],
-    ("Manage Account", "Register Staff"): ["Owner"],
-    ("Manage Account", "Set Role and Permissions"): ["Owner"],
-    ("Manage Account", "Send Invite"): ["Owner"],
+    ("Manage Account", "Register Staff Account"): ["Owner"],
     ("Manage Account", "Update Staff Details"): ["Owner"],
-    ("Manage Account", "Delete Staff"): ["Owner"],
+    ("Manage Account", "Delete Staff Account"): ["Owner"],
     ("Manage Logs", "View Staff Logs"): ["Owner"],
     ("Manage Logs", "Download Staff Logs"): ["Owner"],
-    ("Manage Logs", "Filter by Staff"): ["Owner"],
-    ("Manage Logs", "Filter by Date"): ["Owner"],
 }
 
 
-DELIVERABLE = [
-    T("Login", None,
-        T("Authenticate User", "include",
-            T("Enter Email", "include",
-                T("Validate Credentials", "include",
-                    T("Redirect to Dashboard", "extend"),
-                    T("Show Error Message (Invalid Credentials)", "extend"))),
-            T("Enter Password", "include",
-                T("Validate Credentials", "include"))),
+MODEL = [
+    T("Authenticate Access", None,
+        T("Login", "include",
+            T("Verify Email", "include")),
         T("Forgot Password", "extend",
-            T("Reset Password", "extend",
-                T("Enter New Password", "include"))),
-        T("Register Account", "extend")),
+            T("Verify Email", "include")),
+        T("Create an Account", "extend",
+            T("Verify Email", "include"))),
     T("Manage Services", None,
         T("View Services", "include",
             T("Add Service", "extend"),
             T("Update Service", "extend"),
             T("Remove Service", "extend"))),
     T("Manage Booking", None,
-        T("View Booking Request", "include",
-            T("Approve Booking Request", "extend"),
-            T("Reject Booking Request", "extend"),
-            T("Update Booking Request", "extend"),
-            T("Cancel Booking Request", "extend")),
-        T("View Bookings", "include",
+        T("View Booking Requests", "include",
             T("Create Booking Request", "extend"),
-            T("Edit Booking", "extend"),
+            T("Update Booking Request", "extend"),
+            T("Cancel Booking Request", "extend"),
+            T("Approve Booking Request", "extend"),
+            T("Reject Booking Request", "extend")),
+        T("View Bookings", "include",
+            T("Update Request", "extend"),
+            T("Cancel Request", "extend"),
+            T("Update Booking", "extend"),
             T("Cancel Booking", "extend"))),
     T("Manage Inquiries", None,
         T("View Inquiries", "include",
@@ -132,86 +112,14 @@ DELIVERABLE = [
             T("Delete Inquiry", "extend"))),
     T("Manage Account", None,
         T("View Personal Account", "include",
-            T("Update Account Details", "extend")),
+            T("Update Account Details", "extend"),
+            T("Delete Account", "extend")),
         T("View User Accounts", "include",
-            T("Register Staff", "extend"),
+            T("Register Staff Account", "extend"),
             T("Update Staff Details", "extend"),
-            T("Delete Staff", "extend"))),
+            T("Delete Staff Account", "extend"))),
     T("Manage Logs", None,
         T("View Staff Logs", "include",
-            T("Download Staff Logs", "extend"))),
-]
-
-PROPOSAL = [
-    T("Login", None,
-        T("Authenticate User", "include",
-            T("Enter Email", "include",
-                T("Validate Credentials", "include",
-                    T("Redirect to Dashboard", "extend"),
-                    T("Show Error Message (Invalid Credentials)", "extend"),
-                    T("Show Remaining Attempts", "extend"))),
-            T("Enter Password", "include",
-                T("Validate Credentials", "include",
-                    T("Show Password Requirements", "extend")))),
-        T("Forgot Password", "extend",
-            T("Reset Password", "extend",
-                T("Enter New Password", "include",
-                    T("Confirm New Password", "include")))),
-        T("Register Account", "extend",
-            T("Verify Email", "include"),
-            T("Set Password", "include")),
-        T("Send One-Time Passcode", "extend")),
-    T("Manage Services", None,
-        T("View Services", "include",
-            T("Search Services", "extend"),
-            T("Filter by Category", "extend"),
-            T("Add Service", "extend",
-                T("Set Price and Inclusions", "include"),
-                T("Assign Provider", "include"),
-                T("Set Slots and Capacity", "include")),
-            T("Update Service", "extend"),
-            T("Remove Service", "extend",
-                T("Archive Service", "extend")),
-            T("Check Availability", "include",
-                T("Toggle Slot Full", "extend")))),
-    T("Manage Booking", None,
-        T("View Booking Request", "include",
-            T("Approve Booking Request", "extend"),
-            T("Reject Booking Request", "extend"),
-            T("Update Booking Request", "extend"),
-            T("Cancel Booking Request", "extend")),
-        T("View Bookings", "include",
-            T("Filter by Date", "extend"),
-            T("Create Booking Request", "extend",
-                T("Select Service", "include"),
-                T("Enter Guest Details", "include"),
-                T("Show Total Price and Payment Methods", "include")),
-            T("Edit Booking", "extend"),
-            T("Cancel Booking", "extend"),
-            T("Send Batch Notice", "extend"))),
-    T("Manage Inquiries", None,
-        T("View Inquiries", "include",
-            T("Filter by Status", "extend"),
-            T("Create Inquiry", "extend",
-                T("Select Topic", "include"),
-                T("Enter Details", "include")),
-            T("Respond to Inquiry", "extend"),
-            T("Convert Inquiry to Booking", "extend"),
-            T("Delete Inquiry", "extend"))),
-    T("Manage Account", None,
-        T("View Personal Account", "include",
-            T("Update Account Details", "extend",
-                T("Change Password", "include"))),
-        T("View User Accounts", "include",
-            T("Register Staff", "extend",
-                T("Set Role and Permissions", "include"),
-                T("Send Invite", "include")),
-            T("Update Staff Details", "extend"),
-            T("Delete Staff", "extend"))),
-    T("Manage Logs", None,
-        T("View Staff Logs", "include",
-            T("Filter by Staff", "extend"),
-            T("Filter by Date", "extend"),
             T("Download Staff Logs", "extend"))),
 ]
 
@@ -657,69 +565,79 @@ def md_for_page(pg, level):
     return L
 
 
-def markdown(deliverable, proposal_pages):
+def markdown(pages):
     L = []
     L.append("# D2.1 Detailed use case diagram")
     L.append("")
     L.append("**What this file is.** The written transcription of " + code("drawio/D2.1-DetailedUseCaseDiagram.drawio") +
-             ", the combined detailed use case diagram for the SDD, and of the proposal at " +
-             code("drawio/D2.1-DetailedUseCase-Proposal.drawio") + ". It lists every bubble, every connector, "
+             ", which carries four pages: Combined, Customer, Owner, and Staff. Every bubble, every connector, "
              "and the same diagrams as Mermaid.")
     L.append("")
-    L.append("**How to regenerate.** Run " + code("python 02-Diagrams/tools/build_d21.py") + ".")
+    L.append("**How to regenerate.** Run " + code("python 02-Diagrams/tools/build_d21.py") + ". It writes the "
+             ".drawio, one .svg preview per page, and this file from one spec.")
     L.append("")
     L.append("**The nesting rule.** A main function includes a View first. The other subfunctions extend that "
-             "View, not the main function. A subfunction may itself include or extend further subfunctions.")
+             "View, not the main function. A subfunction may carry its own subfunctions.")
     L.append("")
     L.append("**Style.** White fill, black outline, black text, plain stick-figure actors. In the " + code(".svg") +
-             " preview only, association lines are coloured by actor. The " + code(".drawio") + " deliverable is black and white.")
-    L.append("")
-    L.append("**Status.** D2.1 is a draft for team approval. The proposal is optional and not approved. "
-             "The SRS use case diagram R-3 is unchanged.")
+             " previews the association lines are coloured by actor. The " + code(".drawio") + " deliverable is black and white.")
     L.append("")
     L.append("---")
     L.append("")
-    L.append("## Part A. D2.1, the deliverable")
+    L.append("## The approved model, November 16, 2026")
     L.append("")
-    L.extend(md_for_page(deliverable, 3))
+    L.append("**Six main functions.** Authenticate Access, Manage Services, Manage Booking, Manage Inquiries, "
+             "Manage Account, and Manage Logs. **Login is a subfunction of Authenticate Access**, not a main function.")
+    L.append("")
+    L.append("**Requests against Bookings.** A Customer creates a Booking Request. Staff verify provider "
+             "availability and confirm it into a Booking. The Activity and Sequence diagrams must show Pending "
+             "before Confirmed.")
+    L.append("")
     L.append("---")
     L.append("")
-    L.append("## Part B. The proposal")
+    L.append("## The team decisions")
     L.append("")
-    L.append("**Not approved. A suggestion only.** The proposal keeps the same six main functions and applies "
-             "the same view-first rule, then adds a deeper level to each function. Everything added is implied "
-             "by the SRS, so nothing is invented from nothing, but the additions are scope and need a team decision.")
+    L.append("**The main function count is six.** The max-5 rule in the class notes belongs to Activity Diagrams. "
+             "Login and registration are combined under Authenticate Access, so six mains are used and no seventh "
+             "is added. Keep this justification ready in case the professor applies the rule to use case diagrams.")
     L.append("")
-    L.append("| Function | Added depth |")
-    L.append("|---|---|")
-    L.append("| Login | Password rules, remaining attempts, confirm new password, verify email, one-time passcode |")
-    L.append("| Manage Services | Search, filter by category, price and inclusions, assign provider, slots and capacity, archive, check availability, toggle slot full |")
-    L.append("| Manage Booking | Filter by date, select service, guest details, total price and payment methods, batch notice |")
-    L.append("| Manage Inquiries | Filter by status, select topic, enter details, convert inquiry to booking |")
-    L.append("| Manage Account | Change password, set role and permissions, send invite |")
-    L.append("| Manage Logs | Filter by staff, filter by date |")
+    L.append("**The password term is Forgot Password**, standardized across all three actors. The Customer approved "
+             "PNG still reads Reset Password and needs a re-export.")
     L.append("")
-    L.append("**Per-actor pages.** The proposal also carries one page per actor, matching the per-actor scratch "
-             "diagrams. Those pages drop the subfunctions the actor cannot reach, so Register Account appears "
-             "only for the Customer and the staff account actions appear only for the Owner.")
+    L.append("**Authenticate User is renamed Verify Email.** The arrows are unchanged. This removes the backwards "
+             "logic, matches the one-time passcode flow, and matches the professor's class example.")
     L.append("")
-    for i, pg in enumerate(proposal_pages):
-        L.append("### B." + str(i + 1) + " " + pg["name"])
+    L.append("**Deleting an account deletes the user and the personal data but keeps the logs**, and the logs are "
+             "anonymized so a row reads User #123 and not a real name. Data Privacy action item.")
+    L.append("")
+    L.append("---")
+    L.append("")
+    L.append("## 1. The Combined page")
+    L.append("")
+    L.append("All six main functions and all three actors on one canvas.")
+    L.append("")
+    L.extend(md_for_page(pages[0], 3))
+    for i, pg in enumerate(pages[1:], 2):
+        L.append("---")
         L.append("")
-        L.append("The expanded combined model." if i == 0 else "Only the subfunctions reachable by this actor.")
+        L.append("## " + str(i) + ". The " + pg["name"] + " page")
         L.append("")
-        L.extend(md_for_page(pg, 4))
+        L.append("Only the main functions and subfunctions reachable by this actor.")
+        L.append("")
+        L.extend(md_for_page(pg, 3))
     L.append("---")
     L.append("")
-    L.append("## Open items for the team")
+    L.append("## Open items")
     L.append("")
-    L.append("1. **Six main functions.** The weekly-notes rule caps main functions at five including Login.")
-    L.append("2. **Manage Payments.** Dropped from the use case model. Its five requirements and two canvases stay in the SRS.")
-    L.append("3. **Register Account.** Added for the Customer with no SRS requirement yet.")
-    L.append("4. **View Booking against View Bookings.** The earlier diagram listed both, plus View Booking Request. "
-             "The rebuild keeps View Booking Request and View Bookings, so the customer view is covered once.")
-    L.append("5. **One combined diagram or one per actor.** The class rule says one combined. The scratch shows one per "
-             "actor. The proposal provides both so the team can choose.")
+    L.append("1. **The Customer detailed PNG reads Reset Password**, against the Forgot Password standard. Re-export it.")
+    L.append("2. **The Customer detailed PNG reads View Booking Request (singular).** This diagram uses the plural "
+             "on all pages for consistency with Owner and Staff.")
+    L.append("3. **Update Request and Cancel Request** sit close to Update Booking Request and Cancel Booking Request. "
+             "Confirm the intended names.")
+    L.append("4. **One combined page against three per-actor pages.** The class rule asks for one combined detailed "
+             "use case diagram. Present the four pages as one D2.1 with captioned sub-figures.")
+    L.append("5. **The approved PNGs have no editable drawio source.** This generated set is that source and should "
+             "be checked against the PNGs before the defense.")
     L.append("")
     return NL.join(L) + NL
 
@@ -727,45 +645,38 @@ def markdown(deliverable, proposal_pages):
 def main():
     os.makedirs(OUT_DRAWIO, exist_ok=True)
     os.makedirs(OUT_SVG, exist_ok=True)
-    roots_d, flat_d = flatten(DELIVERABLE)
-    roots_p, flat_p = flatten(PROPOSAL)
+    roots, flat = flatten(MODEL)
     all_actors = [x for x, y in ACTORS]
-    deliverable = render_page("D2.1 Detailed Use Case", "D2.1 Detailed use case diagram", roots_d, all_actors)
-    proposal_pages = [render_page("Proposal Expanded", "Proposal. Detailed use case diagram, expanded", roots_p, all_actors)]
+    pages = [render_page("Combined", "D2.1 Detailed use case diagram, Combined", roots, all_actors)]
     for a in all_actors:
-        proposal_pages.append(render_page("Proposal " + a, "Proposal. Detailed use case diagram, " + a,
-                                          filter_roots(roots_p, a), [a]))
+        pages.append(render_page(a, "D2.1 Detailed use case diagram, " + a, filter_roots(roots, a), [a]))
 
     dp = os.path.join(OUT_DRAWIO, "D2.1-DetailedUseCaseDiagram.drawio")
-    pp = os.path.join(OUT_DRAWIO, "D2.1-DetailedUseCase-Proposal.drawio")
-    ds = os.path.join(OUT_SVG, "D2.1-DetailedUseCaseDiagram.svg")
-    ps = os.path.join(OUT_SVG, "D2.1-DetailedUseCase-Proposal.svg")
     with open(dp, "w", encoding="utf-8", newline="") as f:
-        f.write(mxfile([deliverable]))
-    with open(pp, "w", encoding="utf-8", newline="") as f:
-        f.write(mxfile(proposal_pages))
-    with open(ds, "w", encoding="utf-8", newline="") as f:
-        f.write(svg_doc(deliverable))
-    with open(ps, "w", encoding="utf-8", newline="") as f:
-        f.write(svg_doc(proposal_pages[0]))
+        f.write(mxfile(pages))
+    svgs = []
+    for pg in pages:
+        sp = os.path.join(OUT_SVG, "D2.1-DetailedUseCaseDiagram-" + pg["name"] + ".svg")
+        with open(sp, "w", encoding="utf-8", newline="") as f:
+            f.write(svg_doc(pg))
+        svgs.append(sp)
     with open(OUT_MD, "w", encoding="utf-8", newline="") as f:
-        f.write(markdown(deliverable, proposal_pages))
+        f.write(markdown(pages))
 
     problems = []
-    for pg in [deliverable] + proposal_pages:
+    for pg in pages:
         problems.extend(selfcheck_geometry(pg))
         problems.extend(selfcheck_page(pg))
-    for label, pg in [("D2.1", deliverable)] + [("proposal " + p["name"], p) for p in proposal_pages]:
+    for pg in pages:
         inc, ext, assoc = counts(pg)
         print("%s: %dx%d bubbles %d includes %d extends %d assoc %d"
-              % (label, pg["W"], pg["H"], len(pg["flat"]), inc, ext, assoc))
-    print("problems %d" % len(problems))
+              % (pg["name"], pg["W"], pg["H"], len(pg["flat"]), inc, ext, assoc))
+    print("pages %d problems %d" % (len(pages), len(problems)))
     for pr in problems:
         print("PROBLEM %s" % pr)
     print("drawio %s" % dp)
-    print("drawio %s" % pp)
-    print("svg %s" % ds)
-    print("svg %s" % ps)
+    for s in svgs:
+        print("svg %s" % s)
     print("md %s" % OUT_MD)
 
 

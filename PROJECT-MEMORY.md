@@ -1164,7 +1164,7 @@ The team decided the owner and the staff remain **one back-office actor, named A
 
 **Actors.** Customer, Owner, and Staff. `Admin` is retired. This restores the three user classes in `SRS.md` section 2.2.
 
-**Six main functions.** Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs.
+**Six main functions.** Authenticate Access, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. **Login is a subfunction of Authenticate Access**, not a main function. The max-5 note in the weekly notes belongs to Activity Diagrams, and that justification is recorded.
 
 **Manage Payments leaves the use case model.** Its five requirements, FR-PY-01 to FR-PY-05, and its two canvases, R-5.5a and R-5.5b, stay in the SRS and are an open decision.
 
@@ -1179,7 +1179,9 @@ The team decided the owner and the staff remain **one back-office actor, named A
 3. Activity diagrams, started only after the detailed use case. Two deadlines.
 4. Swimlane diagrams, after the activity diagrams.
 
-**The detailed use case D2.1** is drafted at `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio`, with the transcription `02-Diagrams/D2.1-DetailedUseCaseDiagram.md`. A main function includes a View first and the other subfunctions extend that View, so the diagram runs several levels deep. Regenerate with `python 02-Diagrams/tools/build_d21.py`. A proposal with per-actor pages is at `02-Diagrams/drawio/D2.1-DetailedUseCase-Proposal.drawio`. Both are drafts pending approval.
+**The detailed use case D2.1 is APPROVED, November 16, 2026.** The approved artifacts are three per-actor PNGs in `02-Diagrams`, Customer, Owner, and Staff. `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` regenerates them as **four pages: Combined, Customer, Owner, and Staff**, with the transcription `02-Diagrams/D2.1-DetailedUseCaseDiagram.md`. Regenerate with `python 02-Diagrams/tools/build_d21.py`. A main function includes a View first and the other subfunctions extend that View, so the pages run several levels deep.
+
+**Naming, November 16, 2026.** Use Update Booking, not Edit Booking. Use Verify Email, not Authenticate User or Validate Credentials. Use Forgot Password across all three actors. A Customer creates a Booking Request and Staff confirm it into a Booking, with Pending before Confirmed.
 
 ---
 

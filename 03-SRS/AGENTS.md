@@ -89,8 +89,8 @@
 2. **No evidence, no requirement.** Every functional requirement traces to a problem, an assumption, a solution, and an experiment or a direct client statement. Do not invent any part of that chain.
 3. **Three excluded solutions must never become features or test cases:** S5.1, S4.2, and S13.2. Their experiments pivoted.
 4. **S9.5 is deferred, not deleted.** Do not build it or write a test case for it until the assumption is restated positively and a new experiment supports it.
-5. **Actor model, changed November 15, 2026, pending SRS revision.** The team adopted **Customer, Owner, and Staff** and retired Admin. `SRS.md` still says Customer and Admin and is deliberately unchanged until the detailed use case is approved. Use Customer, Owner, and Staff for new work. Do not use Manage Login. The function is Login.
-6. **Main functions, six under the new model.** The new model uses Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. `SRS.md` still lists five, with Manage Payments. The revision is pending. The ten R-5 canvases are unchanged. Do not add a function or a canvas without an explicit decision from the team.
+5. **Actor model, changed November 15, 2026, pending SRS revision.** The team adopted **Customer, Owner, and Staff** and retired Admin. The detailed use case was **approved on November 16, 2026**, so the SRS revision is unblocked but not started. `SRS.md` still says Customer and Admin. Use Customer, Owner, and Staff for new work. Do not use Manage Login. The main function is **Authenticate Access** and Login is a subfunction.
+6. **Main functions, six under the new model.** The new model uses **Authenticate Access**, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. **Login is a subfunction of Authenticate Access.** The max-5 note in the weekly notes belongs to Activity Diagrams. `SRS.md` still lists five, with Manage Payments, and the revision is now unblocked. The ten R-5 canvases are unchanged. Do not add a function or a canvas without an explicit decision from the team.
 7. **R-5 notation.** Bars are only for work that runs at the same time. Alternative choices use diamonds with one guard per branch. Do not add swimlanes.
 8. **Client A in every deliverable.** Never restore the real business name or personal names.
 9. **House punctuation.** Do not use em dashes, en dashes, or semicolons in deliverable prose. Use a period or a comma.
@@ -111,7 +111,7 @@ These are real and unresolved. Do not silently fix them.
 | FR-SC-06, reopened | The toggle belonged to Admin, which merged the owner and the staff. The November 15 model separates them again | Reopened by the actor split |
 | FR-SC-05 and UC-10, reopened | UC-10 names Admin and includes the slot lookup at step 6. The actor split needs the Owner and Staff roles restated | Reopened by the actor split |
 | The STP appendix is unresolved | Class notes say Appendix B, the manual says Appendix D | `../05-STP/README.md` |
-| Open decisions | Notification channel, S4.1 meaning, S9.5, experiments 5 and 6 and 7, peak volume, real business name. Plus the November 15 items: Manage Payments, the six-function cap, Register Account, and the booking subfunction overlap | `SRS.md` section 9 and `../DECISIONS-NEEDED.md` |
+| Open decisions | Notification channel, S4.1 meaning, S9.5, experiments 5 and 6 and 7, peak volume, real business name. The November 15 items are resolved: the six-function count, Create an Account, and the booking split. Manage Payments is still open | `SRS.md` section 9 and `../DECISIONS-NEEDED.md` |
 
 If a task depends on one of these, state the gap and ask before changing scope.
 

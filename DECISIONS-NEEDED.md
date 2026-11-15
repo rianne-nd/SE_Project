@@ -42,7 +42,7 @@ These block the SRS revision and the approval of the detailed use case.
 | **B. Merge to five** | Combine Manage Account and Manage Logs, or fold Manage Logs into Manage Account | Keeps the cap, changes the diagram |
 | **C. Count non-login only** | Treat the cap as five business functions plus Login | Needs the professor to confirm |
 
-**Recommendation: confirm with the PM.** The cap is a course rule, so a deviation should be a recorded team decision.
+**Resolved, November 16, 2026.** Six is accepted. **The max-5 note belongs to Activity Diagrams, not the Use Case Diagram.** Login and registration are combined under Authenticate Access, so six mains are used and no seventh is added. Keep this justification ready in case the professor applies the rule to use case diagrams.
 
 ### Decision C: Register Account is new scope
 
@@ -55,11 +55,9 @@ These block the SRS revision and the approval of the detailed use case.
 
 **Recommendation: B unless the client confirmed self-registration.** Registration without evidence violates the no evidence no requirement rule.
 
-### Decision D: Booking subfunction overlap
+### Decision D: Booking subfunction overlap. RESOLVED
 
-**What changed.** The updated diagram lists View Booking, View Bookings, and View Booking Request, plus Update Booking and Edit Booking.
-
-**Recommendation.** Confirm the intended split before the activity and swimlane diagrams, because they inherit the subfunctions.
+**Resolved, November 16, 2026.** The approved diagrams keep View Booking Requests and View Bookings. A Customer creates a Booking Request, and Staff verify provider availability and confirm it into a Booking. Edit Booking is renamed **Update Booking** and the rename cascades to the Use Case Diagram. The Activity and Sequence diagrams must show Pending before Confirmed.
 
 ---
 

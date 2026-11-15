@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1215" height="1899" viewBox="0 0 1215 1899">
+<rect width="1215" height="1899" fill="#ffffff"/>
+<defs><marker id="arw" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="none" stroke="#000000"/></marker></defs>
+<text x="40" y="46" fill="#000000" font-family="Helvetica,Arial" font-size="17" font-weight="bold">D2.1 Detailed use case diagram, Staff</text>
+<text x="40" y="70" fill="#000000" font-family="Helvetica,Arial" font-size="11">Preview. Association lines are coloured by actor. The .drawio deliverable is black and white.</text>
+<line x1="40" y1="96" x2="66" y2="96" stroke="#6a1fa2" stroke-width="3"/>
+<text x="72" y="100" fill="#000000" font-family="Helvetica,Arial" font-size="11">Staff association</text>
+<line x1="70" y1="962" x2="270" y2="267" stroke="#6a1fa2" stroke-width="1.8" marker-end="url(#arw)"/>
+<line x1="70" y1="962" x2="270" y2="592" stroke="#6a1fa2" stroke-width="1.8" marker-end="url(#arw)"/>
+<line x1="70" y1="962" x2="270" y2="1017" stroke="#6a1fa2" stroke-width="1.8" marker-end="url(#arw)"/>
+<line x1="70" y1="962" x2="270" y2="1392" stroke="#6a1fa2" stroke-width="1.8" marker-end="url(#arw)"/>
+<line x1="70" y1="962" x2="270" y2="1617" stroke="#6a1fa2" stroke-width="1.8" marker-end="url(#arw)"/>
+<line x1="485" y1="267" x2="550" y2="217" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="491" y="228" width="52" height="13" fill="#ffffff"/>
+<text x="517" y="238" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Includes</text>
+<line x1="550" y1="317" x2="485" y2="267" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="491" y="278" width="52" height="13" fill="#ffffff"/>
+<text x="517" y="288" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Extends</text>
+<line x1="765" y1="217" x2="830" y2="217" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="771" y="203" width="52" height="13" fill="#ffffff"/>
+<text x="797" y="213" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Includes</text>
+<line x1="765" y1="317" x2="830" y2="317" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="771" y="303" width="52" height="13" fill="#ffffff"/>
+<text x="797" y="313" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Includes</text>
+<line x1="485" y1="592" x2="550" y2="592" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="491" y="578" width="52" height="13" fill="#ffffff"/>
+<text x="517" y="588" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Includes</text>
+<line x1="830" y1="492" x2="765" y2="592" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="771" y="528" width="52" height="13" fill="#ffffff"/>
+<text x="797" y="538" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Extends</text>
+<line x1="830" y1="592" x2="765" y2="592" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="771" y="578" width="52" height="13" fill="#ffffff"/>
+<text x="797" y="588" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Extends</text>
+<line x1="830" y1="692" x2="765" y2="592" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="771" y="628" width="52" height="13" fill="#ffffff"/>
+<text x="797" y="638" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Extends</text>
+<line x1="485" y1="1017" x2="550" y2="917" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="491" y="953" width="52" height="13" fill="#ffffff"/>
+<text x="517" y="963" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Includes</text>
+<line x1="485" y1="1017" x2="550" y2="1117" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="491" y="1053" width="52" height="13" fill="#ffffff"/>
+<text x="517" y="1063" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Includes</text>
+<line x1="830" y1="867" x2="765" y2="917" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="771" y="878" width="52" height="13" fill="#ffffff"/>
+<text x="797" y="888" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Extends</text>
+<line x1="830" y1="967" x2="765" y2="917" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="771" y="928" width="52" height="13" fill="#ffffff"/>
+<text x="797" y="938" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Extends</text>
+<line x1="830" y1="1067" x2="765" y2="1117" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="771" y="1078" width="52" height="13" fill="#ffffff"/>
+<text x="797" y="1088" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Extends</text>
+<line x1="830" y1="1167" x2="765" y2="1117" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="771" y="1128" width="52" height="13" fill="#ffffff"/>
+<text x="797" y="1138" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Extends</text>
+<line x1="485" y1="1392" x2="550" y2="1392" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="491" y="1378" width="52" height="13" fill="#ffffff"/>
+<text x="517" y="1388" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Includes</text>
+<line x1="830" y1="1342" x2="765" y2="1392" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="771" y="1353" width="52" height="13" fill="#ffffff"/>
+<text x="797" y="1363" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Extends</text>
+<line x1="830" y1="1442" x2="765" y2="1392" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="771" y="1403" width="52" height="13" fill="#ffffff"/>
+<text x="797" y="1413" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Extends</text>
+<line x1="485" y1="1617" x2="550" y2="1617" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="491" y="1603" width="52" height="13" fill="#ffffff"/>
+<text x="517" y="1613" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Includes</text>
+<line x1="830" y1="1617" x2="765" y2="1617" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arw)"/>
+<rect x="771" y="1603" width="52" height="13" fill="#ffffff"/>
+<text x="797" y="1613" fill="#000000" font-family="Helvetica,Arial" font-size="9" text-anchor="middle">Extends</text>
+<ellipse cx="377" cy="267" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="377" y="271" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Authenticate Access</text>
+<ellipse cx="657" cy="217" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="657" y="221" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Login</text>
+<ellipse cx="937" cy="217" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="937" y="221" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Verify Email</text>
+<ellipse cx="657" cy="317" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="657" y="321" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Forgot Password</text>
+<ellipse cx="937" cy="317" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="937" y="321" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Verify Email</text>
+<ellipse cx="377" cy="592" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="377" y="596" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Manage Services</text>
+<ellipse cx="657" cy="592" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="657" y="596" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">View Services</text>
+<ellipse cx="937" cy="492" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="937" y="496" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Add Service</text>
+<ellipse cx="937" cy="592" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="937" y="596" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Update Service</text>
+<ellipse cx="937" cy="692" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="937" y="696" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Remove Service</text>
+<ellipse cx="377" cy="1017" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="377" y="1021" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Manage Booking</text>
+<ellipse cx="657" cy="917" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="657" y="921" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">View Booking Requests</text>
+<ellipse cx="937" cy="867" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="937" y="871" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Approve Booking Request</text>
+<ellipse cx="937" cy="967" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="937" y="971" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Reject Booking Request</text>
+<ellipse cx="657" cy="1117" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="657" y="1121" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">View Bookings</text>
+<ellipse cx="937" cy="1067" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="937" y="1071" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Update Booking</text>
+<ellipse cx="937" cy="1167" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="937" y="1171" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Cancel Booking</text>
+<ellipse cx="377" cy="1392" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="377" y="1396" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Manage Inquiries</text>
+<ellipse cx="657" cy="1392" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="657" y="1396" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">View Inquiries</text>
+<ellipse cx="937" cy="1342" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="937" y="1346" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Respond to Inquiry</text>
+<ellipse cx="937" cy="1442" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="937" y="1446" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Delete Inquiry</text>
+<ellipse cx="377" cy="1617" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="377" y="1621" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Manage Account</text>
+<ellipse cx="657" cy="1617" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="657" y="1621" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">View Personal Account</text>
+<ellipse cx="937" cy="1617" rx="107" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="937" y="1621" fill="#000000" font-family="Helvetica,Arial" font-size="10" text-anchor="middle">Update Account Details</text>
+<circle cx="50" cy="932" r="10" fill="none" stroke="#6a1fa2" stroke-width="1.8"/>
+<line x1="50" y1="942" x2="50" y2="974" stroke="#6a1fa2" stroke-width="1.8"/>
+<line x1="32" y1="954" x2="68" y2="954" stroke="#6a1fa2" stroke-width="1.8"/>
+<line x1="50" y1="974" x2="34" y2="1002" stroke="#6a1fa2" stroke-width="1.8"/>
+<line x1="50" y1="974" x2="66" y2="1002" stroke="#6a1fa2" stroke-width="1.8"/>
+<text x="50" y="1020" fill="#000000" font-family="Helvetica,Arial" font-size="12" text-anchor="middle">Staff</text>
+</svg>

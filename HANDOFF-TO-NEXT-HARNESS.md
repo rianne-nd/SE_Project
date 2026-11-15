@@ -39,7 +39,8 @@ Preserve these rules:
 - Client A only. Never restore the real business name or personal names.
 - No em dash, en dash, or semicolon in deliverable prose.
 - The new actors are **Customer, Owner, and Staff**. Do not use Admin in new work. Do not use Manage Login. The function is Login.
-- The new main functions are Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs.
+- The new main functions are Authenticate Access, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. Login is a subfunction of Authenticate Access.
+- **Naming, November 16, 2026.** Use Update Booking, not Edit Booking. Use Verify Email, not Authenticate User or Validate Credentials. Use Forgot Password across all three actors. A Customer creates a Booking Request and Staff confirm it into a Booking.
 - Ten R-5 canvases: R-5.1, R-5.2a/b, R-5.3a/b/c, R-5.4a/b, R-5.5a/b.
 - No evidence, no requirement. Do not invent a P, A, S, experiment, or result.
 - S5.1, S4.2, and S13.2 are excluded. S9.5 is deferred, not deleted.
@@ -391,9 +392,7 @@ All eight exist now as `.drawio` and `.svg`. **What remains is the PNG export an
 
 ### 7.4 SDD figures
 
-**D2.1 Detailed use case.** **Drafted, pending approval.** One combined diagram, 42 bubbles. Built by `02-Diagrams/tools/build_d21.py` into `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio`, with the transcription `02-Diagrams/D2.1-DetailedUseCaseDiagram.md`. **A main function includes a View first, and the other subfunctions extend that View**, so the diagram runs several levels deep. Owner reaches all six functions. Customer and Staff reach five, all but Manage Logs. Register Account is included because the updated diagram shows it.
-
-**D2.1 proposal.** `02-Diagrams/drawio/D2.1-DetailedUseCase-Proposal.drawio`, four pages, an expanded combined model and one page per actor. A suggestion only, not approved.
+**D2.1 Detailed use case. APPROVED, November 16, 2026.** The approved artifacts are three per-actor PNGs in `02-Diagrams`, Customer, Owner, and Staff. Built by `02-Diagrams/tools/build_d21.py` into `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` as **four pages: Combined, Customer, Owner, and Staff**, with the transcription `02-Diagrams/D2.1-DetailedUseCaseDiagram.md`. **A main function includes a View first, and the other subfunctions extend that View.** Owner reaches all six functions. Customer and Staff reach five, all but Manage Logs. The superseded single-page and proposal files were retired.
 
 **D2.2 Swimlanes.** Five, one per main function. Use Customer, Admin, System, and API lanes as appropriate. Keep one Admin lane and do not split it yet. The existing Manage Booking swimlane needs the title fixed and the missing pax, price, required-field, and acknowledgment steps added. Use sections 2.1 to 2.5 of the SDD blueprint.
 

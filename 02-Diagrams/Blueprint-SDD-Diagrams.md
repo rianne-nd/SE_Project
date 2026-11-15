@@ -13,7 +13,7 @@
 | Diagram | Rule from class | Count |
 |---|---|---|
 | **Swimlane** | Process flow, **one per main function**, one lane per actor | **6** under the November 15 model, one for each of Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs |
-| **Detailed use case** | *"Need lang isa. But you need to create all main functions, and combine into one diagram."* | **1**, one combined diagram showing all six main functions with their subfunctions |
+| **Detailed use case** | *"Need lang isa. But you need to create all main functions, and combine into one diagram."* | **1** deliverable with four pages, a Combined page and one page per actor, six main functions with their subfunctions |
 
 **Why the count changed.** The earlier version said four swimlanes because it followed the old four-function sketch. SRS section 5.1 has five main functions, and the November 15 model has six. The swimlane count follows the current model. The detailed use case stays one combined diagram, as the class rule says.
 
@@ -24,7 +24,7 @@
 | Swimlane, Manage Booking | **Exists, needs changes.** `../04-SDD/SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png`. Lanes are Customer, System, API, Admin. The title says Manage Bookings |
 | Swimlane, Login, Manage Services, Manage Inquiries, Manage Payments | **Missing** |
 | Detailed use case, Manage Services | **Exists, partial.** Shows Add, Remove, Update, View Services with Extends and Includes. Uses Admin and covers one function |
-| Detailed use case, combined | **Drafted, pending approval.** `D2.1-DetailedUseCaseDiagram.md` covers all six functions with 42 bubbles and the Customer, Owner, and Staff actors. A main function includes a View first and the other subfunctions extend that View |
+| Detailed use case | **APPROVED, November 16, 2026.** `D2.1-DetailedUseCaseDiagram.md` covers all six functions across four pages with the Customer, Owner, and Staff actors. A main function includes a View first and the other subfunctions extend that View |
 
 ---
 
@@ -279,20 +279,20 @@ flowchart TD
 
 ## 3. Detailed use case diagram, one combined
 
-> **Built, pending approval.** The generated diagram is `D2.1-DetailedUseCaseDiagram.md`, with the source at `drawio/D2.1-DetailedUseCaseDiagram.drawio`. Regenerate with `python 02-Diagrams/tools/build_d21.py`. **The Mermaid sketch below is superseded** by the generated diagram and is kept only for the arrow direction rules. It still shows five functions.
+> **APPROVED, November 16, 2026.** The generated deliverable is `D2.1-DetailedUseCaseDiagram.md`, with the source at `drawio/D2.1-DetailedUseCaseDiagram.drawio`, **four pages: Combined, Customer, Owner, and Staff**. Regenerate with `python 02-Diagrams/tools/build_d21.py`. **The Mermaid sketch below is superseded** by the generated pages and is kept only for the arrow direction rules.
 
 ### 3.1 What the generated diagram contains
 
 | Item | Value |
 |---|---|
+| Pages | Combined, Customer, Owner, and Staff |
 | Actors | Customer, Owner, Staff |
-| Main functions | Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, Manage Logs |
-| Subfunctions | 36 |
-| Bubbles | 42 |
-| Associations | Customer 5, Owner 6, Staff 5 |
-| Includes | 13 |
-| Extends | 23 |
-| Depth | Up to 4 levels. Login is the deepest |
+| Main functions | Authenticate Access, Manage Services, Manage Booking, Manage Inquiries, Manage Account, Manage Logs |
+| Login | A subfunction of Authenticate Access |
+| Combined page | 40 bubbles, 11 includes, 23 extends, 16 associations |
+| Customer page | 24 bubbles, 9 includes, 10 extends, 5 associations |
+| Owner page | 31 bubbles, 10 includes, 15 extends, 6 associations |
+| Staff page | 24 bubbles, 8 includes, 11 extends, 5 associations |
 | Style | Plain drawio default. White fill, black outline, black text |
 
 **The nesting rule.** A main function includes a View first. The other subfunctions extend that View, not the main function. A subfunction may carry its own subfunctions.

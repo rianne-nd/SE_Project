@@ -6,6 +6,18 @@
 
 ---
 
+## 2026-11-16, ninth entry. The detailed use case diagrams approved
+
+- The team approved three per-actor detailed use case diagrams, Customer, Owner, and Staff.
+- Six main functions led by **Authenticate Access**. **Login is a subfunction**, not a main function. The max-5 note belongs to Activity Diagrams.
+- **Verify Email** replaces Authenticate User and Validate Credentials. **Forgot Password** is the standard term.
+- **Update Booking** replaces Edit Booking and cascades to the Use Case Diagram.
+- A Customer creates a Booking Request and Staff confirm it into a Booking, with Pending before Confirmed.
+- Account deletion removes the user and the personal data, keeps the logs, and anonymizes them.
+- `SRS.md` and the generated indexes are unchanged, but the SRS revision is now unblocked.
+
+---
+
 ## 2026-11-15, eighth entry. The D2.1 nesting rework
 
 - D2.1 was rebuilt so a main function includes a View first and the other subfunctions extend that View.

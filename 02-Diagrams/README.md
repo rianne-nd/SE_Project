@@ -10,7 +10,7 @@ Working area for the diagram deliverables. Everything here is a visual model of 
 |---|---|
 | Fishbone diagram | Final version is `Fishbone-Final.md`, with the branch crops |
 | Context diagram | System boundary, external entities |
-| Use case diagram | Actors and their goals at the system level. The class rule caps main functions at 5 including Login. The November 15 model uses six, recorded as an open deviation |
+| Use case diagram | Actors and their goals at the system level. Six main functions under the November 16 model, led by Authenticate Access. Login is a subfunction, not a main function. The max-5 note in the weekly notes belongs to Activity Diagrams, and that justification is recorded |
 | Activity diagrams | **One per main function** for the SRS, so five functions. The current plan draws ten canvases, because four functions have a customer side and a staff side, plus one batch and advisory canvas for Manage Booking |
 | ERD or class diagram | Entities and relationships. These live in `04-SDD` |
 | Data flow diagram | If the SRS calls for one |
@@ -30,7 +30,7 @@ The diagrams depend on one another, so the order is enforced.
 |---|---|---|
 | R-1 | Fishbone diagram | Done. The image still needs the real business name removed |
 | R-2 | Validation Board | Done in `../Validation-Board/`. Use the final left side and the rendered right side |
-| R-3 | Main use case diagram | Generated as `drawio/R-3-UseCaseDiagram.drawio`, five functions with Customer and Admin, matching the SRS. **A revised diagram with three actors and six functions exists as `Grp4_UseCase-[UPDATED] Use-Case.drawio.png` and is not yet reflected in R-3** |
+| R-3 | Main use case diagram | Generated as `drawio/R-3-UseCaseDiagram.drawio`, which is now stale, five functions with Customer and Admin. **The revised diagram is `Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png`**, three actors and six main functions. R-3 itself is not regenerated yet |
 | R-5 | Activity diagrams, five functions and ten canvases | **Login and Booking customer side exist.** Both need small additions. The other eight are blueprinted in `../03-SRS/R5-Steps-For-Aurora.md` and still to draw |
 
 **One note on the blueprints.** `Blueprint-SRS-Diagrams.md` now holds the **use case diagram for Figure R-3**, the drawing convention, and the map of the ten activity canvases. For the activity flows themselves, use `../03-SRS/R5-Steps-For-Aurora.md`. It is the reviewed version, and it carries every pre and post condition, Mermaid source, and requirement trace.
@@ -52,20 +52,24 @@ The diagrams depend on one another, so the order is enforced.
 | `Activitydiagram_Grp4 - 3ITE-Booking.drawio.png` | Booking activity flow |
 | `Activitydiagram_Grp4 - 3ITE-Login.drawio.png` | Login activity flow |
 | `UseCase_Activity.png` | Older use case reference. Stale: Admin and four functions, with subfunction side notes. Redraw as R-3 |
-| `Grp4_UseCase-[UPDATED] Use-Case.drawio.png` | **The revised use case diagram, November 15, 2026.** Customer, Owner, and Staff, six main functions. The new model, pending the SRS revision |
-| `D2.1-DetailedUseCaseDiagram.md` | **Transcription of D2.1 and the proposal.** Every bubble and connector, with the nesting rule and Mermaid |
+| `Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png` | **The revised use case diagram, November 16, 2026.** Customer, Owner, and Staff, six main functions led by Authenticate Access. This is the current R-3 model |
+| `Grp4_UseCase-[UPDATED] Use-Case.drawio.png` | Superseded by the 2.0 version |
+| `D2.1-DetailedUseCaseDiagram.md` | **Transcription of D2.1.** Four pages, Combined, Customer, Owner, and Staff. Every bubble, every connector, the nesting rule, the team decisions, and Mermaid |
+| `Detailed Use Case Diagram-Customer Detailed Use Case.drawio.png` | **The approved Customer detailed use case diagram, November 16, 2026** |
+| `Detailed Use Case Diagram-Owner Detailed Use Case.drawio.png` | **The approved Owner detailed use case diagram, November 16, 2026** |
+| `Detailed Use Case Diagram-Staff Detailed Use Case.drawio.png` | **The approved Staff detailed use case diagram, November 16, 2026** |
 | `Grp4_UseCase-Notes _ Detailed Use-Case.drawio.png` | Class reference. The detailed use case example |
 | `Grp4_UseCase_[Example] DetailedUseCaseDiagram.drawio.xml` | Class reference. The example drawio source, used for the shape styles |
 | `Blueprint-SRS-Diagrams.md` | Blueprint for Figure R-3, the use case diagram, with the drawing convention and the canvas map. For the activity flows, use `../03-SRS/R5-Steps-For-Aurora.md` |
-| `Blueprint-SDD-Diagrams.md` | Blueprint for the SDD diagrams, six swimlanes and the one combined detailed use case, revised to Customer, Owner, and Staff |
+| `Blueprint-SDD-Diagrams.md` | Blueprint for the SDD diagrams, six swimlanes and the detailed use case, revised to the November 16 model with Authenticate Access and four pages |
 
 ## Generated diagram files
 
 | Folder | Contents |
 |---|---|
-| `drawio/` | Editable `.drawio` source for Figure R-3, the ten R-5 canvases, D2.1, and the D2.1 proposal. Open in draw.io, adjust, then export a PNG |
+| `drawio/` | Editable `.drawio` source for Figure R-3, the ten R-5 canvases, and the four-page D2.1. Open in draw.io, adjust, then export a PNG |
 | `svg/` | An SVG preview of each of the same diagrams. Open in a browser or embed in a document |
-| `tools/` | The generators. `build_r5.py` reads the Mermaid in `03-SRS/R5-Steps-For-Aurora.md`, `build_r3.py` builds the use case diagram, `build_d21.py` builds the detailed use case diagram, `build_diagrams.py` holds the drawing code |
+| `tools/` | The generators. `build_r5.py` reads the Mermaid in `03-SRS/R5-Steps-For-Aurora.md`, `build_r3.py` builds the use case diagram, `build_d21.py` builds the four-page detailed use case diagram, `build_diagrams.py` holds the drawing code |
 
 **Regenerate everything.**
 

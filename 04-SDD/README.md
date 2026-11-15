@@ -37,7 +37,7 @@ Cross-checked against `../03-SRS/SRS.md` section 5.4, which is the handover list
 
 | Figure | What it is | State |
 |---|---|---|
-| D2.1 | Detailed use case, all main functions plus subfunctions, one combined diagram | **Drafted, pending approval.** `../02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio`, six functions and 42 bubbles, with a main function including a View first. A proposal with per-actor pages is at `../02-Diagrams/drawio/D2.1-DetailedUseCase-Proposal.drawio` |
+| D2.1 | Detailed use case, four pages: combined plus one per actor | **APPROVED, November 16, 2026.** The approved PNGs sit in `../02-Diagrams`. `../02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` regenerates them as four pages. Six main functions led by Authenticate Access, with a main function including a View first |
 | D2.2 | Swimlane diagram, one per main function, six under the new model | One exists, Manage Booking. It still uses Admin and needs the Customer, Owner, and Staff split. Blocked on the detailed use case |
 | D2.3 | System sequence diagram, one, actor to system | Missing |
 | D2.4.x | Subsystem sequence diagrams | **SE2 only**, per the manual |

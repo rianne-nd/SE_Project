@@ -44,6 +44,12 @@ Actors are now **Customer, Owner, and Staff**, and `Admin` is retired. The **six
 3. Activity diagrams, two deadlines.
 4. Swimlane diagrams, after the activity diagrams.
 
+**New items from the approval.**
+
+- [ ] Re-export the Customer detailed PNG, which still reads Reset Password against the Forgot Password standard
+- [ ] Cascade Update Booking, renamed from Edit Booking, into the **Use Case Diagram** and its legends
+- [ ] Anonymize the logs so a row reads User #123 and not a real name, for Data Privacy
+
 ### 2.1 By deliverable
 
 | # | Deliverable | State | Notes |
@@ -84,7 +90,7 @@ Source of truth is `03-SRS/SRS.md` section 5.4. The manual's Appendix C is the t
 
 | Figure | What | State |
 |---|---|---|
-| D2.1 | Detailed use case, all main functions plus subfunctions, one combined diagram | **Drafted, pending approval.** `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` covers six functions with 42 bubbles and a View-first nesting. A proposal with per-actor pages also exists. The older PNG covers Manage Services only |
+| D2.1 | Detailed use case, all main functions plus subfunctions, one combined diagram | **Drafted, pending approval.** `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` is **approved, November 16, 2026**. The three approved PNGs are in `02-Diagrams`. The generated source is four pages, Combined, Customer, Owner, and Staff. Six main functions led by Authenticate Access |
 | D2.2 | Swimlane diagram, one per main function, six total | One exists, Manage Booking. It still uses Admin and needs the Owner, Staff, and Customer split. Blocked on the detailed use case |
 | D2.3 | System sequence diagram, one, actor to system | Missing |
 | D2.4.x | Subsystem sequence diagrams | **SE2 only** per the manual |

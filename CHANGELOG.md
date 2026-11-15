@@ -6,6 +6,35 @@
 
 ---
 
+## 2026-11-16, the detailed use case diagrams approved
+
+### The approved model
+
+- Six main functions: **Authenticate Access**, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. Login is now a **subfunction** of Authenticate Access.
+- Approved as three per-actor diagrams, Customer, Owner, and Staff, all in `02-Diagrams`.
+- The Use Case Diagram was updated as `Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png`.
+
+### The team decisions
+
+- The main-function count is six. The max-5 note in the class notes belongs to Activity Diagrams, and Login and registration are combined under Authenticate Access, so no seventh function is added.
+- Forgot Password is the standard term. The Customer PNG still reads Reset Password and needs a re-export.
+- Authenticate User is renamed **Verify Email**, arrows unchanged.
+- A Customer creates a Booking Request and Staff confirm it into a Booking. The Activity and Sequence diagrams must show Pending before Confirmed.
+- Deleting an account removes the user and the personal data, keeps the logs, and anonymizes them, so a row reads User #123.
+
+### Rebuilt
+
+- `build_d21.py` now emits **four pages, Combined, Customer, Owner, and Staff**, into one `.drawio`, with one `.svg` preview per page.
+- The superseded single-page D2.1 and the four-page proposal were retired.
+- The Combined page carries 40 bubbles, 11 includes, 23 extends, and 16 associations.
+
+### Documentation
+
+- `02-Diagrams/README.md`, `PROJECT-INDEX.md`, `PROJECT-MEMORY.md`, `PROJECT-CHECKLIST.md`, `HANDOFF-TO-NEXT-HARNESS.md`, `DECISIONS-NEEDED.md`, `03-SRS/AGENTS.md`, `03-SRS/CHANGELOG.md`, `02-Diagrams/Blueprint-SDD-Diagrams.md`, `04-SDD/README.md`, and `05-STP/README.md` updated.
+- **`03-SRS/SRS.md` and its generated indexes are unchanged.** The approval unblocks the SRS revision.
+
+---
+
 ## 2026-11-15, the D2.1 nesting rework and the proposal
 
 ### The nesting rule
