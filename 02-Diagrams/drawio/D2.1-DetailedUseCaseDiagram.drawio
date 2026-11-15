@@ -1,47 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mxfile host="app.diagrams.net">
   <diagram name="D2.1 Detailed Use Case" id="D2.1">
-    <mxGraphModel dx="1600" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1230" pageHeight="1850" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="1600" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1260" pageHeight="1890" background="#ffffff" math="0" shadow="0">
       <root>
-        <mxCell id="2" value="Customer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;" vertex="1" parent="1"><mxGeometry x="40" y="180" width="40" height="80" as="geometry"/></mxCell>
-        <mxCell id="3" value="Owner" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;" vertex="1" parent="1"><mxGeometry x="40" y="820" width="40" height="80" as="geometry"/></mxCell>
-        <mxCell id="4" value="Staff" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;" vertex="1" parent="1"><mxGeometry x="40" y="1430" width="40" height="80" as="geometry"/></mxCell>
-        <mxCell id="5" value="Login" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="220" y="150" width="190" height="70" as="geometry"/></mxCell>
-        <mxCell id="6" value="Log in to Account" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="150" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="7" value="Forgot Password" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="680" y="150" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="8" value="Register Account" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="890" y="150" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="9" value="Manage Services" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="220" y="350" width="190" height="70" as="geometry"/></mxCell>
-        <mxCell id="10" value="View Services" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="300" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="11" value="Add Service" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="680" y="300" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="12" value="Update Service" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="890" y="300" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="13" value="Remove Service" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="400" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="14" value="Manage Booking" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="220" y="700" width="190" height="70" as="geometry"/></mxCell>
-        <mxCell id="15" value="Create Booking Request" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="550" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="16" value="View Booking Request" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="680" y="550" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="17" value="View Booking" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="890" y="550" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="18" value="View Bookings" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="650" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="19" value="Update Booking Request" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="680" y="650" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="20" value="Cancel Booking Request" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="890" y="650" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="21" value="Update Booking" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="750" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="22" value="Cancel Booking" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="680" y="750" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="23" value="Approve Booking Request" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="890" y="750" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="24" value="Reject Booking Request" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="850" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="25" value="Edit Booking" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="680" y="850" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="26" value="Manage Inquiries" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="220" y="1050" width="190" height="70" as="geometry"/></mxCell>
-        <mxCell id="27" value="View Inquiries" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="1000" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="28" value="Create Inquiry" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="680" y="1000" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="29" value="Respond to Inquiry" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="890" y="1000" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="30" value="Delete Inquiry" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="1100" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="31" value="Manage Account" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="220" y="1300" width="190" height="70" as="geometry"/></mxCell>
-        <mxCell id="32" value="View Personal Account" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="1250" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="33" value="Update Account Details" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="680" y="1250" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="34" value="View User Accounts" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="890" y="1250" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="35" value="Register Staff" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="1350" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="36" value="Update Staff Details" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="680" y="1350" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="37" value="Delete Staff" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="890" y="1350" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="38" value="Manage Logs" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="220" y="1500" width="190" height="70" as="geometry"/></mxCell>
-        <mxCell id="39" value="View Staff Logs" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="1500" width="180" height="70" as="geometry"/></mxCell>
-        <mxCell id="40" value="Download Staff Logs" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="680" y="1500" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Customer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;" vertex="1" parent="1"><mxGeometry x="30" y="200" width="40" height="80" as="geometry"/></mxCell>
+        <mxCell id="3" value="Owner" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;" vertex="1" parent="1"><mxGeometry x="30" y="840" width="40" height="80" as="geometry"/></mxCell>
+        <mxCell id="4" value="Staff" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;" vertex="1" parent="1"><mxGeometry x="30" y="1450" width="40" height="80" as="geometry"/></mxCell>
+        <mxCell id="5" value="Login" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="240" y="170" width="190" height="70" as="geometry"/></mxCell>
+        <mxCell id="6" value="Log in to Account" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="500" y="170" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="7" value="Forgot Password" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="710" y="170" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="8" value="Register Account" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="920" y="170" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="9" value="Manage Services" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="240" y="370" width="190" height="70" as="geometry"/></mxCell>
+        <mxCell id="10" value="View Services" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="500" y="320" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="11" value="Add Service" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="710" y="320" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="12" value="Update Service" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="920" y="320" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="13" value="Remove Service" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="500" y="420" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="14" value="Manage Booking" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="240" y="720" width="190" height="70" as="geometry"/></mxCell>
+        <mxCell id="15" value="Create Booking Request" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="500" y="570" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="16" value="View Booking Request" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="710" y="570" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="17" value="View Booking" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="920" y="570" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="18" value="View Bookings" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="500" y="670" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="19" value="Update Booking Request" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="710" y="670" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="20" value="Cancel Booking Request" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="920" y="670" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="21" value="Update Booking" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="500" y="770" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="22" value="Cancel Booking" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="710" y="770" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="23" value="Approve Booking Request" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="920" y="770" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="24" value="Reject Booking Request" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="500" y="870" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="25" value="Edit Booking" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="710" y="870" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="26" value="Manage Inquiries" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="240" y="1070" width="190" height="70" as="geometry"/></mxCell>
+        <mxCell id="27" value="View Inquiries" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="500" y="1020" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="28" value="Create Inquiry" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="710" y="1020" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="29" value="Respond to Inquiry" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="920" y="1020" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="30" value="Delete Inquiry" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="500" y="1120" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="31" value="Manage Account" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="240" y="1320" width="190" height="70" as="geometry"/></mxCell>
+        <mxCell id="32" value="View Personal Account" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="500" y="1270" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="33" value="Update Account Details" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="710" y="1270" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="34" value="View User Accounts" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="920" y="1270" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="35" value="Register Staff" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="500" y="1370" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="36" value="Update Staff Details" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="710" y="1370" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="37" value="Delete Staff" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="920" y="1370" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="38" value="Manage Logs" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="240" y="1520" width="190" height="70" as="geometry"/></mxCell>
+        <mxCell id="39" value="View Staff Logs" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="500" y="1520" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="40" value="Download Staff Logs" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="710" y="1520" width="180" height="70" as="geometry"/></mxCell>
         <mxCell id="41" value="" style="endArrow=open;endFill=1;endSize=12;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.250;entryDx=0;entryDy=0;" edge="1" parent="1" source="2" target="5"><mxGeometry relative="1" as="geometry"/></mxCell>
         <mxCell id="42" value="" style="endArrow=open;endFill=1;endSize=12;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.250;entryDx=0;entryDy=0;" edge="1" parent="1" source="2" target="9"><mxGeometry relative="1" as="geometry"/></mxCell>
         <mxCell id="43" value="" style="endArrow=open;endFill=1;endSize=12;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.250;entryDx=0;entryDy=0;" edge="1" parent="1" source="2" target="14"><mxGeometry relative="1" as="geometry"/></mxCell>
