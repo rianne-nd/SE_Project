@@ -1,26 +1,40 @@
 flowchart TD
-    S([Start]) --> A[Enter email address or username]
-    A --> B[Enter password]
-    B --> C[Click the login button]
-    C --> D{Credentials valid?}
+    S([Start]) --> A{What does the user want to do?}
+    A -->|log in| B[Enter email address or username]
+    A -->|create an account| CA[Enter name, email, and mobile number]
+    A -->|recover a password| FP[Enter the registered email]
+    B --> C[Enter password]
+    C --> D{Are the credentials valid?}
     D -->|no| E[Display Invalid credentials]
     E --> F[Log the failed attempt]
     F --> G{Recover the password?}
-    G -->|no| A
-    G -->|yes| H[Enter the registered email address]
-    H --> I[Generate a one-time passcode]
-    I --> J[Send the passcode by email]
-    J --> K[Enter the one-time passcode]
-    K --> L{Passcode correct and not expired?}
-    L -->|no| M{Resend the passcode?}
-    M -->|yes| I
-    M -->|no| K
-    L -->|yes| N[Enter a new password]
-    N --> O[Confirm the new password]
-    O --> P{Passwords match and meet the rules?}
-    P -->|no| Q[Display the password rule that failed]
-    Q --> N
-    P -->|yes| R[Save the password as a salted hash]
-    R --> A
-    D -->|yes| T[Load the dashboard for the user role]
-    T --> U([End])
+    G -->|yes| FP
+    G -->|no| B
+    D -->|yes| VE{Is the email address verified?}
+    VE -->|no| OTP[Send a one-time passcode by email]
+    OTP --> OTPE[Enter the one-time passcode]
+    OTPE --> OTPC{Correct and unexpired?}
+    OTPC -->|no| OTP
+    OTPC -->|yes| DASH[Load the dashboard for the role]
+    VE -->|yes| DASH
+    CA --> OTPCA[Send a one-time passcode by email]
+    OTPCA --> CAE[Enter the one-time passcode]
+    CAE --> CAC{Correct and unexpired?}
+    CAC -->|no| OTPCA
+    CAC -->|yes| CAS[Set a password]
+    CAS --> CAR{Meets the password rules?}
+    CAR -->|no| CARF[Display the rule that failed]
+    CARF --> CAS
+    CAR -->|yes| CSAVE[Save the password as a salted hash and create the account]
+    CSAVE --> DASH
+    FP --> OTPF[Send a one-time passcode by email]
+    OTPF --> FPEN[Enter the one-time passcode]
+    FPEN --> FPC{Correct and unexpired?}
+    FPC -->|no| OTPF
+    FPC -->|yes| NP[Enter and confirm a new password]
+    NP --> NPR{Meets the password rules?}
+    NPR -->|no| NPRF[Display the rule that failed]
+    NPRF --> NP
+    NPR -->|yes| NPSAVE[Save the password as a salted hash]
+    NPSAVE --> DASH
+    DASH --> End([End])

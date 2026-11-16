@@ -1,83 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="2438" viewBox="0 0 960 2438">
-<rect width="960" height="2438" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="2106" viewBox="0 0 660 2106">
+<rect width="660" height="2106" fill="#ffffff"/>
 <text x="40" y="45" fill="#000000" font-family="Segoe UI,Arial" font-size="19" font-weight="bold">Manage Inquiries | Customer Side</text>
-<text x="40" y="75" fill="#000000" font-family="Segoe UI,Arial" font-size="12">Precondition. None for an inquiry. For a rating, the customer has a completed booking.</text>
-<text x="40" y="2408" fill="#000000" font-family="Segoe UI,Arial" font-size="12">Postcondition. The inquiry is submitted and acknowledged, the customer answered the question from the FAQ, or the rating is submitted.</text>
+<text x="40" y="75" fill="#000000" font-family="Segoe UI,Arial" font-size="12">Precondition. None. A customer may inquire without an account.</text>
+<text x="40" y="2076" fill="#000000" font-family="Segoe UI,Arial" font-size="12">Postcondition. The inquiry is queued and acknowledged, or the FAQ answered it.</text>
 <path d="M 78.0 196 L 78.0 210 L 165.0 210 L 165.0 336" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
 <path d="M 165.0 392 L 165.0 406 L 165.0 406 L 165.0 512" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
 <path d="M 157.0 608 L 157.0 622 L 165.0 622 L 165.0 688" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<rect x="110.0" y="603" width="102" height="16" fill="#ffffff"/>
-<text x="161.0" y="615" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">ask a question</text>
-<path d="M 157.0 784 L 157.0 798 L 165.0 798 L 165.0 864" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<rect x="147.0" y="779" width="28" height="16" fill="#ffffff"/>
-<text x="161.0" y="791" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">yes</text>
-<path d="M 165.0 920 L 165.0 934 L 165.0 934 L 165.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<path d="M 157.0 1136 L 157.0 1150 L 78.0 1150 L 78.0 1216" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<rect x="103.5" y="1131" width="28" height="16" fill="#ffffff"/>
-<text x="117.5" y="1143" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">yes</text>
-<path d="M 173.0 1136 L 173.0 1160 L 465.0 1160 L 465.0 1216" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<rect x="305.0" y="1141" width="28" height="16" fill="#ffffff"/>
-<text x="319.0" y="1153" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">no</text>
-<path d="M 173.0 784 L 173.0 808 L 491.0 808 L 491.0 1216" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<rect x="318.0" y="789" width="28" height="16" fill="#ffffff"/>
-<text x="332.0" y="801" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">no</text>
-<path d="M 465.0 1272 L 465.0 1286 L 165.0 1286 L 165.0 1392" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="147.0" y="603" width="28" height="16" fill="#ffffff"/>
+<text x="161.0" y="615" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">yes</text>
+<path d="M 165.0 744 L 165.0 758 L 165.0 758 L 165.0 864" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 157.0 960 L 157.0 974 L 165.0 974 L 165.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="147.0" y="955" width="28" height="16" fill="#ffffff"/>
+<text x="161.0" y="967" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">yes</text>
+<path d="M 173.0 960 L 173.0 984 L 465.0 984 L 465.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="305.0" y="965" width="28" height="16" fill="#ffffff"/>
+<text x="319.0" y="977" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">no</text>
+<path d="M 173.0 608 L 173.0 632 L 491.0 632 L 491.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="318.0" y="613" width="28" height="16" fill="#ffffff"/>
+<text x="332.0" y="625" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">no</text>
+<path d="M 465.0 1096 L 465.0 1110 L 165.0 1110 L 165.0 1216" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 165.0 1272 L 165.0 1286 L 165.0 1286 L 165.0 1392" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
 <path d="M 165.0 1448 L 165.0 1462 L 165.0 1462 L 165.0 1568" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
 <path d="M 165.0 1624 L 165.0 1638 L 165.0 1638 L 165.0 1744" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
 <path d="M 165.0 1800 L 165.0 1814 L 165.0 1814 L 165.0 1920" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<path d="M 165.0 1976 L 165.0 1990 L 165.0 1990 L 165.0 2096" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<path d="M 165.0 2152 L 165.0 2166 L 78.0 2166 L 78.0 2272" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<path d="M 173.0 608 L 173.0 632 L 465.0 632 L 465.0 688" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<rect x="222.5" y="613" width="193" height="16" fill="#ffffff"/>
-<text x="319.0" y="625" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">rate a completed experience</text>
-<path d="M 465.0 744 L 465.0 758 L 465.0 758 L 465.0 864" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<path d="M 465.0 920 L 465.0 944 L 465.0 944 L 465.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<path d="M 465.0 1096 L 465.0 1110 L 765.0 1110 L 765.0 1216" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<path d="M 765.0 1272 L 765.0 1296 L 465.0 1296 L 465.0 1392" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<path d="M 465.0 1448 L 465.0 1472 L 104.0 1472 L 104.0 2272" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
 <circle cx="78.0" cy="178.0" r="18.0" fill="#000000" stroke="#ff0000" stroke-width="2"/>
 <rect x="60" y="336" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
-<text x="165.0" y="367.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Open Manage Inquiries</text>
+<text x="165.0" y="361.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Open the inquiry form or</text>
+<text x="165.0" y="373.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">the FAQ</text>
 <polygon points="165.0,512 270,560.0 165.0,608 60,560.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
-<text x="165.0" y="557.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">What does the customer</text>
-<text x="165.0" y="569.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">need?</text>
-<polygon points="165.0,688 270,736.0 165.0,784 60,736.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
-<text x="165.0" y="739.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Browse the FAQ first?</text>
-<rect x="60" y="864" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
-<text x="165.0" y="895.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Read the FAQ entries</text>
-<polygon points="165.0,1040 270,1088.0 165.0,1136 60,1088.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
-<text x="165.0" y="1085.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Is the question</text>
-<text x="165.0" y="1097.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">answered?</text>
-<circle cx="78.0" cy="1234.0" r="18.0" fill="#000000" stroke="#ff0000" stroke-width="2"/>
-<circle cx="78.0" cy="1234.0" r="23.0" fill="none" stroke="#ff0000" stroke-width="2"/>
-<rect x="360" y="1216" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
-<text x="465.0" y="1247.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Fill in the inquiry form</text>
-<rect x="60" y="1392" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
-<text x="165.0" y="1423.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Enter name</text>
-<rect x="60" y="1568" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
-<text x="165.0" y="1593.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Enter email address or</text>
-<text x="165.0" y="1605.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">contact number</text>
-<rect x="60" y="1744" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
-<text x="165.0" y="1775.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Enter the question</text>
-<rect x="60" y="1920" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
-<text x="165.0" y="1951.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Submit the inquiry</text>
-<rect x="60" y="2096" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
-<text x="165.0" y="2115.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Send an automatic</text>
-<text x="165.0" y="2127.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">acknowledgment with the</text>
-<text x="165.0" y="2139.3333333333335" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">expected reply time</text>
-<circle cx="78.0" cy="2290.0" r="18.0" fill="#000000" stroke="#ff0000" stroke-width="2"/>
-<circle cx="78.0" cy="2290.0" r="23.0" fill="none" stroke="#ff0000" stroke-width="2"/>
-<rect x="360" y="688" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
-<text x="465.0" y="713.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Select the completed</text>
-<text x="465.0" y="725.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">booking</text>
-<rect x="360" y="864" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
-<text x="465.0" y="895.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Give a rating</text>
+<text x="165.0" y="563.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Read the FAQ first?</text>
+<rect x="60" y="688" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="719.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Read the FAQ entries</text>
+<polygon points="165.0,864 270,912.0 165.0,960 60,912.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
+<text x="165.0" y="909.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Does the FAQ answer the</text>
+<text x="165.0" y="921.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">question?</text>
+<rect x="60" y="1040" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="1071.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Answered from the FAQ</text>
 <rect x="360" y="1040" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
-<text x="465.0" y="1071.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Upload a photo</text>
-<rect x="660" y="1216" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
-<text x="765.0" y="1241.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Enter the date of the</text>
-<text x="765.0" y="1253.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">experience</text>
-<rect x="360" y="1392" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
-<text x="465.0" y="1423.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Submit the rating</text>
+<text x="465.0" y="1071.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Submit the inquiry</text>
+<rect x="60" y="1216" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="1241.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Enter the topic and the</text>
+<text x="165.0" y="1253.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">details</text>
+<rect x="60" y="1392" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="1423.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Submit</text>
+<rect x="60" y="1568" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="1587.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Receive the acknowledgment</text>
+<text x="165.0" y="1599.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">with the expected reply</text>
+<text x="165.0" y="1611.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">time</text>
+<rect x="60" y="1744" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="1775.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Receive the reply by email</text>
+<rect x="60" y="1920" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="1951.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Inquiry answered</text>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff0000"/></marker></defs>
 </svg>

@@ -27,86 +27,86 @@ Grouped by module. The SRS column links to the exact line.
 
 | ID | Priority | Requirement | Source | UC | SRS |
 |---|---|---|---|---|---|
-| **FR-AC-01** | Must | The system shall let a registered user log in with an email address or username and a password. On invalid credentials it shall show an error and offer password recovery | Use case Login. Login activity diagram | UC-01 | [204](SRS.md#L204) |
-| **FR-AC-02** | Should | The system shall let a user recover a forgotten password by entering their email, receiving a one-time passcode by email, entering that passcode, and then setting a new password | Login activity diagram, recovery flow | UC-01 | [205](SRS.md#L205) |
-| **FR-AC-03** | Must | The system shall assign every user one role, Customer or Admin, and shall enforce the permissions in section 2.2 on every action and every screen | Client statement that payment and guest records must be restricted. Constraint in 2.4 | UC-01 | [206](SRS.md#L206) |
-| **FR-AC-04** | Must | The system shall restrict payment records, guest contact details, and proof-of-payment files to Admin, and within Admin to the owner level flag. A customer shall see only their own booking and payment status | Client stated privacy requirement. RA 10173 | UC-01 | [207](SRS.md#L207) |
+| **FR-AC-01** | Must | The system shall let a registered user log in with an email address or username and a password. On invalid credentials it shall show an error and offer password recovery | Use case Login. Login activity diagram | UC-01 | [208](SRS.md#L208) |
+| **FR-AC-02** | Should | The system shall let a user recover a forgotten password by entering their email, receiving a one-time passcode by email, entering that passcode, and then setting a new password | Login activity diagram, recovery flow | UC-01 | [209](SRS.md#L209) |
+| **FR-AC-03** | Must | The system shall assign every user one role, Customer, Owner, or Staff, and shall enforce the permissions in section 2.2 on every action and every screen | Client statement that payment and guest records must be restricted. Constraint in 2.4 | UC-01 | [210](SRS.md#L210) |
+| **FR-AC-04** | Must | The system shall restrict payment records, guest contact details, and proof-of-payment files to the Owner and Staff, and within them to the Owner. A customer shall see only their own booking and payment status | Client stated privacy requirement. RA 10173 | UC-01 | [211](SRS.md#L211) |
 
 ### SC, Service catalog and availability
 
 | ID | Priority | Requirement | Source | UC | SRS |
 |---|---|---|---|---|---|
-| **FR-SC-01** | Should | The system shall present a catalog of bookable services with name, category, description, inclusions, duration, price, and representative images. Categories are airport transfer, water sports, land activities, and hotel accommodation | P6 to A6.1 to S6.1. Experiment 7 pending | UC-02 | [213](SRS.md#L213) |
-| **FR-SC-02** | Could | The system shall let a customer filter the catalog by budget range, duration, and age suitability | P6 to A6.4 to S6.4 | UC-02 | [214](SRS.md#L214) |
-| **FR-SC-03** | Should | The system shall guide the customer through booking as an ordered sequence of steps with a visible progress indicator, so the customer can always tell how many steps remain | P6 to A6.2 to S6.2 | UC-03 | [215](SRS.md#L215) |
-| **FR-SC-04** | Should | The system shall display slot availability against each service and date as a read-only badge, showing full, slots remaining, or available | P12 to A12.1 to S12.1 | UC-02 | [216](SRS.md#L216) |
-| **FR-SC-05** | Should | The system shall provide Admin a slot lookup. Admin selects an activity, then a date, time, and group size, and the system shows whether the slot is full, how many slots remain, and a warning when the remaining slots cannot accommodate the required pax | P3 to A3.2 to S3.2 | UC-10 | [217](SRS.md#L217) |
-| **FR-SC-06** | Should | The system shall provide Admin a capacity toggle per service, date, and time. When toggled full, the customer-facing catalog shall show that slot as fully booked | P12 to A12.3 to S12.3 | UC-02, UC-10 | [218](SRS.md#L218) |
-| **FR-SC-07** | Should | The system shall keep availability figures derived from confirmed bookings, so that a booking reduces the remaining slot count without a staff member editing it by hand | P12 to A12.1. Supports FR-SC-04 | UC-03 | [219](SRS.md#L219) |
+| **FR-SC-01** | Should | The system shall present a catalog of bookable services with name, category, description, inclusions, duration, price, and representative images. Categories are airport transfer, water sports, land activities, and hotel accommodation | P6 to A6.1 to S6.1. Experiment 7 pending | UC-02 | [217](SRS.md#L217) |
+| **FR-SC-02** | Could | The system shall let a customer filter the catalog by budget range, duration, and age suitability | P6 to A6.4 to S6.4 | UC-02 | [218](SRS.md#L218) |
+| **FR-SC-03** | Should | The system shall guide the customer through booking as an ordered sequence of steps with a visible progress indicator, so the customer can always tell how many steps remain | P6 to A6.2 to S6.2 | UC-03 | [219](SRS.md#L219) |
+| **FR-SC-04** | Should | The system shall display slot availability against each service and date as a read-only badge, showing full, slots remaining, or available | P12 to A12.1 to S12.1 | UC-02 | [220](SRS.md#L220) |
+| **FR-SC-05** | Should | The system shall provide the Owner and Staff a slot lookup. They select an activity, then a date, time, and group size, and the system shows whether the slot is full, how many slots remain, and a warning when the remaining slots cannot accommodate the required pax | P3 to A3.2 to S3.2 | UC-10 | [221](SRS.md#L221) |
+| **FR-SC-06** | Should | The system shall provide the Owner and Staff a capacity toggle per service, date, and time. When toggled full, the customer-facing catalog shall show that slot as fully booked | P12 to A12.3 to S12.3 | UC-02, UC-10 | [222](SRS.md#L222) |
+| **FR-SC-07** | Should | The system shall keep availability figures derived from confirmed bookings, so that a booking reduces the remaining slot count without a staff member editing it by hand | P12 to A12.1. Supports FR-SC-04 | UC-03 | [223](SRS.md#L223) |
 
 ### BK, Booking intake and records
 
 | ID | Priority | Requirement | Source | UC | SRS |
 |---|---|---|---|---|---|
-| **FR-BK-01** | Must | The system shall provide a customer booking form that collects the chosen service, preferred date, number of guests, name, email, and contact number before the customer can submit | P5 to A5.2 to S5.2. Experiment 9, 3 of 5 persevere | UC-03 | [225](SRS.md#L225) |
-| **FR-BK-02** | Must | The system shall present the total price and the accepted payment methods before the customer confirms, and shall not accept a submission until the customer has seen them | P10 to A10.3 to S10.3. Experiment 8, 4 of 5 persevere | UC-03 | [226](SRS.md#L226) |
-| **FR-BK-03** | Must | The system shall maintain a single booking record holding, at minimum, guest name, contact details, travel dates, services chosen, assigned service provider, confirmation status, payment status, and pax. This record is the authoritative source for a booking | P2 to A2.1 to S2.1. Experiment 2, 100 percent persevere | UC-06 | [227](SRS.md#L227) |
-| **FR-BK-04** | Must | The system shall let staff search and sort the booking record by guest name, date, and pax | P3 to A3.1 to S3.1. Experiment 5 pending, but this is the direct replacement for the physical board and the survey names reading and checking as the slowest step | UC-06 | [228](SRS.md#L228) |
-| **FR-BK-05** | Should | The system shall require designated fields when a booking is created or edited, so a booking cannot be saved with the required guest details missing | P8 to A8.1 to S8.1 | UC-03, UC-06 | [229](SRS.md#L229) |
-| **FR-BK-06** | Should | The system shall highlight incomplete fields in the staff booking view, for example a missing hotel name or pax count, so staff can see gaps at a glance | P2 to A2.3 to S2.3 | UC-04 | [230](SRS.md#L230) |
-| **FR-BK-07** | Must | The system shall provide a dashboard tab listing bookings that are incomplete or on standby, sorted by how many days the customer has been waiting, so the oldest are visible first | P8 to A8.2 to S8.2. Experiment 11, persevere | UC-04 | [231](SRS.md#L231) |
-| **FR-BK-08** | Should | The system shall mark a booking that was updated in the previous 24 hours with a visible indicator, so staff notice changes made by another staff member | P4 to A4.1 to S4.1 | UC-06 | [232](SRS.md#L232) |
-| **FR-BK-09** | Must | The system shall let staff record a booking on behalf of a customer who inquired through chat, using the same form and the same validation as the customer-facing path | P4 to A4.1. Client process: staff record most bookings | UC-06 | [233](SRS.md#L233) |
+| **FR-BK-01** | Must | The system shall provide a customer booking form that collects the chosen service, preferred date, number of guests, name, email, and contact number before the customer can submit | P5 to A5.2 to S5.2. Experiment 9, 3 of 5 persevere | UC-03 | [229](SRS.md#L229) |
+| **FR-BK-02** | Must | The system shall present the total price and the accepted payment methods before the customer confirms, and shall not accept a submission until the customer has seen them | P10 to A10.3 to S10.3. Experiment 8, 4 of 5 persevere | UC-03 | [230](SRS.md#L230) |
+| **FR-BK-03** | Must | The system shall maintain a single booking record holding, at minimum, guest name, contact details, travel dates, services chosen, assigned service provider, confirmation status, payment status, and pax. This record is the authoritative source for a booking | P2 to A2.1 to S2.1. Experiment 2, 100 percent persevere | UC-06 | [231](SRS.md#L231) |
+| **FR-BK-04** | Must | The system shall let staff search and sort the booking record by guest name, date, and pax | P3 to A3.1 to S3.1. Experiment 5 pending, but this is the direct replacement for the physical board and the survey names reading and checking as the slowest step | UC-06 | [232](SRS.md#L232) |
+| **FR-BK-05** | Should | The system shall require designated fields when a booking is created or edited, so a booking cannot be saved with the required guest details missing | P8 to A8.1 to S8.1 | UC-03, UC-06 | [233](SRS.md#L233) |
+| **FR-BK-06** | Should | The system shall highlight incomplete fields in the staff booking view, for example a missing hotel name or pax count, so staff can see gaps at a glance | P2 to A2.3 to S2.3 | UC-04 | [234](SRS.md#L234) |
+| **FR-BK-07** | Must | The system shall provide a dashboard tab listing bookings that are incomplete or on standby, sorted by how many days the customer has been waiting, so the oldest are visible first | P8 to A8.2 to S8.2. Experiment 11, persevere | UC-04 | [235](SRS.md#L235) |
+| **FR-BK-08** | Should | The system shall mark a booking that was updated in the previous 24 hours with a visible indicator, so staff notice changes made by another staff member | P4 to A4.1 to S4.1 | UC-06 | [236](SRS.md#L236) |
+| **FR-BK-09** | Must | The system shall let staff record a booking on behalf of a customer who inquired through chat, using the same form and the same validation as the customer-facing path | P4 to A4.1. Client process: staff record most bookings | UC-06 | [237](SRS.md#L237) |
 
 ### UP, Schedule updates and notifications
 
 | ID | Priority | Requirement | Source | UC | SRS |
 |---|---|---|---|---|---|
-| **FR-UP-01** | Must | The system shall let staff select multiple bookings with checkboxes and change their status, or move them to a new date, in one action | P9 to A9.1 to S9.1 | UC-07 | [239](SRS.md#L239) |
-| **FR-UP-02** | Must | The system shall send one notification to every guest whose booking is affected by a selected change, without the staff member opening each booking | P9 to A9.3 to S9.3 | UC-07 | [240](SRS.md#L240) |
-| **FR-UP-03** | Should | The system shall let staff enter one or more cancelled dates caused by a weather suspension. The system shall identify every affected booking and email those customers, offering the option to change their itinerary | P9 to A9.2 to S9.2 | UC-08 | [241](SRS.md#L241) |
-| **FR-UP-04** | Must | The system shall let staff tag bookings by date and send a single-click broadcast to all of them during a Coast Guard advisory | P7 to A7.1 to S7.1. Experiment 3, persevere, more than 6 bookings affected | UC-08 | [242](SRS.md#L242) |
-| **FR-UP-05** | Should | The system shall remind staff to follow up with a supplier when requested alternative arrangements remain unconfirmed after one business day | P7 to A7.2 to S7.2 | UC-07 | [243](SRS.md#L243) |
-| **FR-UP-06** | Should | The system shall email a reservation acknowledgment to the customer summarizing the details saved for staff processing | P11 to A11.1 to S11.1 | UC-03 | [244](SRS.md#L244) |
-| **FR-UP-07** | Should | The system shall update the staff-side booking table automatically when a customer submits, reschedules, or cancels, so staff do not re-enter it | P11 to A11.2 to S11.2 | UC-03 | [245](SRS.md#L245) |
-| **FR-UP-08** | Should | The system shall email a booking request acknowledgment stating that the request is under review, with an estimated time for the confirmation | P12 to A12.2 to S12.2 | UC-03 | [246](SRS.md#L246) |
-| **FR-UP-09** | Must | The system shall email the customer after staff approve or reject a booking request, stating the outcome and the next step | Swimlane diagram: Send email notifying customer of booking status. Supports FR-BK-07 | UC-04 | [247](SRS.md#L247) |
+| **FR-UP-01** | Must | The system shall let staff select multiple bookings with checkboxes and change their status, or move them to a new date, in one action | P9 to A9.1 to S9.1 | UC-07 | [243](SRS.md#L243) |
+| **FR-UP-02** | Must | The system shall send one notification to every guest whose booking is affected by a selected change, without the staff member opening each booking | P9 to A9.3 to S9.3 | UC-07 | [244](SRS.md#L244) |
+| **FR-UP-03** | Should | The system shall let staff enter one or more cancelled dates caused by a weather suspension. The system shall identify every affected booking and email those customers, offering the option to change their itinerary | P9 to A9.2 to S9.2 | UC-08 | [245](SRS.md#L245) |
+| **FR-UP-04** | Must | The system shall let staff tag bookings by date and send a single-click broadcast to all of them during a Coast Guard advisory | P7 to A7.1 to S7.1. Experiment 3, persevere, more than 6 bookings affected | UC-08 | [246](SRS.md#L246) |
+| **FR-UP-05** | Should | The system shall remind staff to follow up with a supplier when requested alternative arrangements remain unconfirmed after one business day | P7 to A7.2 to S7.2 | UC-07 | [247](SRS.md#L247) |
+| **FR-UP-06** | Should | The system shall email a reservation acknowledgment to the customer summarizing the details saved for staff processing | P11 to A11.1 to S11.1 | UC-03 | [248](SRS.md#L248) |
+| **FR-UP-07** | Should | The system shall update the staff-side booking table automatically when a customer submits, reschedules, or cancels, so staff do not re-enter it | P11 to A11.2 to S11.2 | UC-03 | [249](SRS.md#L249) |
+| **FR-UP-08** | Should | The system shall email a booking request acknowledgment stating that the request is under review, with an estimated time for the confirmation | P12 to A12.2 to S12.2 | UC-03 | [250](SRS.md#L250) |
+| **FR-UP-09** | Must | The system shall email the customer after staff approve or reject a booking request, stating the outcome and the next step | Swimlane diagram: Send email notifying customer of booking status. Supports FR-BK-07 | UC-04 | [251](SRS.md#L251) |
 
 ### CX, Cancellation and advisory
 
 | ID | Priority | Requirement | Source | UC | SRS |
 |---|---|---|---|---|---|
-| **FR-CX-01** | Must | The system shall provide an advisory management section where staff select the water activities and the date range named in a Coast Guard advisory. The system shall then highlight every affected booking at the top of the booking list | P13 to A13.3 to S13.3 | UC-08 | [253](SRS.md#L253) |
-| **FR-CX-02** | Must | The system shall record a refund status against a booking, using the values Pending Review, Approved, Processing, and Completed, so staff can tell whether a refund is still open or already settled | P13 to A13.1 to S13.1. Experiment 10 pivoted on the mass-refund assumption, so this tracks refunds rather than computes them | UC-08 | [254](SRS.md#L254) |
-| **FR-CX-03** | Must | The system shall let staff mark an advisory as affecting a package itinerary, so that transfers, hotel nights, and unaffected land activities are not wrongly cancelled alongside the water activity | P13 to A13.3. The client described untangling package itineraries as one of the costs | UC-08 | [255](SRS.md#L255) |
-| **FR-CX-04** | Should | The system shall prevent a booking from remaining in a confirmed state after its slot is covered by an advisory, and shall require staff to resolve it to rescheduled, refunded, or cancelled | P13 to A13.3. Supports FR-CX-01 | UC-08 | [256](SRS.md#L256) |
+| **FR-CX-01** | Must | The system shall provide an advisory management section where staff select the water activities and the date range named in a Coast Guard advisory. The system shall then highlight every affected booking at the top of the booking list | P13 to A13.3 to S13.3 | UC-08 | [257](SRS.md#L257) |
+| **FR-CX-02** | Must | The system shall record a refund status against a booking, using the values Pending Review, Approved, Processing, and Completed, so staff can tell whether a refund is still open or already settled | P13 to A13.1 to S13.1. Experiment 10 pivoted on the mass-refund assumption, so this tracks refunds rather than computes them | UC-08 | [258](SRS.md#L258) |
+| **FR-CX-03** | Must | The system shall let staff mark an advisory as affecting a package itinerary, so that transfers, hotel nights, and unaffected land activities are not wrongly cancelled alongside the water activity | P13 to A13.3. The client described untangling package itineraries as one of the costs | UC-08 | [259](SRS.md#L259) |
+| **FR-CX-04** | Should | The system shall prevent a booking from remaining in a confirmed state after its slot is covered by an advisory, and shall require staff to resolve it to rescheduled, refunded, or cancelled | P13 to A13.3. Supports FR-CX-01 | UC-08 | [260](SRS.md#L260) |
 
 ### PY, Payments and refunds
 
 | ID | Priority | Requirement | Source | UC | SRS |
 |---|---|---|---|---|---|
-| **FR-PY-01** | Must | The system shall provide a payment summary for a booking listing the price breakdown, the total, and the accepted payment methods before confirmation | P10 to A10.3 to S10.3. Experiment 8, 4 of 5 persevere | UC-05 | [262](SRS.md#L262) |
-| **FR-PY-02** | Should | The system shall provide a form where a customer uploads proof of payment, an image or PDF, against their booking | P10 to A10.2 to S10.2. Experiment 6 pending | UC-05 | [263](SRS.md#L263) |
-| **FR-PY-03** | Should | The system shall send a confirmation email that states the payment methods and where to submit proof of payment | P10 to A10.1 to S10.1 | UC-05 | [264](SRS.md#L264) |
-| **FR-PY-04** | Should | The system shall let staff mark proof of payment as received and verified, with the verifying staff member and the timestamp recorded | P10 to A10.1. Client staff currently record cash collection by hand | UC-05 | [265](SRS.md#L265) |
-| **FR-PY-05** | Must | The system shall not process card payments, hold card data, or require a deposit for services. Hotel bookings may record the 50 percent deposit as a payment status only | Client statement. Constraint in 2.4. Confirmed by Experiment 10 | UC-05 | [266](SRS.md#L266) |
+| **FR-PY-01** | Must | The system shall provide a payment summary for a booking listing the price breakdown, the total, and the accepted payment methods before confirmation | P10 to A10.3 to S10.3. Experiment 8, 4 of 5 persevere | UC-05 | [266](SRS.md#L266) |
+| **FR-PY-02** | Should | The system shall provide a form where a customer uploads proof of payment, an image or PDF, against their booking | P10 to A10.2 to S10.2. Experiment 6 pending | UC-05 | [267](SRS.md#L267) |
+| **FR-PY-03** | Should | The system shall send a confirmation email that states the payment methods and where to submit proof of payment | P10 to A10.1 to S10.1 | UC-05 | [268](SRS.md#L268) |
+| **FR-PY-04** | Should | The system shall let staff mark proof of payment as received and verified, with the verifying staff member and the timestamp recorded | P10 to A10.1. Client staff currently record cash collection by hand | UC-05 | [269](SRS.md#L269) |
+| **FR-PY-05** | Must | The system shall not process card payments, hold card data, or require a deposit for services. Hotel bookings may record the 50 percent deposit as a payment status only | Client statement. Constraint in 2.4. Confirmed by Experiment 10 | UC-05 | [270](SRS.md#L270) |
 
 ### IQ, Inquiries and communication
 
 | ID | Priority | Requirement | Source | UC | SRS |
 |---|---|---|---|---|---|
-| **FR-IQ-01** | Should | The system shall send an automatic acknowledgment when a customer inquiry or booking request is received, stating that the message arrived and when a reply can be expected | P1 to A1.1 to S1.1 | UC-09 | [272](SRS.md#L272) |
-| **FR-IQ-02** | Could | The system shall present a frequently asked questions section covering common booking questions, so a customer can get an answer without waiting for staff | P5 to A5.3 to S5.3 | UC-09 | [273](SRS.md#L273) |
-| **FR-IQ-03** | Could | The system shall let a customer with a completed booking submit a rating, a photo, and the date of the experience | P6 to A6.3 to S6.3 | UC-09 | [274](SRS.md#L274) |
-| **FR-IQ-04** | Should | The system shall present the catalog information in a form that works on a mobile screen without horizontal scrolling | Customers reach the business on mobile through social media | UC-02 | [275](SRS.md#L275) |
+| **FR-IQ-01** | Should | The system shall send an automatic acknowledgment when a customer inquiry or booking request is received, stating that the message arrived and when a reply can be expected | P1 to A1.1 to S1.1 | UC-09 | [276](SRS.md#L276) |
+| **FR-IQ-02** | Could | The system shall present a frequently asked questions section covering common booking questions, so a customer can get an answer without waiting for staff | P5 to A5.3 to S5.3 | UC-09 | [277](SRS.md#L277) |
+| **FR-IQ-03** | Could | The system shall let a customer with a completed booking submit a rating, a photo, and the date of the experience | P6 to A6.3 to S6.3 | UC-09 | [278](SRS.md#L278) |
+| **FR-IQ-04** | Should | The system shall present the catalog information in a form that works on a mobile screen without horizontal scrolling | Customers reach the business on mobile through social media | UC-02 | [279](SRS.md#L279) |
 
 ### DB, Dashboards and monitoring
 
 | ID | Priority | Requirement | Source | UC | SRS |
 |---|---|---|---|---|---|
-| **FR-DB-01** | Must | The system shall provide the owner a dashboard showing the confirmation status of every booking and the follow-ups still pending | P1 to A1.2 to S1.2 | UC-04 | [281](SRS.md#L281) |
-| **FR-DB-02** | Should | The system shall show the owner a colour-coded badge on each booking indicating how long it has been pending supplier confirmation, so a lagging booking is visible without opening it | P1 to A1.3 to S1.3 | UC-04 | [282](SRS.md#L282) |
-| **FR-DB-03** | Should | The system shall show the owner the bookings affected by an active advisory as a single grouped view, with counts of how many are rescheduled, refunded, or unresolved | P7 to A7.1. Supports FR-CX-01 and FR-CX-04 | UC-08 | [283](SRS.md#L283) |
+| **FR-DB-01** | Must | The system shall provide the owner a dashboard showing the confirmation status of every booking and the follow-ups still pending | P1 to A1.2 to S1.2 | UC-04 | [285](SRS.md#L285) |
+| **FR-DB-02** | Should | The system shall show the owner a colour-coded badge on each booking indicating how long it has been pending supplier confirmation, so a lagging booking is visible without opening it | P1 to A1.3 to S1.3 | UC-04 | [286](SRS.md#L286) |
+| **FR-DB-03** | Should | The system shall show the owner the bookings affected by an active advisory as a single grouped view, with counts of how many are rescheduled, refunded, or unresolved | P7 to A7.1. Supports FR-CX-01 and FR-CX-04 | UC-08 | [287](SRS.md#L287) |
 
 ## 3. Non-functional requirements
 
@@ -116,66 +116,66 @@ Grouped by quality attribute. Each one names why it matters.
 
 | ID | Requirement | Why | SRS |
 |---|---|---|---|
-| **NFR-PERF-01** | A booking lookup by guest name, date, or pax shall return results within 2 seconds for a record set of up to 10,000 bookings | Replaces a manual search that took 5 to 10 minutes. Experiment 5 criterion was under 1 minute, so 2 seconds leaves margin | [309](SRS.md#L309) |
-| **NFR-PERF-02** | Any page in the Admin interface shall become interactive within 3 seconds on a standard office connection | Admin works while on the phone with customers. Waiting is what they complained about | [310](SRS.md#L310) |
-| **NFR-PERF-03** | The customer catalog and booking form shall load within 4 seconds on a 3G-equivalent mobile connection | Customers are on mobile data in Boracay | [311](SRS.md#L311) |
-| **NFR-PERF-04** | A batch action affecting up to 50 bookings shall complete within 10 seconds, and shall report progress while it runs | A mass cancellation can affect more than 10 bookings at once, and the survey reports coordination taking 1 to 3 hours | [312](SRS.md#L312) |
+| **NFR-PERF-01** | A booking lookup by guest name, date, or pax shall return results within 2 seconds for a record set of up to 10,000 bookings | Replaces a manual search that took 5 to 10 minutes. Experiment 5 criterion was under 1 minute, so 2 seconds leaves margin | [313](SRS.md#L313) |
+| **NFR-PERF-02** | Any page in the back-office interface shall become interactive within 3 seconds on a standard office connection | the Owner or Staff works while on the phone with customers. Waiting is what they complained about | [314](SRS.md#L314) |
+| **NFR-PERF-03** | The customer catalog and booking form shall load within 4 seconds on a 3G-equivalent mobile connection | Customers are on mobile data in Boracay | [315](SRS.md#L315) |
+| **NFR-PERF-04** | A batch action affecting up to 50 bookings shall complete within 10 seconds, and shall report progress while it runs | A mass cancellation can affect more than 10 bookings at once, and the survey reports coordination taking 1 to 3 hours | [316](SRS.md#L316) |
 
 ### 4.2 Availability and reliability
 
 | ID | Requirement | Why | SRS |
 |---|---|---|---|
-| **NFR-AVAIL-01** | The system shall be available 99 percent of the time between 6:00 and 22:00 Philippine time, and shall tolerate brief outages outside those hours | Bookings and inquiries arrive throughout the operating day | [318](SRS.md#L318) |
-| **NFR-REL-01** | No confirmed booking, payment record, or refund status shall be lost after a commit, including during a peak-season burst | Bookings are the business's revenue record | [319](SRS.md#L319) |
-| **NFR-REL-02** | The system shall keep a nightly backup with at least 30 days of retention | Replaces the digital backup the owner currently makes by hand | [320](SRS.md#L320) |
-| **NFR-REL-03** | An email send failure shall not block the booking operation. The system shall record the failure and retry, and staff shall see the failed notification | Six requirements depend on the notification channel. The booking must not be blocked by an email outage | [321](SRS.md#L321) |
+| **NFR-AVAIL-01** | The system shall be available 99 percent of the time between 6:00 and 22:00 Philippine time, and shall tolerate brief outages outside those hours | Bookings and inquiries arrive throughout the operating day | [322](SRS.md#L322) |
+| **NFR-REL-01** | No confirmed booking, payment record, or refund status shall be lost after a commit, including during a peak-season burst | Bookings are the business's revenue record | [323](SRS.md#L323) |
+| **NFR-REL-02** | The system shall keep a nightly backup with at least 30 days of retention | Replaces the digital backup the owner currently makes by hand | [324](SRS.md#L324) |
+| **NFR-REL-03** | An email send failure shall not block the booking operation. The system shall record the failure and retry, and staff shall see the failed notification | Six requirements depend on the notification channel. The booking must not be blocked by an email outage | [325](SRS.md#L325) |
 
 ### 4.3 Security
 
 | ID | Requirement | Why | SRS |
 |---|---|---|---|
-| **NFR-SEC-01** | Passwords shall be stored using a salted one-way hash, never in plain text | Basic practice | [327](SRS.md#L327) |
-| **NFR-SEC-02** | All traffic shall use TLS. Sessions shall expire after a period of inactivity | Customer contact details and payment records are in the system | [328](SRS.md#L328) |
-| **NFR-SEC-03** | Access shall be enforced server-side on every request, not only by hiding interface elements | A hidden button is not a permission | [329](SRS.md#L329) |
-| **NFR-SEC-04** | One-time passcodes for password recovery shall expire and shall be single-use | Prevents replay | [330](SRS.md#L330) |
+| **NFR-SEC-01** | Passwords shall be stored using a salted one-way hash, never in plain text | Basic practice | [331](SRS.md#L331) |
+| **NFR-SEC-02** | All traffic shall use TLS. Sessions shall expire after a period of inactivity | Customer contact details and payment records are in the system | [332](SRS.md#L332) |
+| **NFR-SEC-03** | Access shall be enforced server-side on every request, not only by hiding interface elements | A hidden button is not a permission | [333](SRS.md#L333) |
+| **NFR-SEC-04** | One-time passcodes for password recovery shall expire and shall be single-use | Prevents replay | [334](SRS.md#L334) |
 
 ### 4.4 Privacy and data protection
 
 | ID | Requirement | Why | SRS |
 |---|---|---|---|
-| **NFR-PRIV-01** | The system shall comply with the Data Privacy Act of 2012, RA 10173, including a stated purpose for collection, access limited to authorized roles, and a deletion path on request | The client consented in writing to the use of interview material conditional on guest privacy | [336](SRS.md#L336) |
-| **NFR-PRIV-02** | The system shall not store card numbers, CVV values, or full card data | No card payments are taken. Storing them adds risk with no benefit | [337](SRS.md#L337) |
-| **NFR-PRIV-03** | Guest names, contact details, and proof-of-payment files shall be visible only to Admin, and to the customer who owns the booking | Client stated requirement | [338](SRS.md#L338) |
-| **NFR-PRIV-04** | Proof-of-payment files shall be stored in a location not reachable by a public URL, and served only through an authenticated request | A public link to a payment screenshot is a leak | [339](SRS.md#L339) |
-| **NFR-PRIV-05** | The manifest fields, name, age, sex, origin, and hotel, shall be exported only for tour operations | The manifest is the operational document. It should not become a general data export | [340](SRS.md#L340) |
+| **NFR-PRIV-01** | The system shall comply with the Data Privacy Act of 2012, RA 10173, including a stated purpose for collection, access limited to authorized roles, and a deletion path on request | The client consented in writing to the use of interview material conditional on guest privacy | [340](SRS.md#L340) |
+| **NFR-PRIV-02** | The system shall not store card numbers, CVV values, or full card data | No card payments are taken. Storing them adds risk with no benefit | [341](SRS.md#L341) |
+| **NFR-PRIV-03** | Guest names, contact details, and proof-of-payment files shall be visible only to the Owner or Staff, and to the customer who owns the booking | Client stated requirement | [342](SRS.md#L342) |
+| **NFR-PRIV-04** | Proof-of-payment files shall be stored in a location not reachable by a public URL, and served only through an authenticated request | A public link to a payment screenshot is a leak | [343](SRS.md#L343) |
+| **NFR-PRIV-05** | The manifest fields, name, age, sex, origin, and hotel, shall be exported only for tour operations | The manifest is the operational document. It should not become a general data export | [344](SRS.md#L344) |
 
 ### 4.5 Usability
 
 | ID | Requirement | Why | SRS |
 |---|---|---|---|
-| **NFR-USA-01** | An Admin user shall be able to record a new booking in under 2 minutes with a standard set of details | The survey reports 5 to 10 minutes to log a single update. Admin frustration was about mistakes and disorganization, so speed must not come at the cost of accuracy | [346](SRS.md#L346) |
-| **NFR-USA-02** | A staff member shall be able to complete a batch status change for 10 bookings in under 1 minute | The alternative is opening each booking individually | [347](SRS.md#L347) |
-| **NFR-USA-03** | The customer booking flow shall show the number of remaining steps at all times | From S6.2, the guided process with a progress indicator | [348](SRS.md#L348) |
-| **NFR-USA-04** | Error messages shall state what is wrong and what to do next, in plain language, not a code | Customers are not technical | [349](SRS.md#L349) |
-| **NFR-USA-05** | The interface shall be usable on a screen 360 pixels wide without horizontal scrolling | Common entry-level Android screen width | [350](SRS.md#L350) |
+| **NFR-USA-01** | A staff member shall be able to record a new booking in under 2 minutes with a standard set of details | The survey reports 5 to 10 minutes to log a single update. the Owner or Staff frustration was about mistakes and disorganization, so speed must not come at the cost of accuracy | [350](SRS.md#L350) |
+| **NFR-USA-02** | A staff member shall be able to complete a batch status change for 10 bookings in under 1 minute | The alternative is opening each booking individually | [351](SRS.md#L351) |
+| **NFR-USA-03** | The customer booking flow shall show the number of remaining steps at all times | From S6.2, the guided process with a progress indicator | [352](SRS.md#L352) |
+| **NFR-USA-04** | Error messages shall state what is wrong and what to do next, in plain language, not a code | Customers are not technical | [353](SRS.md#L353) |
+| **NFR-USA-05** | The interface shall be usable on a screen 360 pixels wide without horizontal scrolling | Common entry-level Android screen width | [354](SRS.md#L354) |
 
 ### 4.6 Maintainability and portability
 
 | ID | Requirement | Why | SRS |
 |---|---|---|---|
-| **NFR-MAINT-01** | The system shall be organised into modules named in section 3, so a change to one module does not require a change to another | The SRS is also the architecture input to the SDD | [356](SRS.md#L356) |
-| **NFR-MAINT-02** | Every requirement in this document shall be discoverable in the code by its identifier, for example in a comment or a test name | Traceability has to survive into the build | [357](SRS.md#L357) |
-| **NFR-PORT-01** | The system shall run in a modern browser on Windows, macOS, Android, and iOS with no client installation | The owner and staff may not all use the same device | [358](SRS.md#L358) |
-| **NFR-PORT-02** | The system shall not depend on a specific operating system or a single vendor for hosting | Avoids lock-in for a small business | [359](SRS.md#L359) |
+| **NFR-MAINT-01** | The system shall be organised into modules named in section 3, so a change to one module does not require a change to another | The SRS is also the architecture input to the SDD | [360](SRS.md#L360) |
+| **NFR-MAINT-02** | Every requirement in this document shall be discoverable in the code by its identifier, for example in a comment or a test name | Traceability has to survive into the build | [361](SRS.md#L361) |
+| **NFR-PORT-01** | The system shall run in a modern browser on Windows, macOS, Android, and iOS with no client installation | The owner and staff may not all use the same device | [362](SRS.md#L362) |
+| **NFR-PORT-02** | The system shall not depend on a specific operating system or a single vendor for hosting | Avoids lock-in for a small business | [363](SRS.md#L363) |
 
 ### 4.7 Scalability and auditability
 
 | ID | Requirement | Why | SRS |
 |---|---|---|---|
-| **NFR-SCALE-01** | The system shall handle at least three times the current peak-season booking volume without a change to the data model | The client said volume concentrates in peak season, but exact figures were not collected | [365](SRS.md#L365) |
-| **NFR-SCALE-02** | The service catalog shall support growth in the number of services and providers without a schema change | The business adds activities and partners | [366](SRS.md#L366) |
-| **NFR-AUDIT-01** | Every status change on a booking shall record who made it and when | Replaces the manual step of logging who collected a payment, named on the fishbone Man branch | [367](SRS.md#L367) |
-| **NFR-AUDIT-02** | A proof-of-payment verification shall record the verifying staff member and the time | Payment disputes are otherwise unresolvable | [368](SRS.md#L368) |
+| **NFR-SCALE-01** | The system shall handle at least three times the current peak-season booking volume without a change to the data model | The client said volume concentrates in peak season, but exact figures were not collected | [369](SRS.md#L369) |
+| **NFR-SCALE-02** | The service catalog shall support growth in the number of services and providers without a schema change | The business adds activities and partners | [370](SRS.md#L370) |
+| **NFR-AUDIT-01** | Every status change on a booking shall record who made it and when | Replaces the manual step of logging who collected a payment, named on the fishbone Man branch | [371](SRS.md#L371) |
+| **NFR-AUDIT-02** | A proof-of-payment verification shall record the verifying staff member and the time | Payment disputes are otherwise unresolvable | [372](SRS.md#L372) |
 
 ## 4. Coverage gaps
 

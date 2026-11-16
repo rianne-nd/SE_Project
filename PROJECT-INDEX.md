@@ -4,7 +4,7 @@
 
 **Last updated:** November 16, 2026, after the submittable SRS document was assembled and the Validation Board folder was reorganised. Every path below is current.
 
-**New in this pass.** `03-SRS/SRS-Document.md` is the submittable SRS. `03-SRS/BA-Working/` holds the BA's draft, the professor's template, the corrections note, and the recovered figures. `03-SRS/archive/` holds the original PDFs. `Validation-Board/ValidationBoard-Transcription.md` is the board as searchable markdown. `Validation-Board/archive/` holds the superseded board material.
+**New in this pass, latest first.** The SRS is revised to **Owner and Staff**, the eleven R-5 activity canvases are regenerated as drawio, svg, and **png**, and `03-SRS/SRS-Document.docx` is exported. `03-SRS/SRS-Document.md` is the submittable SRS. `03-SRS/BA-Working/` holds the BA's draft, the professor's template, the corrections note, and the recovered figures. `03-SRS/archive/` holds the original PDFs. `Validation-Board/ValidationBoard-Transcription.md` is the board as searchable markdown. `Validation-Board/archive/` holds the superseded board material.
 
 > **Scope change, November 15, 2026, pending SRS revision.** Actors are Customer, Owner, and Staff. The six main functions are Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. `03-SRS/SRS.md` and its generated indexes are unchanged until the detailed use case is approved.
 

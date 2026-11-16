@@ -6,6 +6,17 @@
 
 ---
 
+## 2026-11-16, eleventh entry. The SRS revised to Owner and Staff, and R-5 rebuilt
+
+- **Admin retired.** `SRS.md` section 2.2, the permission matrix, the use case flows, and the data dictionary now use **Owner** and **Staff**. The migration is `tools/revision_owner_staff.py`.
+- **Six main functions.** Authenticate Access replaces Login as a function. Manage Payments is retired as a function and FR-PY-01 to FR-PY-05 trace to Manage Booking. Manage Account and Manage Logs are added.
+- **Section 5.3** now lists eleven canvases for six functions.
+- **R5-Steps-For-Aurora.md** rewritten with new Mermaid for all eleven canvases, rebuilt by `tools/revision_r5_blueprint.py`.
+- `SRS-Document.md` embeds the real figures. `tools/md_to_docx.py` exports the DOCX and `tools/md_to_pdf.py` exports the PDF with reportlab.
+- Counts unchanged: FR 45, NFR 30, UC 10, entities 17.
+
+---
+
 ## 2026-11-16, tenth entry. The submittable SRS document assembled
 
 - New `SRS-Document.md`, the submittable SRS, following the professor's template, sections 1 to 6, with every section filled.

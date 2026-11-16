@@ -15,10 +15,32 @@ BT = chr(96)
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC_INDEX = os.path.normpath(os.path.join(HERE, "..", "REQUIREMENTS-INDEX.md"))
 OUT = os.path.normpath(os.path.join(HERE, "..", "SRS-Document.md"))
+DOC_DIR = os.path.normpath(os.path.join(HERE, ".."))
+ROOT_DIR = os.path.normpath(os.path.join(HERE, "..", ".."))
+SVG_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "02-Diagrams", "svg"))
 
 
 def code(t):
     return BT + t + BT
+
+
+def figure(caption, rel_web, rel_local):
+    """Embed the figure when the file exists, otherwise mark it as not yet drawn."""
+    if os.path.exists(os.path.normpath(os.path.join(ROOT_DIR, rel_local))):
+        return "![" + caption + "](" + rel_web + ")"
+    return "**" + caption + ".** Not yet drawn."
+
+
+def activity_figures():
+    import glob
+    out = []
+    files = sorted(glob.glob(os.path.join(SVG_DIR, "R-5*.svg")))
+    for path in files:
+        name = os.path.basename(path)
+        png = os.path.join(SVG_DIR, name[:-4] + ".png")
+        web = name if not os.path.exists(png) else name[:-4] + ".png"
+        out.append("![" + name[:-4] + "](../02-Diagrams/svg/" + web + ")")
+    return out
 
 
 def parse_index(path):
@@ -122,7 +144,7 @@ def build():
       "findings are summarized in Appendix 6.1, and the full material is held in the project's "
       "interview records.")
     A("")
-    A("*Figure R-1: Fishbone diagram*")
+    A(figure("Figure R-1. Fishbone diagram", "../02-Diagrams/Fishbone-Diagram-Final-Full.png", "02-Diagrams/Fishbone-Diagram-Final-Full.png"))
     A("")
 
     A("### 1.2 Project Scope")
@@ -155,7 +177,7 @@ def build():
       "does not process a card transaction and does not store card data. Providers do not work "
       "inside the system. Driver scheduling, payroll, and general accounting are out of scope.")
     A("")
-    A("*Figure R-2: Validation Board*")
+    A(figure("Figure R-2. Validation Board", "../Validation-Board/ValidationBoard-Final-Board.png", "Validation-Board/ValidationBoard-Final-Board.png"))
     A("")
 
     A("## 2. Overall description")
@@ -182,7 +204,7 @@ def build():
     A("| 5 | Manage Account | A user's own account, and staff accounts for the owner |")
     A("| 6 | Manage Logs | The staff activity log, for the owner |")
     A("")
-    A("*Figure R-3: Use case diagram*")
+    A(figure("Figure R-3. Use case diagram", "../02-Diagrams/Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png", "02-Diagrams/Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png"))
     A("")
 
     A("### 2.2 User accounts and characteristics")
@@ -221,7 +243,7 @@ def build():
 
     A("### 2.3 Project functions")
     A("")
-    A("The process flow is documented as **ten activity canvases across the six main functions**, "
+    A("The process flow is documented as **eleven activity canvases across the six main functions**, "
       "because a customer flow and a staff flow share almost no steps. The canvases are:")
     A("")
     A("| Canvas | Function | Side |")
@@ -236,11 +258,16 @@ def build():
     A("| R-5.4b | Manage Inquiries | Owner and Staff |")
     A("| R-5.5a | Manage Account | Customer |")
     A("| R-5.5b | Manage Account | Owner and Staff |")
+    A("| R-5.6 | Manage Logs | Owner |")
     A("")
     A("Each canvas carries a precondition, a postcondition, and a trace to the requirements it "
       "serves.")
     A("")
-    A("*Figure R-5: Activity diagram*")
+    A("**Figure R-5. Activity diagrams, eleven canvases.**")
+    A("")
+    for _fig in activity_figures():
+        A(_fig)
+        A("")
     A("")
 
     A("### 2.4 Operating environment")
@@ -359,7 +386,7 @@ def build():
       "laptop, tablet, or phone. Proof-of-payment and manifest files are uploaded from the "
       "user's own device.")
     A("")
-    A("*Figure R-6: System block diagram*")
+    A("**Figure R-6. System block diagram.** Not yet drawn.")
     A("")
 
     A("### 3.3 Software interfaces")
@@ -369,7 +396,7 @@ def build():
       "acknowledgments, cancellation notices, and one-time passcodes, and the **hosting and "
       "database** platform. Neither is an integration with a client-owned system.")
     A("")
-    A("*Figure R-7: System integration diagram*")
+    A("**Figure R-7. System integration diagram.** Not yet drawn.")
     A("")
 
     A("### 3.4 Communication interfaces")

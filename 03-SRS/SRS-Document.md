@@ -34,7 +34,7 @@ A fishbone analysis was used to trace the causes. Under **Methods**, the agency 
 
 **Interviews.** The team interviewed the owner and the staff, and surveyed customers. The findings are summarized in Appendix 6.1, and the full material is held in the project's interview records.
 
-*Figure R-1: Fishbone diagram*
+![Figure R-1. Fishbone diagram](../02-Diagrams/Fishbone-Diagram-Final-Full.png)
 
 ### 1.2 Project Scope
 
@@ -54,7 +54,7 @@ The objective is a web-based system that supports service browsing, booking mana
 
 **Out of scope.** Payments are settled outside the system in cash, by GCash, or by bank transfer. The system records payment status and stores proof-of-payment files, and it does not process a card transaction and does not store card data. Providers do not work inside the system. Driver scheduling, payroll, and general accounting are out of scope.
 
-*Figure R-2: Validation Board*
+![Figure R-2. Validation Board](../Validation-Board/ValidationBoard-Final-Board.png)
 
 ## 2. Overall description
 
@@ -75,7 +75,7 @@ Every account signs in through one entry point, **Authenticate Access**. Login i
 | 5 | Manage Account | A user's own account, and staff accounts for the owner |
 | 6 | Manage Logs | The staff activity log, for the owner |
 
-*Figure R-3: Use case diagram*
+![Figure R-3. Use case diagram](../02-Diagrams/Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png)
 
 ### 2.2 User accounts and characteristics
 
@@ -93,7 +93,7 @@ The system has three user accounts. The table shows what each account is, how it
 
 ### 2.3 Project functions
 
-The process flow is documented as **ten activity canvases across the six main functions**, because a customer flow and a staff flow share almost no steps. The canvases are:
+The process flow is documented as **eleven activity canvases across the six main functions**, because a customer flow and a staff flow share almost no steps. The canvases are:
 
 | Canvas | Function | Side |
 |---|---|---|
@@ -107,10 +107,34 @@ The process flow is documented as **ten activity canvases across the six main fu
 | R-5.4b | Manage Inquiries | Owner and Staff |
 | R-5.5a | Manage Account | Customer |
 | R-5.5b | Manage Account | Owner and Staff |
+| R-5.6 | Manage Logs | Owner |
 
 Each canvas carries a precondition, a postcondition, and a trace to the requirements it serves.
 
-*Figure R-5: Activity diagram*
+**Figure R-5. Activity diagrams, eleven canvases.**
+
+![R-5.1-AuthenticateAccessAllAccounts](../02-Diagrams/svg/R-5.1-AuthenticateAccessAllAccounts.png)
+
+![R-5.2a-ManageServicesCustomerSide](../02-Diagrams/svg/R-5.2a-ManageServicesCustomerSide.png)
+
+![R-5.2b-ManageServicesOwnerAndStaffSide](../02-Diagrams/svg/R-5.2b-ManageServicesOwnerAndStaffSide.png)
+
+![R-5.3a-ManageBookingCustomerSide](../02-Diagrams/svg/R-5.3a-ManageBookingCustomerSide.png)
+
+![R-5.3b-ManageBookingOwnerAndStaffSide](../02-Diagrams/svg/R-5.3b-ManageBookingOwnerAndStaffSide.png)
+
+![R-5.3c-ManageBookingBatchChangeAndAdvisor](../02-Diagrams/svg/R-5.3c-ManageBookingBatchChangeAndAdvisor.png)
+
+![R-5.4a-ManageInquiriesCustomerSide](../02-Diagrams/svg/R-5.4a-ManageInquiriesCustomerSide.png)
+
+![R-5.4b-ManageInquiriesOwnerAndStaffSide](../02-Diagrams/svg/R-5.4b-ManageInquiriesOwnerAndStaffSide.png)
+
+![R-5.5a-ManageAccountCustomerSide](../02-Diagrams/svg/R-5.5a-ManageAccountCustomerSide.png)
+
+![R-5.5b-ManageAccountOwnerAndStaffSide](../02-Diagrams/svg/R-5.5b-ManageAccountOwnerAndStaffSide.png)
+
+![R-5.6-ManageLogsOwner](../02-Diagrams/svg/R-5.6-ManageLogsOwner.png)
+
 
 ### 2.4 Operating environment
 
@@ -123,15 +147,15 @@ The system runs in a modern browser and needs no client installation. It is host
 | **Access control** |  |  |
 | **FR-AC-01** | Must | The system shall let a registered user log in with an email address or username and a password. On invalid credentials it shall show an error and offer password recovery |
 | **FR-AC-02** | Should | The system shall let a user recover a forgotten password by entering their email, receiving a one-time passcode by email, entering that passcode, and then setting a new password |
-| **FR-AC-03** | Must | The system shall assign every user one role, Customer or Admin, and shall enforce the permissions in section 2.2 on every action and every screen |
-| **FR-AC-04** | Must | The system shall restrict payment records, guest contact details, and proof-of-payment files to Admin, and within Admin to the owner level flag. A customer shall see only their own booking and payment status |
+| **FR-AC-03** | Must | The system shall assign every user one role, Customer, Owner, or Staff, and shall enforce the permissions in section 2.2 on every action and every screen |
+| **FR-AC-04** | Must | The system shall restrict payment records, guest contact details, and proof-of-payment files to the Owner and Staff, and within them to the Owner. A customer shall see only their own booking and payment status |
 | **Service catalog and availability** |  |  |
 | **FR-SC-01** | Should | The system shall present a catalog of bookable services with name, category, description, inclusions, duration, price, and representative images. Categories are airport transfer, water sports, land activities, and hotel accommodation |
 | **FR-SC-02** | Could | The system shall let a customer filter the catalog by budget range, duration, and age suitability |
 | **FR-SC-03** | Should | The system shall guide the customer through booking as an ordered sequence of steps with a visible progress indicator, so the customer can always tell how many steps remain |
 | **FR-SC-04** | Should | The system shall display slot availability against each service and date as a read-only badge, showing full, slots remaining, or available |
-| **FR-SC-05** | Should | The system shall provide Admin a slot lookup. Admin selects an activity, then a date, time, and group size, and the system shows whether the slot is full, how many slots remain, and a warning when the remaining slots cannot accommodate the required pax |
-| **FR-SC-06** | Should | The system shall provide Admin a capacity toggle per service, date, and time. When toggled full, the customer-facing catalog shall show that slot as fully booked |
+| **FR-SC-05** | Should | The system shall provide the Owner and Staff a slot lookup. They select an activity, then a date, time, and group size, and the system shows whether the slot is full, how many slots remain, and a warning when the remaining slots cannot accommodate the required pax |
+| **FR-SC-06** | Should | The system shall provide the Owner and Staff a capacity toggle per service, date, and time. When toggled full, the customer-facing catalog shall show that slot as fully booked |
 | **FR-SC-07** | Should | The system shall keep availability figures derived from confirmed bookings, so that a booking reduces the remaining slot count without a staff member editing it by hand |
 | **Booking intake and records** |  |  |
 | **FR-BK-01** | Must | The system shall provide a customer booking form that collects the chosen service, preferred date, number of guests, name, email, and contact number before the customer can submit |
@@ -180,7 +204,7 @@ The system runs in a modern browser and needs no client installation. It is host
 |---|---|---|
 | **Performance** |  |  |
 | **NFR-PERF-01** | A booking lookup by guest name, date, or pax shall return results within 2 seconds for a record set of up to 10,000 bookings | Replaces a manual search that took 5 to 10 minutes. Experiment 5 criterion was under 1 minute, so 2 seconds leaves margin |
-| **NFR-PERF-02** | Any page in the Admin interface shall become interactive within 3 seconds on a standard office connection | Admin works while on the phone with customers. Waiting is what they complained about |
+| **NFR-PERF-02** | Any page in the back-office interface shall become interactive within 3 seconds on a standard office connection | the Owner or Staff works while on the phone with customers. Waiting is what they complained about |
 | **NFR-PERF-03** | The customer catalog and booking form shall load within 4 seconds on a 3G-equivalent mobile connection | Customers are on mobile data in Boracay |
 | **NFR-PERF-04** | A batch action affecting up to 50 bookings shall complete within 10 seconds, and shall report progress while it runs | A mass cancellation can affect more than 10 bookings at once, and the survey reports coordination taking 1 to 3 hours |
 | **Availability and reliability** |  |  |
@@ -196,11 +220,11 @@ The system runs in a modern browser and needs no client installation. It is host
 | **Privacy and data protection** |  |  |
 | **NFR-PRIV-01** | The system shall comply with the Data Privacy Act of 2012, RA 10173, including a stated purpose for collection, access limited to authorized roles, and a deletion path on request | The client consented in writing to the use of interview material conditional on guest privacy |
 | **NFR-PRIV-02** | The system shall not store card numbers, CVV values, or full card data | No card payments are taken. Storing them adds risk with no benefit |
-| **NFR-PRIV-03** | Guest names, contact details, and proof-of-payment files shall be visible only to Admin, and to the customer who owns the booking | Client stated requirement |
+| **NFR-PRIV-03** | Guest names, contact details, and proof-of-payment files shall be visible only to the Owner or Staff, and to the customer who owns the booking | Client stated requirement |
 | **NFR-PRIV-04** | Proof-of-payment files shall be stored in a location not reachable by a public URL, and served only through an authenticated request | A public link to a payment screenshot is a leak |
 | **NFR-PRIV-05** | The manifest fields, name, age, sex, origin, and hotel, shall be exported only for tour operations | The manifest is the operational document. It should not become a general data export |
 | **Usability** |  |  |
-| **NFR-USA-01** | An Admin user shall be able to record a new booking in under 2 minutes with a standard set of details | The survey reports 5 to 10 minutes to log a single update. Admin frustration was about mistakes and disorganization, so speed must not come at the cost of accuracy |
+| **NFR-USA-01** | A staff member shall be able to record a new booking in under 2 minutes with a standard set of details | The survey reports 5 to 10 minutes to log a single update. the Owner or Staff frustration was about mistakes and disorganization, so speed must not come at the cost of accuracy |
 | **NFR-USA-02** | A staff member shall be able to complete a batch status change for 10 bookings in under 1 minute | The alternative is opening each booking individually |
 | **NFR-USA-03** | The customer booking flow shall show the number of remaining steps at all times | From S6.2, the guided process with a progress indicator |
 | **NFR-USA-04** | Error messages shall state what is wrong and what to do next, in plain language, not a code | Customers are not technical |
@@ -270,13 +294,13 @@ Both faces are usable on a screen 360 pixels wide without horizontal scrolling. 
 
 The system uses no special hardware. It runs in a browser on an ordinary desktop, laptop, tablet, or phone. Proof-of-payment and manifest files are uploaded from the user's own device.
 
-*Figure R-6: System block diagram*
+**Figure R-6. System block diagram.** Not yet drawn.
 
 ### 3.3 Software interfaces
 
 The business has no existing system to integrate with, so no system-to-system interface is required. The external software dependencies are an **email service** for acknowledgments, cancellation notices, and one-time passcodes, and the **hosting and database** platform. Neither is an integration with a client-owned system.
 
-*Figure R-7: System integration diagram*
+**Figure R-7. System integration diagram.** Not yet drawn.
 
 ### 3.4 Communication interfaces
 
@@ -292,8 +316,8 @@ This section explains the system requirements by module. Every requirement carri
 |---|---|---|
 | **FR-AC-01** | Must | The system shall let a registered user log in with an email address or username and a password. On invalid credentials it shall show an error and offer password recovery |
 | **FR-AC-02** | Should | The system shall let a user recover a forgotten password by entering their email, receiving a one-time passcode by email, entering that passcode, and then setting a new password |
-| **FR-AC-03** | Must | The system shall assign every user one role, Customer or Admin, and shall enforce the permissions in section 2.2 on every action and every screen |
-| **FR-AC-04** | Must | The system shall restrict payment records, guest contact details, and proof-of-payment files to Admin, and within Admin to the owner level flag. A customer shall see only their own booking and payment status |
+| **FR-AC-03** | Must | The system shall assign every user one role, Customer, Owner, or Staff, and shall enforce the permissions in section 2.2 on every action and every screen |
+| **FR-AC-04** | Must | The system shall restrict payment records, guest contact details, and proof-of-payment files to the Owner and Staff, and within them to the Owner. A customer shall see only their own booking and payment status |
 
 ### 4.2 Service catalog and availability
 
@@ -303,8 +327,8 @@ This section explains the system requirements by module. Every requirement carri
 | **FR-SC-02** | Could | The system shall let a customer filter the catalog by budget range, duration, and age suitability |
 | **FR-SC-03** | Should | The system shall guide the customer through booking as an ordered sequence of steps with a visible progress indicator, so the customer can always tell how many steps remain |
 | **FR-SC-04** | Should | The system shall display slot availability against each service and date as a read-only badge, showing full, slots remaining, or available |
-| **FR-SC-05** | Should | The system shall provide Admin a slot lookup. Admin selects an activity, then a date, time, and group size, and the system shows whether the slot is full, how many slots remain, and a warning when the remaining slots cannot accommodate the required pax |
-| **FR-SC-06** | Should | The system shall provide Admin a capacity toggle per service, date, and time. When toggled full, the customer-facing catalog shall show that slot as fully booked |
+| **FR-SC-05** | Should | The system shall provide the Owner and Staff a slot lookup. They select an activity, then a date, time, and group size, and the system shows whether the slot is full, how many slots remain, and a warning when the remaining slots cannot accommodate the required pax |
+| **FR-SC-06** | Should | The system shall provide the Owner and Staff a capacity toggle per service, date, and time. When toggled full, the customer-facing catalog shall show that slot as fully booked |
 | **FR-SC-07** | Should | The system shall keep availability figures derived from confirmed bookings, so that a booking reduces the remaining slot count without a staff member editing it by hand |
 
 ### 4.3 Booking intake and records

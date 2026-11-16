@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="1754" viewBox="0 0 1260 1754">
+<rect width="1260" height="1754" fill="#ffffff"/>
+<text x="40" y="45" fill="#000000" font-family="Segoe UI,Arial" font-size="19" font-weight="bold">Manage Account | Owner and Staff Side</text>
+<text x="40" y="75" fill="#000000" font-family="Segoe UI,Arial" font-size="12">Precondition. The Owner or a staff member is signed in.</text>
+<text x="40" y="1724" fill="#000000" font-family="Segoe UI,Arial" font-size="12">Postcondition. A staff account is created, updated, or removed, or the user&#x27;s own details are current.</text>
+<path d="M 78.0 196 L 78.0 210 L 165.0 210 L 165.0 336" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 157.0 432 L 157.0 446 L 165.0 446 L 165.0 512" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="120.5" y="427" width="81" height="16" fill="#ffffff"/>
+<text x="161.0" y="439" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">own account</text>
+<path d="M 165.0 568 L 165.0 582 L 165.0 582 L 165.0 688" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 165.0 744 L 165.0 758 L 165.0 758 L 165.0 864" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 173.0 432 L 173.0 456 L 465.0 456 L 465.0 512" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="268.0" y="437" width="102" height="16" fill="#ffffff"/>
+<text x="319.0" y="449" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">staff accounts</text>
+<path d="M 465.0 568 L 465.0 592 L 465.0 592 L 465.0 688" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 457.0 784 L 457.0 798 L 465.0 798 L 465.0 864" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="447.0" y="779" width="28" height="16" fill="#ffffff"/>
+<text x="461.0" y="791" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">no</text>
+<path d="M 465.0 920 L 465.0 934 L 165.0 934 L 165.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 473.0 784 L 473.0 808 L 765.0 808 L 765.0 864" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="605.0" y="789" width="28" height="16" fill="#ffffff"/>
+<text x="619.0" y="801" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">yes</text>
+<path d="M 749.0 960 L 749.0 974 L 465.0 974 L 465.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="577.0" y="955" width="60" height="16" fill="#ffffff"/>
+<text x="607.0" y="967" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">register</text>
+<path d="M 465.0 1096 L 465.0 1110 L 165.0 1110 L 165.0 1216" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 165.0 1272 L 165.0 1286 L 165.0 1286 L 165.0 1392" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 165.0 1448 L 165.0 1462 L 165.0 1462 L 165.0 1568" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 765.0 960 L 765.0 984 L 765.0 984 L 765.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="742.0" y="965" width="46" height="16" fill="#ffffff"/>
+<text x="765.0" y="977" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">update</text>
+<path d="M 765.0 1096 L 765.0 1120 L 465.0 1120 L 465.0 1216" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 781.0 960 L 781.0 994 L 1065.0 994 L 1065.0 1040" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="900.0" y="975" width="46" height="16" fill="#ffffff"/>
+<text x="923.0" y="987" fill="#000000" font-family="Segoe UI,Arial" font-size="11" font-weight="bold" text-anchor="middle">delete</text>
+<path d="M 1065.0 1096 L 1065.0 1130 L 765.0 1130 L 765.0 1216" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 765.0 1272 L 765.0 1296 L 465.0 1296 L 465.0 1392" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 465.0 1448 L 465.0 1472 L 465.0 1472 L 465.0 1568" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<circle cx="78.0" cy="178.0" r="18.0" fill="#000000" stroke="#ff0000" stroke-width="2"/>
+<polygon points="165.0,336 270,384.0 165.0,432 60,384.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
+<text x="165.0" y="387.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">What is needed?</text>
+<rect x="60" y="512" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="537.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">View personal account</text>
+<text x="165.0" y="549.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">details</text>
+<rect x="60" y="688" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="713.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Update the details or the</text>
+<text x="165.0" y="725.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">password</text>
+<rect x="60" y="864" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="895.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Own account updated</text>
+<rect x="360" y="512" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="465.0" y="543.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Open View User Accounts</text>
+<polygon points="465.0,688 570,736.0 465.0,784 360,736.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
+<text x="465.0" y="739.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Is the user the Owner?</text>
+<rect x="360" y="864" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="465.0" y="895.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Display Access denied</text>
+<rect x="60" y="1040" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="1071.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Refused</text>
+<polygon points="765.0,864 870,912.0 765.0,960 660,912.0" fill="#ffffc0" stroke="#ff0000" stroke-width="1.6"/>
+<text x="765.0" y="915.3333333333334" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">What next?</text>
+<rect x="360" y="1040" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="465.0" y="1065.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Enter the staff name,</text>
+<text x="465.0" y="1077.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">email, and mobile number</text>
+<rect x="60" y="1216" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="1241.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Set the role and the</text>
+<text x="165.0" y="1253.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">permissions</text>
+<rect x="60" y="1392" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="1423.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Send the invite</text>
+<rect x="60" y="1568" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="165.0" y="1599.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Staff account created</text>
+<rect x="660" y="1040" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="765.0" y="1071.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Change the staff details</text>
+<rect x="360" y="1216" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="465.0" y="1247.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Staff account updated</text>
+<rect x="960" y="1040" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="1065.0" y="1071.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Confirm the deletion</text>
+<rect x="660" y="1216" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="765.0" y="1247.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Delete the staff account</text>
+<rect x="360" y="1392" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="465.0" y="1417.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Keep the logs with the</text>
+<text x="465.0" y="1429.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">identity anonymized</text>
+<rect x="360" y="1568" width="210" height="56" rx="14" ry="14" fill="#ffffc0" stroke="#ff0000" stroke-width="1.4"/>
+<text x="465.0" y="1599.3333333333333" fill="#000000" font-family="Segoe UI,Arial" font-size="10" text-anchor="middle">Staff account deleted</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff0000"/></marker></defs>
+</svg>

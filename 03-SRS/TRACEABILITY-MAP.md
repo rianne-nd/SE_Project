@@ -91,23 +91,24 @@ Curated from `R5-Steps-For-Aurora.md` section 2. Canvas status is from `SRS.md` 
 
 | Canvas | Status |
 |---|---|
-| R-5.1 | Existing PNG, needs the passcode resend loop and the failed-attempt log |
-| R-5.2a | Blueprinted, to draw |
-| R-5.2b | Blueprinted, to draw |
-| R-5.3a | Existing PNG, needs pax, price and payment methods, required-field check, and saved details with the confirmation time |
-| R-5.3b | Blueprinted, to draw |
-| R-5.3c | Blueprinted, to draw |
-| R-5.4a | Blueprinted, to draw |
-| R-5.4b | Blueprinted, to draw |
-| R-5.5a | Blueprinted, to draw |
-| R-5.5b | Blueprinted, to draw |
+| R-5.1 | Generated. Authenticate Access, covering login, account creation, and password recovery |
+| R-5.2a | Generated. Manage Services, customer side |
+| R-5.2b | Generated. Manage Services, Owner and Staff side |
+| R-5.3a | Generated. Manage Booking, customer side, Request stays Pending |
+| R-5.3b | Generated. Manage Booking, Owner and Staff side, request confirmed into a Booking |
+| R-5.3c | Generated. Manage Booking, batch change and advisory |
+| R-5.4a | Generated. Manage Inquiries, customer side |
+| R-5.4b | Generated. Manage Inquiries, Owner and Staff side |
+| R-5.5a | Generated. Manage Account, customer side |
+| R-5.5b | Generated. Manage Account, Owner and Staff side |
+| R-5.6 | Generated. Manage Logs, Owner only |
 
 | Requirement | Canvas | Note |
 |---|---|---|
 | **FR-AC-01** | R-5.1 | Mapped |
 | **FR-AC-02** | R-5.1 | Mapped |
-| **FR-AC-03** | R-5.1, R-5.2b | Mapped |
-| **FR-AC-04** | R-5.1 | Mapped |
+| **FR-AC-03** | R-5.1, R-5.2b, R-5.5b | Mapped |
+| **FR-AC-04** | R-5.1, R-5.5a, R-5.5b | Mapped |
 | **FR-SC-01** | R-5.2a, R-5.2b | Mapped |
 | **FR-SC-02** | R-5.2a | Mapped |
 | **FR-SC-03** | R-5.3a | Mapped |
@@ -137,11 +138,11 @@ Curated from `R5-Steps-For-Aurora.md` section 2. Canvas status is from `SRS.md` 
 | **FR-CX-02** | R-5.3c | Mapped |
 | **FR-CX-03** | R-5.3c | Mapped |
 | **FR-CX-04** | R-5.3c | Mapped |
-| **FR-PY-01** | R-5.5a | Mapped |
-| **FR-PY-02** | R-5.5a | Mapped |
-| **FR-PY-03** | R-5.5a | Mapped |
-| **FR-PY-04** | R-5.5b | Mapped |
-| **FR-PY-05** | R-5.5a | Mapped |
+| **FR-PY-01** | R-5.3a | Mapped |
+| **FR-PY-02** | R-5.3a | Mapped |
+| **FR-PY-03** | R-5.3a | Mapped |
+| **FR-PY-04** | R-5.3b | Mapped |
+| **FR-PY-05** | R-5.3a | Mapped |
 | **FR-IQ-01** | R-5.4a | Mapped |
 | **FR-IQ-02** | R-5.4a | Mapped |
 | **FR-IQ-03** | R-5.4a | Mapped |
@@ -159,7 +160,7 @@ Curated from `R5-Steps-For-Aurora.md` section 2. Canvas status is from `SRS.md` 
 | 3 | Whether S9.5 is built. Recommended, keep it deferred as a future enhancement | FR-CX-01 scope and the cancellation flow |
 | 4 | Whether to run Experiments 5, 6, and 7 | FR-BK-04, FR-PY-02, and the catalog requirements |
 | 5 | Actual peak-season booking volume | NFR-SCALE-01, NFR-PERF-01, and the SDD load assumptions |
-| 6 | **Decided.** The owner and staff are **one back-office actor, Admin**, for now. The split returns in a later phase. The client's restriction is preserved as an account level permission flag, not a separate actor | Closed. Recorded in section 2.2 and section 8.1 |
+| 6 | **Decided.** The owner and staff are **one back-office actor, the Owner or Staff**, for now. The split returns in a later phase. The client's restriction is preserved as an account level permission flag, not a separate actor | Closed. Recorded in section 2.2 and section 8.1 |
 | 7 | The real business name still appears in the fishbone and the deck | Every document that inherits either artifact |
 
 ## 7. Known conflicts
@@ -170,8 +171,8 @@ Curated from `R5-Steps-For-Aurora.md` section 2. Canvas status is from `SRS.md` 
 | S4.1 is two different features | The final left side defines S4.1 as a red-dot indicator for updates in the last 24 hours. The delivered deck slide 9 defines it as a structured-field booking entry | The left side matches the revised A4.1, so FR-BK-08 follows the left side. Confirm which one the team intends |
 | A13.1 says the opposite of itself | The assumptions column says refund tracking is difficult, the riskiest table says it is possible | FR-CX-02 assumes it is difficult, which is the only version that justifies a requirement |
 | S9.5 direction | Experiment 12 pivoted on a negatively phrased assumption | Deferred until the team restates A9.5 positively |
-| Owner and Staff split, decided | The team decided the owner and staff remain **one back-office actor, Admin**, for now. The split returns in a later phase | **Decided.** This closes the actor conflict for FR-SC-05, FR-SC-06, and UC-10. Section 2.2 keeps the client's restriction as an account level permission flag. No actor level split until a later phase |
-| FR-SC-05 and UC-10 actors, resolved | FR-SC-05 gives Staff a slot lookup while UC-10 named only the Owner | **Resolved by the Admin decision.** Admin is one actor, so UC-10 now has Admin and includes the lookup at step 6. No further action |
+| Owner and Staff split, decided | The team decided on November 16, 2026 that **Owner and Staff are separate actors** and the Owner or Staff is retired. This supersedes the earlier one-actor decision | **Resolved.** The client's restriction is enforced at the actor level. Section 2.2 holds the updated permission matrix. FR-SC-05, FR-SC-06, and UC-10 name the Owner and Staff |
+| FR-SC-05 and UC-10 actors, resolved | FR-SC-05 gives Staff a slot lookup while UC-10 named only the Owner | **Resolved by the split.** Both FR-SC-05 and UC-10 name the Owner and Staff, and the lookup is at step 6 |
 
 ## 8. Trace gaps found in the R-5 review
 

@@ -1,27 +1,22 @@
 flowchart TD
-    S([Start]) --> A[Open the booking list]
-    A --> B{What is the trigger?}
-    B -->|schedule change| C[Select the bookings with checkboxes]
-    C --> D[Choose the new date or status]
-    D --> E[Show the affected bookings before saving]
-    E --> F{Confirm the change?}
-    F -->|no| G([End without changes])
-    F -->|yes| H[Apply the change to all selected bookings]
-    H --> J[Record the change and the actor]
-    J --> I[Email every affected guest]
-    I --> K([End])
-    B -->|Coast Guard advisory| L[Open the advisory section]
-    L --> M[Select the water activities and the date range from the advisory]
-    M --> N[List every affected booking as one grouped view, marking transfers and hotel nights separately]
-    N --> O{Are any bookings affected?}
-    O -->|no| P[Display that no bookings are affected]
-    P --> K
-    O -->|yes| Q[Choose the action for each booking, reschedule, refund, or cancel]
-    Q --> R{Does every booking take the same action?}
-    R -->|no| S2[Resolve the exceptions one at a time]
-    S2 --> T[Apply the action to the selected bookings]
-    R -->|yes| T
-    T --> V[Set the refund status where a refund applies]
-    V --> W[Record the change and the actor]
-    W --> U[Email each affected guest]
-    U --> K
+    S([Start]) --> A[Open the advisory and batch section]
+    A --> B[Select the water activities and the date range]
+    B --> C[Find every booking inside the range]
+    C --> D[Group the affected bookings]
+    D --> E[Show the counts, rescheduled, refunded, and unresolved]
+    E --> F{Choose the action?}
+    F -->|reschedule| G[Choose the new date]
+    F -->|cancel and refund| H[Set the status and open the refund summary]
+    F -->|notify only| I[Leave the dates as they are]
+    G --> J[Show the affected list before saving]
+    H --> J
+    I --> J
+    J --> K{Confirm the change?}
+    K -->|no| End1([Nothing changed])
+    K -->|yes| L[Apply the change to every selected booking]
+    L --> M[Send one notification to every affected guest]
+    M --> N{Did every email send?}
+    N -->|no| O[Record the failures and show them to staff]
+    N -->|yes| P[Record the verifier and the timestamp]
+    O --> P
+    P --> End2([Batch action complete])

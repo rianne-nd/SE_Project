@@ -1,24 +1,34 @@
 flowchart TD
-    S([Start]) --> A[Open Admin Booking Records]
-    A --> B[Search or sort the record by name, date, or pax]
-    B --> C[Select a booking record]
-    C --> D[Review the booking request]
-    D --> E{All required details present?}
-    E -->|no| F[Mark the booking as incomplete and highlight the missing fields]
-    F --> G[List it on the incomplete-bookings tab, oldest waiting first]
-    G --> H[Contact the customer for the missing details]
-    H --> I[Update the booking record]
-    I --> I2[Show the updated indicator on the record]
-    I2 --> E
-    E -->|yes| J[Contact the provider to confirm capacity]
-    J --> K{Did the provider confirm?}
-    K -->|no| L{Can another slot be offered?}
-    L -->|yes| L1[Propose another slot to the customer]
-    L -->|no| L2[Reject the booking]
-    K -->|yes| M[Approve the booking]
-    M --> N[Set the status to confirmed]
-    L1 --> P[Record the decision, the staff member, and the time in the same transaction as the status change]
-    L2 --> P
-    N --> P
-    P --> O[Send the email with the outcome and the next step]
-    O --> Q([End])
+    S([Start]) --> A{What is needed?}
+    A -->|record a booking| B[Open the booking form]
+    B --> C[Enter the guest details and the service]
+    C --> D[Check availability]
+    D --> E{Enough slots?}
+    E -->|no| F[Suggest another date or activity]
+    F --> C
+    E -->|yes| G[Save the booking as Pending]
+    A -->|review requests| H[Open View Booking Requests]
+    H --> I[Open a request]
+    I --> J{Is provider availability verified?}
+    J -->|no| K[Contact the provider]
+    K --> J
+    J -->|yes| L{Approve or reject?}
+    L -->|reject| M[Reject with a reason]
+    M --> N[Notify the customer]
+    N --> End1([Request rejected])
+    L -->|approve| O[Confirm the request into a Booking]
+    O --> P[Set the status to Confirmed]
+    P --> Q[Reduce the remaining slot count]
+    Q --> R[Notify the customer]
+    R --> End2([Booking Confirmed])
+    A -->|manage bookings| T[Open View Bookings]
+    T --> U[Search or sort by name, date, or pax]
+    U --> V{What next?}
+    V -->|update| W[Change the fields, the service, or the date and save]
+    V -->|cancel| X[Cancel the booking]
+    V -->|inspect| Y[Review the details, including a red dot when updated in the last 24 hours]
+    W --> Z[Notify the customer of the change]
+    X --> Z
+    Z --> End3([Booking updated])
+    Y --> End4([Inspected])
+    G --> End5([Booking recorded as Pending])

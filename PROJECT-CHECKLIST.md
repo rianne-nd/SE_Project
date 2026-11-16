@@ -51,7 +51,10 @@ Actors are now **Customer, Owner, and Staff**, and `Admin` is retired. The **six
 - [ ] Anonymize the logs so a row reads User #123 and not a real name, for Data Privacy
 - [ ] Fill the SRS document figure placeholders with the real figures, R-1 to R-7
 - [ ] Export the SRS document to DOCX and PDF once the figures are in
-- [ ] Regenerate the R-3 use case diagram for the six-function model, replacing the stale generated file
+- [x] Regenerate the R-3 use case diagram for the six-function model, replacing the stale generated file
+- [x] Rebuild the eleven R-5 activity canvases for the six-function model
+- [x] Revise the SRS to Owner and Staff, retiring Admin
+- [x] Export the SRS document to DOCX and PDF
 - [ ] Send the BA the corrections note and the assembled document for her review
 
 ### 2.1 By deliverable

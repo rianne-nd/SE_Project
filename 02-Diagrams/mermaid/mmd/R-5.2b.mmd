@@ -1,32 +1,30 @@
 flowchart TD
-    S([Start]) --> A[Open Manage Services]
-    A --> T{Which task?}
-    T -->|add| AD1[Enter the service details]
-    AD1 --> AD2[Set the price, inclusions, duration, and age suitability]
-    AD2 --> AD3[Assign the provider]
-    AD3 --> AD4[Save the service]
-    T -->|edit| ED1[Select an existing service]
-    ED1 --> ED2[Update the fields]
-    ED2 --> ED3[Save the service]
-    T -->|remove| RM1[Select the service]
-    RM1 --> RM2{Has existing bookings?}
-    RM2 -->|yes| RM3[Archive the service instead of deleting it]
-    RM2 -->|no| RM4[Delete the service]
-    T -->|view| VW1[Open the service list]
-    VW1 --> VW2[Filter the list by category]
-    T -->|set capacity| CP1[Choose the service, date, and time]
-    CP1 --> CP2[Set the slots and capacity for the date]
-    CP2 --> CP3{Did the provider report the slot full?}
-    CP3 -->|yes| CP4[Toggle the slot to full]
-    CP3 -->|no| CP5[Keep the slot available]
-    T -->|check availability| CK1[Choose the activity, date, time, and group size]
-    CK1 --> CK2[Display full, slots remaining, or a warning that the pax cannot fit]
-    AD4 --> U[Update the customer-facing catalog]
-    ED3 --> U
-    RM3 --> U
-    RM4 --> U
-    CP4 --> U
-    CP5 --> U
-    U --> Z([End])
-    VW2 --> Z
-    CK2 --> Z
+    S([Start]) --> A{What is needed?}
+    A -->|view the catalog| B[Open Manage Services]
+    B --> C[View the service list]
+    C --> D{Owner, and changing the catalog?}
+    D -->|add| E[Enter name, category, description, and inclusions]
+    E --> F[Set price, duration, and age suitability]
+    F --> G[Assign the provider]
+    G --> H[Save the service]
+    D -->|update| I[Select the service and change the fields]
+    I --> J[Save the changes]
+    D -->|remove| K[Select the service]
+    K --> L{Has existing bookings?}
+    L -->|yes| M[Archive the service instead of deleting]
+    L -->|no| N[Delete the service]
+    D -->|view only| O[Read the service list]
+    H --> P[Update the catalog and availability]
+    J --> P
+    M --> P
+    N --> P
+    O --> P
+    A -->|look up availability| Q[Choose the activity, date, time, and group size]
+    Q --> R[View full, slots remaining, or a pax warning]
+    R --> T{Did a provider report the slot full?}
+    T -->|yes| U[Toggle the slot to full]
+    U --> V[Update the customer-facing catalog]
+    T -->|no| W[Leave the slot as it is]
+    P --> End1([Catalog current])
+    V --> End2([Availability updated])
+    W --> End2

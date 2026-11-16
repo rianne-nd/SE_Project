@@ -19,19 +19,20 @@ The class rule is **one activity diagram per function**. The SRS defines **five*
 
 ---
 
-## 2. The five main functions
+## 2. The six main functions
 
 Everything below follows SRS section 5.1.
 
 | # | Function | Verb first | Actors |
 |---|---|---|---|
-| 1 | **Login** | Yes | Customer, Admin |
-| 2 | **Manage Services** | Yes | Customer, Admin |
-| 3 | **Manage Booking** | Yes | Customer, Admin |
-| 4 | **Manage Inquiries** | Yes | Customer, Admin |
-| 5 | **Manage Payments** | Yes | Customer, Admin |
+| 1 | **Authenticate Access** | Yes | Customer, Owner, Staff |
+| 2 | **Manage Services** | Yes | Customer, Owner, Staff |
+| 3 | **Manage Booking** | Yes | Customer, Owner, Staff |
+| 4 | **Manage Inquiries** | Yes | Customer, Owner, Staff |
+| 5 | **Manage Account** | Yes | Customer, Owner, Staff |
+| 6 | **Manage Logs** | Yes | Owner |
 
-**Payments is a main function.** The earlier draft treated it as an optional subfunction of Manage Booking. The SRS keeps it separate because the client collects cash and logs it by hand, and because FR-PY-01 to FR-PY-05 need a home. Five is the maximum the class rule allows.
+**Login and account creation are combined under Authenticate Access**, so six functions fit the same allowance as five. **Manage Payments is retired as a function**, and FR-PY-01 to FR-PY-05 now trace to Manage Booking. **Owner and Staff are separate actors**, and Admin is retired. The max-5 note in the weekly notes belongs to Activity Diagrams.
 
 ---
 
@@ -102,24 +103,25 @@ Read from `Activitydiagram_Grp4 - 3ITE-Login.drawio.png` and `Activitydiagram_Gr
 
 ---
 
-## 5. The ten canvases and where their content lives
+## 5. The eleven canvases and where their content lives
 
 The flow, the pre and post conditions, the Mermaid source, and the requirement trace for each canvas are in **`../03-SRS/R5-Steps-For-Aurora.md`**. This table is the map.
 
 | Function | Canvas | Actor | Status |
 |---|---|---|---|
-| Login | R-5.1 | Customer, Admin | Existing PNG. Add the passcode resend loop and the failed-attempt log |
-| Manage Services | R-5.2a | Customer | To draw |
-| Manage Services | R-5.2b | Admin | To draw |
-| Manage Booking | R-5.3a | Customer | Existing PNG. Add pax, price and payment methods, required-field check, and saved details with the confirmation time |
-| Manage Booking | R-5.3b | Admin | To draw |
-| Manage Booking | R-5.3c | Admin | To draw. Batch schedule change and Coast Guard advisory |
-| Manage Inquiries | R-5.4a | Customer | To draw |
-| Manage Inquiries | R-5.4b | Admin | To draw |
-| Manage Payments | R-5.5a | Customer | To draw |
-| Manage Payments | R-5.5b | Admin | To draw |
+| Authenticate Access | R-5.1 | Customer, Owner, Staff | Generated |
+| Manage Services | R-5.2a | Customer | Generated |
+| Manage Services | R-5.2b | Owner and Staff | Generated |
+| Manage Booking | R-5.3a | Customer | Generated. The request stays Pending |
+| Manage Booking | R-5.3b | Owner and Staff | Generated. The request is confirmed into a Booking, and payment proof is verified |
+| Manage Booking | R-5.3c | Owner and Staff | Generated. Batch change and Coast Guard advisory |
+| Manage Inquiries | R-5.4a | Customer | Generated |
+| Manage Inquiries | R-5.4b | Owner and Staff | Generated |
+| Manage Account | R-5.5a | Customer | Generated |
+| Manage Account | R-5.5b | Owner and Staff | Generated |
+| Manage Logs | R-5.6 | Owner | Generated |
 
-**File names.** Use the canvas ID, for example `R5-3b-Booking-Admin.drawio` and the matching `.png`. Save both in `02-Diagrams/`.
+**File names.** The generator writes them, for example `R-5.3b-ManageBookingOwnerAndStaffSide.drawio`, with the SVG beside it in `02-Diagrams/svg/`. Regenerate with `python 02-Diagrams/tools/build_r5.py`.
 
 ---
 

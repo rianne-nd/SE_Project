@@ -1,19 +1,20 @@
 flowchart TD
     S([Start]) --> A[Open the service catalog]
-    A --> B[Browse services by category]
-    B --> C{Filter the catalog?}
-    C -->|yes| D[Enter a budget range, duration, or age preference]
-    D --> E[Show the matching services]
-    E --> F[Open a service]
-    C -->|no| F
-    F --> G[Read the description, inclusions, duration, price, and payment methods]
-    G --> H[Choose a preferred date]
-    H --> I[View the availability badge for that date]
-    I --> J{Is the slot full?}
-    J -->|yes| K[Display Fully Booked for that date]
-    K --> L{Look at another service or date?}
-    L -->|yes| B
-    L -->|no| M([End without choosing])
-    J -->|no| N[Select the slot]
-    N --> O[Continue to Manage Booking, customer side]
-    O --> P([End ready to book])
+    A --> B[View the service list with the availability badge]
+    B --> C{Filter or search?}
+    C -->|yes| D[Choose budget, duration, or age suitability]
+    D --> B
+    C -->|no| E[Open a service]
+    E --> F[Read description, inclusions, duration, and price]
+    F --> G{Check availability for a date?}
+    G -->|yes| H[Choose the activity, date, and group size]
+    H --> I[View the availability status and slots remaining]
+    I --> J{Enough slots for the group?}
+    J -->|no| K[Display a warning and suggest another date]
+    K --> H
+    J -->|yes| L[Start a booking request]
+    G -->|no| L
+    L --> End1([Ready to book])
+    E --> M{Leave without choosing?}
+    M -->|yes| End2([Left the catalog])
+    M -->|no| B

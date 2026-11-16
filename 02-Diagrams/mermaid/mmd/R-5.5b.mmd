@@ -1,12 +1,20 @@
 flowchart TD
-    S([Start]) --> A[Open the payment queue]
-    A --> B[Select a booking]
-    B --> C[View the amount due and the uploaded proof]
-    C --> D{Is the proof clear and correct?}
-    D -->|no| E[Mark the proof as rejected with a reason]
-    E --> E2[Record the rejection, the staff member, and the timestamp]
-    E2 --> F[Notify the customer to submit a new proof]
-    F --> G([End])
-    D -->|yes| H[Mark the payment as verified and update the payment status on the booking]
-    H --> I[Record the verifying staff member and the timestamp]
-    I --> G
+    S([Start]) --> A{What is needed?}
+    A -->|own account| B[View personal account details]
+    B --> C[Update the details or the password]
+    C --> End1([Own account updated])
+    A -->|staff accounts| D[Open View User Accounts]
+    D --> E{Is the user the Owner?}
+    E -->|no| F[Display Access denied]
+    F --> End2([Refused])
+    E -->|yes| G{What next?}
+    G -->|register| H[Enter the staff name, email, and mobile number]
+    H --> I[Set the role and the permissions]
+    I --> J[Send the invite]
+    J --> End3([Staff account created])
+    G -->|update| K[Change the staff details]
+    K --> End4([Staff account updated])
+    G -->|delete| L[Confirm the deletion]
+    L --> M[Delete the staff account]
+    M --> N[Keep the logs with the identity anonymized]
+    N --> End5([Staff account deleted])

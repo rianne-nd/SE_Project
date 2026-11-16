@@ -1,0 +1,14 @@
+flowchart TD
+    S([Start]) --> A[Open Manage Logs]
+    A --> B[View the staff activity log]
+    B --> C{Filter?}
+    C -->|by staff| D[Choose a staff member]
+    C -->|by date| E[Choose a date range]
+    C -->|no| F[Read the log]
+    D --> F
+    E --> F
+    F --> G{Download?}
+    G -->|yes| H[Download the log as a file]
+    H --> I[Record the download in the log]
+    I --> End1([Log downloaded])
+    G -->|no| End2([Log reviewed])

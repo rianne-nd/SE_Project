@@ -1,15 +1,14 @@
 flowchart TD
     S([Start]) --> A[Open the inquiry queue]
-    A --> B[Select an inquiry]
-    B --> C[Review the question]
-    C --> D{Can staff answer now?}
-    D -->|no| E[Gather the details from the provider]
-    E --> F[Add the details to the inquiry]
-    F --> D
-    D -->|yes| G[Reply to the customer]
-    G --> H{Does this become a booking?}
-    H -->|yes| I[Convert the inquiry into a booking request]
-    I --> J[Continue to Manage Booking, admin side]
-    J --> K([End])
-    H -->|no| L[Close the inquiry]
-    L --> K
+    A --> B[Review the question]
+    B --> C{Can it be answered now?}
+    C -->|no| D[Gather the details from the provider]
+    D --> C
+    C -->|yes| E[Reply to the customer]
+    E --> F[Send the reply by email]
+    F --> G{Does this become a booking?}
+    G -->|yes| H[Convert the inquiry into a booking request]
+    H --> I[Record the conversion]
+    I --> End1([Converted])
+    G -->|no| J[Close the inquiry]
+    J --> End2([Closed])

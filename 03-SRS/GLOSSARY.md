@@ -17,9 +17,9 @@ Edit `SRS.md`, then run `python 03-SRS/tools/build_srs_index.py`.
 | **Provider** | A partner service provider. Three for water sports, two for land activities, one hotel partner |
 | **Coast Guard advisory** | A Philippine Coast Guard memorandum suspending water operations for a date range. Occurred four or more times in the past year |
 | **Slot** | A specific service, date, and time combination with a capacity |
-| **Admin** | The single back office actor. Covers both the business owner and the staff for now. An Admin account may carry an owner level or a staff level permission flag internally, but the diagrams treat them as one actor |
-| **Owner** | The business owner. Not a separate actor in this version. A permission level carried by an Admin account. Sees all bookings and all payment records |
-| **Staff** | Staff who record bookings and coordinate with customers and providers. Not a separate actor in this version. A permission level carried by an Admin account |
+| **Owner** | The business owner. Runs the business, manages the service catalog and the staff accounts, and sees all bookings, payment records, and the staff activity log |
+| **Staff** | The staff who record bookings and coordinate with customers and providers. May view the catalog and look up availability, manage bookings and inquiries, and view and update their own account |
+| **Admin** | **Retired.** The earlier single back-office actor, replaced by Owner and Staff on November 16, 2026. The name is kept so older files can still be read |
 | **Proof of payment** | A screenshot or receipt a customer uploads to show payment was made |
 | **Pivot** | An experiment outcome meaning the assumption was not supported, so the solution was dropped |
 | **Persevere** | An experiment outcome meaning the assumption was supported, so the solution proceeds |
@@ -29,7 +29,8 @@ Edit `SRS.md`, then run `python 03-SRS/tools/build_srs_index.py`.
 | Actor | Description | Frequency | Technical ability |
 |---|---|---|---|
 | **Customer** | Local Philippine guests, mainly reached through social media, often on a mobile phone | Once per trip | Basic. Familiar with Messenger, not with booking systems |
-| **Admin** | The back office role. Covers the staff member who records bookings and coordinates with providers, and the owner who runs the business and monitors all bookings and payments. Treated as one actor for now. The owner and staff split returns in a later phase | Hourly during operating hours | Basic to moderate. The survey shows staff want faster and more convenient tools, which contradicts the earlier assumption that they are not comfortable with digital records. The owner already keeps digital backups of board information |
+| **Owner** | The business owner. Runs the business, manages the service catalog and the staff accounts, monitors all bookings and payments, and views the staff activity log | Daily, and on demand | Moderate. Already keeps digital backups of the board information, and asked for visibility without walking to the board |
+| **Staff** | The staff who record bookings and coordinate with customers and providers | Hourly during operating hours | Basic to moderate. The survey shows staff want faster and more convenient tools, which contradicts the earlier assumption that they are not comfortable with digital records |
 
 ## 3. Requirement ID scheme
 
@@ -57,16 +58,16 @@ Edit `SRS.md`, then run `python 03-SRS/tools/build_srs_index.py`.
 
 | ID | Title | Actor |
 |---|---|---|
-| UC-01 | Login and access | Customer, Admin |
-| UC-02 | Browse the service catalog and check availability | Customer, Admin |
-| UC-03 | Create a booking request | Customer, Admin |
-| UC-04 | Review and approve a booking | Admin |
-| UC-05 | Submit and verify proof of payment | Customer, Admin |
-| UC-06 | Record and update booking details | Admin |
-| UC-07 | Handle a schedule change | Admin |
-| UC-08 | Handle a mass cancellation or advisory | Admin |
+| UC-01 | Login and access | Customer, Owner, Staff |
+| UC-02 | Browse the service catalog and check availability | Customer, Owner, Staff |
+| UC-03 | Create a booking request | Customer, Owner, Staff |
+| UC-04 | Review and approve a booking | Owner and Staff |
+| UC-05 | Submit and verify proof of payment | Customer, Owner, Staff |
+| UC-06 | Record and update booking details | Owner and Staff |
+| UC-07 | Handle a schedule change | Owner and Staff |
+| UC-08 | Handle a mass cancellation or advisory | Owner and Staff |
 | UC-09 | Send an inquiry and get an acknowledgment | Customer |
-| UC-10 | Manage services and slots | Admin |
+| UC-10 | Manage services and slots | Owner and Staff |
 
 ## 6. Diagram IDs
 
@@ -75,17 +76,18 @@ Edit `SRS.md`, then run `python 03-SRS/tools/build_srs_index.py`.
 | R-1 | Fishbone diagram |
 | R-2 | Validation Board |
 | R-3 | Main use case diagram |
-| R-5 | Activity diagrams, ten canvases for five functions |
-| R-5.1 | Login |
+| R-5 | Activity diagrams, eleven canvases for six functions |
+| R-5.1 | Authenticate Access, all accounts |
 | R-5.2a | Manage Services, Customer side |
 | R-5.2b | Manage Services, Owner and Staff side |
 | R-5.3a | Manage Booking, Customer side |
-| R-5.3b | Manage Booking, Staff and Owner side |
-| R-5.3c | Manage Booking, Batch and Advisory |
+| R-5.3b | Manage Booking, Owner and Staff side |
+| R-5.3c | Manage Booking, Batch Change and Advisory |
 | R-5.4a | Manage Inquiries, Customer side |
-| R-5.4b | Manage Inquiries, Staff side |
-| R-5.5a | Manage Payments, Customer side |
-| R-5.5b | Manage Payments, Staff and Owner side |
+| R-5.4b | Manage Inquiries, Owner and Staff side |
+| R-5.5a | Manage Account, Customer side |
+| R-5.5b | Manage Account, Owner and Staff side |
+| R-5.6 | Manage Logs, Owner |
 
 ## 7. Data enum values
 

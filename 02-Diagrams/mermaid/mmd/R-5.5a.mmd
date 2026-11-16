@@ -1,14 +1,24 @@
 flowchart TD
-    S([Start]) --> A[Open the confirmation email with the payment methods and the upload link]
-    A --> B[Open the confirmed booking]
-    B --> C[Open the payment section]
-    C --> D[View the price breakdown, total, and accepted payment methods]
-    D --> E[Pay outside the system by bank transfer, GCash, or cash]
-    E --> F[Upload the proof of payment as an image or PDF]
-    F --> G{Is the file type and size accepted?}
-    G -->|no| H[Display the accepted formats and the reason]
-    H --> F
-    G -->|yes| I[Submit the proof of payment]
-    I --> J[Store the file privately against the booking]
-    J --> K[Display Waiting for verification]
-    K --> L([End waiting for staff verification])
+    S([Start]) --> A[Open Manage Account]
+    A --> B[View personal account details]
+    B --> C{What next?}
+    C -->|update| D[Change the name, email, mobile number, or address]
+    D --> E[Save the changes]
+    E --> F[Validate the required fields]
+    F --> G{Valid?}
+    G -->|no| H[Name the field that failed]
+    H --> D
+    G -->|yes| I[Confirm the change by email]
+    I --> End1([Details updated])
+    C -->|change password| J[Enter the current password]
+    J --> K[Enter and confirm the new password]
+    K --> L{Meets the rules?}
+    L -->|no| M[Display the rule that failed]
+    M --> K
+    L -->|yes| N[Save the password as a salted hash]
+    N --> End2([Password changed])
+    C -->|delete account| O[Confirm the deletion]
+    O --> P[Delete the personal data]
+    P --> Q[Keep the logs with the identity anonymized]
+    Q --> End3([Account deleted])
+    C -->|nothing| End4([Viewed])

@@ -51,7 +51,7 @@
 | [`BA-Working/`](BA-Working/) | The BA's cleaned draft, the professor's template, the corrections note, and six recovered figures | Yes |
 | [`archive/`](archive/) | The original PDFs and the markdown sources with embedded images | Reference |
 | [`tools/build_srs_document.py`](tools/build_srs_document.py) | Generator for `SRS-Document.md` | Yes |
-| [`R5-Steps-For-Aurora.md`](R5-Steps-For-Aurora.md) | **Authoritative R-5 flow blueprint.** Ten canvases, Mermaid source, pre and post conditions, requirement traces | Yes |
+| [`R5-Steps-For-Aurora.md`](R5-Steps-For-Aurora.md) | **Authoritative R-5 flow blueprint.** Eleven canvases, Mermaid source, pre and post conditions, requirement traces | Yes |
 | [`SRS-Reasoning-and-Guide.md`](SRS-Reasoning-and-Guide.md) | Rationale, decisions, defense answers | Yes |
 | [`Ed-R5-Activity-Diagram-Brief.md`](Ed-R5-Activity-Diagram-Brief.md) | Original R-5 brief. Symbol and narrative rules only. The flows are superseded | Yes, with care |
 | [`AGENTS.md`](AGENTS.md) | This guide | Yes |
@@ -89,12 +89,12 @@
 
 ## 4. Hard invariants
 
-1. **Counts are read, not remembered.** As of November 15, 2026 the SRS counts are 45 functional requirements, 30 non-functional requirements, 10 use cases, 17 entities, and 10 activity canvases. The new use case model uses **6** main functions and the SRS still uses 5. Re-read `SRS-MAP.md` before quoting SRS counts.
+1. **Counts are read, not remembered.** As of November 16, 2026 the SRS counts are 45 functional requirements, 30 non-functional requirements, 10 use cases, 17 entities, **6 main functions**, and **11 activity canvases**. Re-read `SRS-MAP.md` before quoting them.
 2. **No evidence, no requirement.** Every functional requirement traces to a problem, an assumption, a solution, and an experiment or a direct client statement. Do not invent any part of that chain.
 3. **Three excluded solutions must never become features or test cases:** S5.1, S4.2, and S13.2. Their experiments pivoted.
 4. **S9.5 is deferred, not deleted.** Do not build it or write a test case for it until the assumption is restated positively and a new experiment supports it.
-5. **Actor model, changed November 15, 2026, pending SRS revision.** The team adopted **Customer, Owner, and Staff** and retired Admin. The detailed use case was **approved on November 16, 2026**, so the SRS revision is unblocked but not started. `SRS.md` still says Customer and Admin. Use Customer, Owner, and Staff for new work. Do not use Manage Login. The main function is **Authenticate Access** and Login is a subfunction.
-6. **Main functions, six under the new model.** The new model uses **Authenticate Access**, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. **Login is a subfunction of Authenticate Access.** The max-5 note in the weekly notes belongs to Activity Diagrams. `SRS.md` still lists five, with Manage Payments, and the revision is now unblocked. The ten R-5 canvases are unchanged. Do not add a function or a canvas without an explicit decision from the team.
+5. **Actor model, applied November 16, 2026.** `SRS.md` uses **Customer, Owner, and Staff**, and **Admin is retired**. Section 2.2, the permission matrix, the use case flows, and the data dictionary all reflect it. Only the Owner manages the catalog, the staff accounts, and the logs, and only the Owner sees payment records. Do not use Manage Login. The main function is **Authenticate Access** and Login is a subfunction.
+6. **Main functions, six.** **Authenticate Access**, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. **Login is a subfunction of Authenticate Access.** The max-5 note in the weekly notes belongs to Activity Diagrams. **Manage Payments is retired as a function** and FR-PY-01 to FR-PY-05 trace to Manage Booking. **Eleven R-5 canvases** cover the six functions. Do not add a function or a canvas without an explicit decision from the team.
 7. **R-5 notation.** Bars are only for work that runs at the same time. Alternative choices use diamonds with one guard per branch. Do not add swimlanes.
 8. **Client A in every deliverable.** Never restore the real business name or personal names.
 9. **House punctuation.** Do not use em dashes, en dashes, or semicolons in deliverable prose. Use a period or a comma.
@@ -110,10 +110,11 @@ These are real and unresolved. Do not silently fix them.
 
 | Issue | Detail | Where |
 |---|---|---|
-| Catalog maintenance has no FR | Add, edit, and remove exist only in UC-10 and the section 2.2 matrix. Admin owns the catalog, and only the owner level flag should change it | `SRS.md` UC-10 |
-| Inquiry reply has no FR | UC-09 step 5 says Admin answers, but no FR-IQ states the reply | `SRS.md` UC-09 |
-| FR-SC-06, reopened | The toggle belonged to Admin, which merged the owner and the staff. The November 15 model separates them again | Reopened by the actor split |
-| FR-SC-05 and UC-10, reopened | UC-10 names Admin and includes the slot lookup at step 6. The actor split needs the Owner and Staff roles restated | Reopened by the actor split |
+| Catalog maintenance has no FR | Add, edit, and remove exist only in UC-10 and the section 2.2 matrix. Only the Owner manages the catalog | `SRS.md` UC-10 |
+| Inquiry reply has no FR | UC-09 step 5 says the Owner or Staff answer, but no FR-IQ states the reply | `SRS.md` UC-09 |
+| FR-SC-06, closed | The capacity toggle names the Owner and Staff. Only the Owner changes the catalog | Closed by the split |
+| FR-SC-05 and UC-10, closed | Both name the Owner and Staff, and the lookup is at step 6 | Closed by the split |
+| Manage Logs has no FR | Manage Logs is a main function with canvas R-5.6, and no numbered requirement states it | `SRS.md` section 5.1 |
 | The STP appendix is unresolved | Class notes say Appendix B, the manual says Appendix D | `../05-STP/README.md` |
 | Open decisions | Notification channel, S4.1 meaning, S9.5, experiments 5 and 6 and 7, peak volume, real business name. The November 15 items are resolved: the six-function count, Create an Account, and the booking split. Manage Payments is still open | `SRS.md` section 9 and `../DECISIONS-NEEDED.md` |
 
@@ -129,7 +130,7 @@ Stop and ask the user when a request would:
 2. Reintroduce S5.1, S4.2, or S13.2 as a feature or a test case.
 3. Change the actor model, the main functions, or the exclusion list.
 4. Publish the real business name or a client personal name.
-5. Reverse the actor model without a team decision. The team moved to Customer, Owner, and Staff on November 15, 2026, and the SRS revision is pending.
+5. Reverse the actor model without a team decision. The team moved to Customer, Owner, and Staff on November 16, 2026, and the SRS is revised.
 6. Reconcile a conflict by deleting evidence instead of recording it.
 
 ---

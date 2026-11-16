@@ -64,9 +64,9 @@ Client A is a booking intermediary. Guests reach the business through Facebook, 
 | **Provider** | A partner service provider. Three for water sports, two for land activities, one hotel partner |
 | **Coast Guard advisory** | A Philippine Coast Guard memorandum suspending water operations for a date range. Occurred four or more times in the past year |
 | **Slot** | A specific service, date, and time combination with a capacity |
-| **Admin** | The single back office actor. Covers both the business owner and the staff for now. An Admin account may carry an owner level or a staff level permission flag internally, but the diagrams treat them as one actor |
-| **Owner** | The business owner. Not a separate actor in this version. A permission level carried by an Admin account. Sees all bookings and all payment records |
-| **Staff** | Staff who record bookings and coordinate with customers and providers. Not a separate actor in this version. A permission level carried by an Admin account |
+| **Owner** | The business owner. Runs the business, manages the service catalog and the staff accounts, and sees all bookings, payment records, and the staff activity log |
+| **Staff** | The staff who record bookings and coordinate with customers and providers. May view the catalog and look up availability, manage bookings and inquiries, and view and update their own account |
+| **Admin** | **Retired.** The earlier single back-office actor, replaced by Owner and Staff on November 16, 2026. The name is kept so older files can still be read |
 | **Proof of payment** | A screenshot or receipt a customer uploads to show payment was made |
 | **Pivot** | An experiment outcome meaning the assumption was not supported, so the solution was dropped |
 | **Persevere** | An experiment outcome meaning the assumption was supported, so the solution proceeds |
@@ -106,7 +106,7 @@ Section 2 describes the business, the users, and the constraints. Section 3 list
 | External element | Interaction |
 |---|---|
 | Customer, through a browser | Views the catalog, submits bookings, uploads proof of payment, receives email |
-| Admin, through a browser | Records, searches, updates, and coordinates bookings. Serves as both owner and staff for now |
+| The Owner and Staff, through a browser | Records, searches, updates, and coordinates bookings. Serves as both owner and staff for now |
 | Email service | Sends acknowledgment, confirmation, and cancellation notices |
 | Messaging platforms | Remain the entry channel. Details captured from a conversation are entered by staff |
 | Provider | Contacted by staff as today. The system stores the provider assignment and the confirmation status |
@@ -116,22 +116,26 @@ Section 2 describes the business, the users, and the constraints. Section 3 list
 | User class | Description | Frequency | Technical ability |
 |---|---|---|---|
 | **Customer** | Local Philippine guests, mainly reached through social media, often on a mobile phone | Once per trip | Basic. Familiar with Messenger, not with booking systems |
-| **Admin** | The back office role. Covers the staff member who records bookings and coordinates with providers, and the owner who runs the business and monitors all bookings and payments. Treated as one actor for now. The owner and staff split returns in a later phase | Hourly during operating hours | Basic to moderate. The survey shows staff want faster and more convenient tools, which contradicts the earlier assumption that they are not comfortable with digital records. The owner already keeps digital backups of board information |
+| **Owner** | The business owner. Runs the business, manages the service catalog and the staff accounts, monitors all bookings and payments, and views the staff activity log | Daily, and on demand | Moderate. Already keeps digital backups of the board information, and asked for visibility without walking to the board |
+| **Staff** | The staff who record bookings and coordinate with customers and providers | Hourly during operating hours | Basic to moderate. The survey shows staff want faster and more convenient tools, which contradicts the earlier assumption that they are not comfortable with digital records |
 
 **Permission summary**
 
-| Capability | Customer | Admin |
+| Capability | Customer | Owner | Staff |
 |---|---|---|---|
-| Browse catalog and check availability | Yes | Yes |
-| Create a booking request | Yes | Yes |
-| See all bookings | Own only | Yes |
-| Approve or reject a booking | No | Yes |
-| Manage the service catalog | No | Yes |
-| See payment and proof-of-payment records | Own only | Yes |
-| Send batch or mass notifications | No | Yes |
-| Manage advisories and cancellations | No | Yes |
+| Browse catalog and check availability | Yes | Yes | Yes |
+| Create a booking request | Yes | Yes | Yes |
+| See all bookings | Own only | Yes | Yes |
+| Approve or reject a booking | No | Yes | Yes |
+| Manage the service catalog | No | Yes | No |
+| Record or update a booking, including one made on a customer's behalf | No | Yes | Yes |
+| See payment and proof-of-payment records | Own only | Yes | No |
+| Send batch or mass notifications | No | Yes | Yes |
+| Manage advisories and cancellations | No | Yes | Yes |
+| Register and manage staff accounts | No | Yes | No |
+| View the staff activity log | No | Yes | No |
 
-**Note on the owner only rules.** Because Admin is one actor for now, the rule that only the owner manages the catalog, and the rule that payment records are restricted, move from the actor level to the **account level**. An Admin account is flagged as owner level or staff level, and FR-AC-04 is enforced on that flag. The diagrams show one actor. The permission check still uses two levels. This keeps the client's stated restriction without splitting the actor. **The split returns in a later phase.**
+**Note on the owner only rules.** The client stated that only the owner manages the catalog and that payment records are restricted. Because Owner and Staff are now separate actors, those rules are enforced at the **actor level** and no account level flag is needed. Only the Owner manages the service catalog, registers and manages staff accounts, and views the logs, and only the Owner sees payment records. FR-AC-04 is enforced on the role.
 
 ### 2.3 Operating environment
 
@@ -163,7 +167,7 @@ Each assumption below is a design risk, not a client fact. Each is stated so it 
 | ID | Assumption | Risk if wrong |
 |---|---|---|
 | **AS-01** | Email is an acceptable notification channel for customers | The solutions name email, but customers reach the business through Messenger. If they do not read email, acknowledgment and cancellation notices will not be seen. **This is the largest open assumption in the document** |
-| **AS-02** | Admin will keep the provider capacity toggle current during peak season | FR-SC-06 depends on an Admin user tapping the toggle when a provider reports a slot full. If the toggle is not kept current, the displayed availability is wrong |
+| **AS-02** | Staff will keep the provider capacity toggle current during peak season | FR-SC-06 depends on an the Owner or Staff user tapping the toggle when a provider reports a slot full. If the toggle is not kept current, the displayed availability is wrong |
 | **AS-03** | A single booking record can replace the physical board | The physical board is also used to communicate with providers. If providers need to see the board, a parallel artefact may survive |
 | **AS-04** | Guests will accept entering details in a form after inquiring in chat | Experiment 9 supported the underlying need, since 3 of 5 customers said unclear details were the main frustration. It did not test the form itself |
 | **AS-05** | Three customer-facing experiments remain pending, on P3, P10, and P6 | Requirements built on untested assumptions may prove unnecessary. They are marked Should or Could and are the first candidates for cutting |
@@ -203,8 +207,8 @@ The **Source** column names the Validation Board item and, where relevant, the e
 |---|---|---|---|
 | **FR-AC-01** | The system shall let a registered user log in with an email address or username and a password. On invalid credentials it shall show an error and offer password recovery | Must | Use case Login. Login activity diagram |
 | **FR-AC-02** | The system shall let a user recover a forgotten password by entering their email, receiving a one-time passcode by email, entering that passcode, and then setting a new password | Should | Login activity diagram, recovery flow |
-| **FR-AC-03** | The system shall assign every user one role, Customer or Admin, and shall enforce the permissions in section 2.2 on every action and every screen | Must | Client statement that payment and guest records must be restricted. Constraint in 2.4 |
-| **FR-AC-04** | The system shall restrict payment records, guest contact details, and proof-of-payment files to Admin, and within Admin to the owner level flag. A customer shall see only their own booking and payment status | Must | Client stated privacy requirement. RA 10173 |
+| **FR-AC-03** | The system shall assign every user one role, Customer, Owner, or Staff, and shall enforce the permissions in section 2.2 on every action and every screen | Must | Client statement that payment and guest records must be restricted. Constraint in 2.4 |
+| **FR-AC-04** | The system shall restrict payment records, guest contact details, and proof-of-payment files to the Owner and Staff, and within them to the Owner. A customer shall see only their own booking and payment status | Must | Client stated privacy requirement. RA 10173 |
 
 ### 3.3 Service catalog and availability (SC)
 
@@ -214,8 +218,8 @@ The **Source** column names the Validation Board item and, where relevant, the e
 | **FR-SC-02** | The system shall let a customer filter the catalog by budget range, duration, and age suitability | Could | P6 to A6.4 to S6.4 |
 | **FR-SC-03** | The system shall guide the customer through booking as an ordered sequence of steps with a visible progress indicator, so the customer can always tell how many steps remain | Should | P6 to A6.2 to S6.2 |
 | **FR-SC-04** | The system shall display slot availability against each service and date as a read-only badge, showing full, slots remaining, or available | Should | P12 to A12.1 to S12.1 |
-| **FR-SC-05** | The system shall provide Admin a slot lookup. Admin selects an activity, then a date, time, and group size, and the system shows whether the slot is full, how many slots remain, and a warning when the remaining slots cannot accommodate the required pax | Should | P3 to A3.2 to S3.2 |
-| **FR-SC-06** | The system shall provide Admin a capacity toggle per service, date, and time. When toggled full, the customer-facing catalog shall show that slot as fully booked | Should | P12 to A12.3 to S12.3 |
+| **FR-SC-05** | The system shall provide the Owner and Staff a slot lookup. They select an activity, then a date, time, and group size, and the system shows whether the slot is full, how many slots remain, and a warning when the remaining slots cannot accommodate the required pax | Should | P3 to A3.2 to S3.2 |
+| **FR-SC-06** | The system shall provide the Owner and Staff a capacity toggle per service, date, and time. When toggled full, the customer-facing catalog shall show that slot as fully booked | Should | P12 to A12.3 to S12.3 |
 | **FR-SC-07** | The system shall keep availability figures derived from confirmed bookings, so that a booking reduces the remaining slot count without a staff member editing it by hand | Should | P12 to A12.1. Supports FR-SC-04 |
 
 ### 3.4 Booking intake and records (BK)
@@ -307,7 +311,7 @@ The lesson notes that not every quality attribute applies to every system. Only 
 | ID | Requirement | Why |
 |---|---|---|
 | **NFR-PERF-01** | A booking lookup by guest name, date, or pax shall return results within 2 seconds for a record set of up to 10,000 bookings | Replaces a manual search that took 5 to 10 minutes. Experiment 5 criterion was under 1 minute, so 2 seconds leaves margin |
-| **NFR-PERF-02** | Any page in the Admin interface shall become interactive within 3 seconds on a standard office connection | Admin works while on the phone with customers. Waiting is what they complained about |
+| **NFR-PERF-02** | Any page in the back-office interface shall become interactive within 3 seconds on a standard office connection | the Owner or Staff works while on the phone with customers. Waiting is what they complained about |
 | **NFR-PERF-03** | The customer catalog and booking form shall load within 4 seconds on a 3G-equivalent mobile connection | Customers are on mobile data in Boracay |
 | **NFR-PERF-04** | A batch action affecting up to 50 bookings shall complete within 10 seconds, and shall report progress while it runs | A mass cancellation can affect more than 10 bookings at once, and the survey reports coordination taking 1 to 3 hours |
 
@@ -335,7 +339,7 @@ The lesson notes that not every quality attribute applies to every system. Only 
 |---|---|---|
 | **NFR-PRIV-01** | The system shall comply with the Data Privacy Act of 2012, RA 10173, including a stated purpose for collection, access limited to authorized roles, and a deletion path on request | The client consented in writing to the use of interview material conditional on guest privacy |
 | **NFR-PRIV-02** | The system shall not store card numbers, CVV values, or full card data | No card payments are taken. Storing them adds risk with no benefit |
-| **NFR-PRIV-03** | Guest names, contact details, and proof-of-payment files shall be visible only to Admin, and to the customer who owns the booking | Client stated requirement |
+| **NFR-PRIV-03** | Guest names, contact details, and proof-of-payment files shall be visible only to the Owner or Staff, and to the customer who owns the booking | Client stated requirement |
 | **NFR-PRIV-04** | Proof-of-payment files shall be stored in a location not reachable by a public URL, and served only through an authenticated request | A public link to a payment screenshot is a leak |
 | **NFR-PRIV-05** | The manifest fields, name, age, sex, origin, and hotel, shall be exported only for tour operations | The manifest is the operational document. It should not become a general data export |
 
@@ -343,7 +347,7 @@ The lesson notes that not every quality attribute applies to every system. Only 
 
 | ID | Requirement | Why |
 |---|---|---|
-| **NFR-USA-01** | An Admin user shall be able to record a new booking in under 2 minutes with a standard set of details | The survey reports 5 to 10 minutes to log a single update. Admin frustration was about mistakes and disorganization, so speed must not come at the cost of accuracy |
+| **NFR-USA-01** | A staff member shall be able to record a new booking in under 2 minutes with a standard set of details | The survey reports 5 to 10 minutes to log a single update. the Owner or Staff frustration was about mistakes and disorganization, so speed must not come at the cost of accuracy |
 | **NFR-USA-02** | A staff member shall be able to complete a batch status change for 10 bookings in under 1 minute | The alternative is opening each booking individually |
 | **NFR-USA-03** | The customer booking flow shall show the number of remaining steps at all times | From S6.2, the guided process with a progress indicator |
 | **NFR-USA-04** | Error messages shall state what is wrong and what to do next, in plain language, not a code | Customers are not technical |
@@ -387,25 +391,26 @@ The lessons treat the models as part of the requirements, not as an afterthought
 | **What is not a function** | A webpage is not a function. "FAQ Page" is content |
 | **Tool** | draw.io, using Actor and Use Case with the association arrow, or DIA offline |
 
-**The existing diagram** is `../02-Diagrams/UseCase_Activity.png`. It shows two actors, **Admin** and **Customer**, and four use cases, Login, Manage Services, Manage Booking, Manage Inquiries.
+**The existing diagram** is `../02-Diagrams/UseCase_Activity.png`. It is stale. It shows two actors, the Owner or Staff and Customer, and four use cases. The current model is `../02-Diagrams/Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png`.
 
 **Three changes this SRS makes.**
 
-1. **Admin remains a single actor for now**, covering both the owner and the staff, because the team decided to keep one back office role until the owner and staff split is drawn. The old diagram already used Admin, so the figure changes little. Section 2.2 holds the account level permission flag that preserves the client's restriction.
+1. **Owner and Staff are separate actors.** The earlier single back-office actor, the Owner or Staff, is retired. The client's restriction is enforced at the actor level, so only the Owner manages the catalog, the staff accounts, and the logs, and only the Owner sees payment records.
 2. **A fifth main function is added, Manage Payments**, because the client collects cash and logs it by hand, and the fishbone names that as a manual step. Four is below the maximum of five, so there is room.
 3. **The side notes that list subfunctions are removed**, because the course rule keeps subfunctions off this diagram and puts them in the SDD.
 
-### The five main functions
+### The six main functions
 
 | # | Main function, verb first | Actor | Requirements it covers | Modules folded in |
 |---|---|---|---|---|
-| 1 | **Login** | Customer, Admin | FR-AC-01 to FR-AC-04 | AC |
-| 2 | **Manage Services** | Customer, Admin | FR-SC-01, FR-SC-02, FR-SC-04 to FR-SC-07, FR-IQ-04 | SC, plus FR-IQ-04 |
-| 3 | **Manage Booking** | Customer, Admin | FR-SC-03, FR-SC-07, FR-BK-01 to FR-BK-09, FR-UP-01 to FR-UP-09, FR-CX-01 to FR-CX-04, FR-DB-01 to FR-DB-03 | BK, UP, CX, DB, plus FR-SC-03 and FR-SC-07 from SC |
-| 4 | **Manage Inquiries** | Customer, Admin | FR-IQ-01 to FR-IQ-03 | IQ |
-| 5 | **Manage Payments** | Customer, Admin | FR-PY-01 to FR-PY-05 | PY |
+| 1 | **Authenticate Access** | Customer, Owner, Staff | FR-AC-01 to FR-AC-04 | AC |
+| 2 | **Manage Services** | Customer, Owner, Staff | FR-SC-01, FR-SC-02, FR-SC-04 to FR-SC-07, FR-IQ-04 | SC, plus FR-IQ-04 |
+| 3 | **Manage Booking** | Customer, Owner, Staff | FR-SC-03, FR-SC-07, FR-BK-01 to FR-BK-09, FR-UP-01 to FR-UP-09, FR-CX-01 to FR-CX-04, FR-DB-01 to FR-DB-03, FR-PY-01 to FR-PY-05 | BK, UP, CX, DB, PY, plus FR-SC-03 and FR-SC-07 from SC |
+| 4 | **Manage Inquiries** | Customer, Owner, Staff | FR-IQ-01 to FR-IQ-03 | IQ |
+| 5 | **Manage Account** | Customer, Owner, Staff | FR-AC-03, FR-AC-04 | AC |
+| 6 | **Manage Logs** | Owner | **No numbered requirement yet** | none |
 
-**Admin appears on all five functions.** Manage Inquiries is the only function the owner level does not need in practice, but because Admin is one actor it is still associated. Note this when drawing, so a reviewer does not ask why the owner sees inquiries.
+**Login and account creation are combined under Authenticate Access**, so six functions fit the same allowance as five. **Manage Payments is folded into Manage Booking**, because the payment steps already live inside that flow. **Manage Logs carries no numbered requirement yet**, and that is a coverage gap to close before the STP is written.
 
 **FR-IQ-04 keeps its IQ identifier because of where it was first logged, but it is a catalog presentation requirement.** It appears in the Manage Services row because UC-02 and R-5.2a carry it.
 
@@ -434,7 +439,7 @@ The lessons treat the models as part of the requirements, not as an afterthought
           |-----------------------------------------| Manage Payments  |
           |                                         +------------------+
    +-------------+
-   |    Admin    |  to all five. Covers both owner and staff for now
+   |    the Owner or Staff    |  to all five. Covers both owner and staff for now
    +-------------+
 ```
 
@@ -461,7 +466,7 @@ The lesson says a use case answers who the actor is, what their goal is, what mu
 
 | Field | Detail |
 |---|---|
-| **Actor** | Customer, Admin |
+| **Actor** | Customer, Owner, Staff |
 | **Goal** | Get into the system with the correct permissions |
 | **Preconditions** | The user has an account. The user is on the login page |
 | **Trigger** | The user opens the system, or a session expires |
@@ -473,7 +478,7 @@ The lesson says a use case answers who the actor is, what their goal is, what mu
 
 | Field | Detail |
 |---|---|
-| **Actor** | Customer, Admin |
+| **Actor** | Customer, Owner, Staff |
 | **Goal** | Find a service and know whether it is available |
 | **Preconditions** | None for viewing. Session not required |
 | **Trigger** | The user opens the catalog |
@@ -485,23 +490,23 @@ The lesson says a use case answers who the actor is, what their goal is, what mu
 
 | Field | Detail |
 |---|---|
-| **Actor** | Customer, Admin |
+| **Actor** | Customer, Owner, Staff |
 | **Goal** | Submit a complete booking request |
 | **Preconditions** | UC-02 completed, a service and slot chosen |
 | **Trigger** | The user chooses to book |
 | **Main flow** | 1. System shows the guided form with a progress indicator. 2. User enters name, email, contact number, pax. 3. User chooses activity and timeslot. 4. System confirms the slot has capacity. 5. User reviews the itinerary and the price breakdown with payment methods. 6. User submits. 7. System saves the booking as pending, uploads it to the staff record, and emails an acknowledgment with the estimated confirmation time |
 | **Extensions** | 4a. Slot has insufficient capacity, the system offers the next available slot or another date. 6a. A required field is missing, the system blocks submission and names the field. 7a. The acknowledgment email fails, the booking is still saved and staff see the failed notification |
-| **Postconditions** | A booking exists in pending status. The customer has an acknowledgment. Admin can see it in the booking record and the incomplete-bookings tab |
+| **Postconditions** | A booking exists in pending status. The customer has an acknowledgment. the Owner or Staff can see it in the booking record and the incomplete-bookings tab |
 
 #### UC-04 Review and approve a booking
 
 | Field | Detail |
 |---|---|
-| **Actor** | Admin |
+| **Actor** | Owner and Staff |
 | **Goal** | Confirm that a booking can proceed |
 | **Preconditions** | A pending booking exists |
-| **Trigger** | Admin opens the pending list or the incomplete-bookings tab |
-| **Main flow** | 1. Admin opens the booking. 2. System shows all recorded details and any missing fields. 3. Admin contacts the provider to confirm capacity. 4. Admin marks approved. 5. System sets the status to confirmed and emails the customer with the outcome and next step |
+| **Trigger** | the Owner or Staff opens the pending list or the incomplete-bookings tab |
+| **Main flow** | 1. the Owner or Staff opens the booking. 2. System shows all recorded details and any missing fields. 3. the Owner or Staff contacts the provider to confirm capacity. 4. the Owner or Staff marks approved. 5. System sets the status to confirmed and emails the customer with the outcome and next step |
 | **Extensions** | 2a. Fields are missing, staff contact the customer and complete the record first. 3a. Provider cannot accommodate, staff reject or propose another slot. 5a. Email fails, status change is kept and the failure is shown |
 | **Postconditions** | Booking is confirmed or rejected. The customer has been told. The audit log records the decision and who made it |
 
@@ -509,11 +514,11 @@ The lesson says a use case answers who the actor is, what their goal is, what mu
 
 | Field | Detail |
 |---|---|
-| **Actor** | Customer, Admin |
+| **Actor** | Customer, Owner, Staff |
 | **Goal** | Record that payment was made, without the system processing money |
 | **Preconditions** | The booking is confirmed |
 | **Trigger** | The customer pays by bank transfer, GCash, or cash and needs to prove it |
-| **Main flow** | 1. Customer opens the payment section of their booking. 2. System shows the amount due, the methods, and where to submit proof. 3. Customer uploads an image or PDF. 4. System stores the file privately against the booking. 5. Admin reviews and marks it verified. 6. System records the verifying Admin user and the timestamp |
+| **Main flow** | 1. Customer opens the payment section of their booking. 2. System shows the amount due, the methods, and where to submit proof. 3. Customer uploads an image or PDF. 4. System stores the file privately against the booking. 5. the Owner or Staff reviews and marks it verified. 6. System records the verifying the Owner or Staff user and the timestamp |
 | **Extensions** | 3a. The file type or size is rejected, the system says why. 5a. Proof is unclear, staff mark it rejected with a reason and ask again |
 | **Postconditions** | Payment status is recorded with provenance. No card data is stored |
 
@@ -521,11 +526,11 @@ The lesson says a use case answers who the actor is, what their goal is, what mu
 
 | Field | Detail |
 |---|---|
-| **Actor** | Admin |
+| **Actor** | Owner and Staff |
 | **Goal** | Keep the booking record correct after a change |
-| **Preconditions** | The booking exists. Admin is logged in |
+| **Preconditions** | The booking exists. the Owner or Staff is logged in |
 | **Trigger** | A customer sends a change in chat, or details arrive late |
-| **Main flow** | 1. Admin searches the booking record by name, date, or pax. 2. Admin opens the booking. 3. Admin edits the changed field, service, date, or pax. 4. System validates required fields. 5. System saves and shows a 24-hour updated indicator on the row. 6. System writes an audit entry with the Admin user and the time |
+| **Main flow** | 1. the Owner or Staff searches the booking record by name, date, or pax. 2. the Owner or Staff opens the booking. 3. the Owner or Staff edits the changed field, service, date, or pax. 4. System validates required fields. 5. System saves and shows a 24-hour updated indicator on the row. 6. System writes an audit entry with the the Owner or Staff user and the time |
 | **Extensions** | 1a. No matching booking, staff create a new record. 4a. A required field is still empty, the system saves the booking as incomplete and lists it on the incomplete-bookings tab |
 | **Postconditions** | One authoritative record. No second entry anywhere |
 
@@ -533,23 +538,23 @@ The lesson says a use case answers who the actor is, what their goal is, what mu
 
 | Field | Detail |
 |---|---|
-| **Actor** | Admin |
+| **Actor** | Owner and Staff |
 | **Goal** | Move one or many bookings to a new date and tell everyone affected |
 | **Preconditions** | The affected bookings exist |
 | **Trigger** | A provider reports a schedule change, or the customer asks for one |
-| **Main flow** | 1. Admin selects the bookings with checkboxes. 2. Admin chooses the new date or status. 3. System shows the affected list before saving. 4. Admin confirms. 5. System applies the change to all selected bookings in one action. 6. System emails every affected guest. 7. System records the change and the actor |
-| **Extensions** | 4a. Admin cancels, nothing is changed. 6a. An email fails, the change stays and the failure is listed |
+| **Main flow** | 1. the Owner or Staff selects the bookings with checkboxes. 2. the Owner or Staff chooses the new date or status. 3. System shows the affected list before saving. 4. the Owner or Staff confirms. 5. System applies the change to all selected bookings in one action. 6. System emails every affected guest. 7. System records the change and the actor |
+| **Extensions** | 4a. the Owner or Staff cancels, nothing is changed. 6a. An email fails, the change stays and the failure is listed |
 | **Postconditions** | All selected bookings reflect the new date. All affected guests have been notified |
 
 #### UC-08 Handle a mass cancellation or advisory
 
 | Field | Detail |
 |---|---|
-| **Actor** | Admin |
+| **Actor** | Owner and Staff |
 | **Goal** | Deal with one Coast Guard advisory affecting many bookings |
 | **Preconditions** | The advisory has been issued |
 | **Trigger** | A Philippine Coast Guard memorandum suspends water operations for a date range |
-| **Main flow** | 1. Admin opens the advisory section. 2. Admin selects the water activities and the date range from the advisory. 3. System lists every affected booking, marking transfers and hotel nights separately. 4. Admin chooses the action, reschedule, refund, or cancel. 5. System applies the action to the selected bookings. 6. System emails each affected guest. 7. System sets the refund status where a refund applies |
+| **Main flow** | 1. the Owner or Staff opens the advisory section. 2. the Owner or Staff selects the water activities and the date range from the advisory. 3. System lists every affected booking, marking transfers and hotel nights separately. 4. the Owner or Staff chooses the action, reschedule, refund, or cancel. 5. System applies the action to the selected bookings. 6. System emails each affected guest. 7. System sets the refund status where a refund applies |
 | **Extensions** | 3a. No bookings are affected, the system says so. 4a. Some bookings need a different action, staff resolve them one at a time. 6a. Email failure is recorded and shown |
 | **Postconditions** | Every affected booking has a resolved state. Guests have been told. Refund status is recorded |
 
@@ -561,19 +566,19 @@ The lesson says a use case answers who the actor is, what their goal is, what mu
 | **Goal** | Get a fast answer that the message arrived, and help themselves if possible |
 | **Preconditions** | None |
 | **Trigger** | The customer has a question before booking |
-| **Main flow** | 1. Customer opens the inquiry form or the FAQ. 2. If the FAQ answers it, the customer stops. 3. Otherwise the customer submits a question with contact details. 4. System sends an automatic acknowledgment with the expected reply time. 5. Admin answers |
+| **Main flow** | 1. Customer opens the inquiry form or the FAQ. 2. If the FAQ answers it, the customer stops. 3. Otherwise the customer submits a question with contact details. 4. System sends an automatic acknowledgment with the expected reply time. 5. the Owner or Staff answers |
 | **Extensions** | 4a. The customer asked an after-hours question, the acknowledgment states when staff will reply |
-| **Postconditions** | The customer knows the message arrived. Admin has the inquiry |
+| **Postconditions** | The customer knows the message arrived. the Owner or Staff has the inquiry |
 
 #### UC-10 Manage services and slots
 
 | Field | Detail |
 |---|---|
-| **Actor** | Admin |
+| **Actor** | Owner and Staff |
 | **Goal** | Keep the catalog and availability correct |
-| **Preconditions** | Admin is logged in |
+| **Preconditions** | the Owner or Staff is logged in |
 | **Trigger** | A new activity is offered, a price changes, or a provider reports a slot full |
-| **Main flow** | 1. Admin opens Manage Services. 2. Admin adds, edits, or removes a service. 3. Admin sets price, inclusions, duration, and age suitability. 4. Admin sets slots and capacity per date. 5. Admin toggles a slot to full when a provider reports it. 6. Admin looks up whether a slot can take the requested pax. 7. System updates the customer-facing catalog |
+| **Main flow** | 1. the Owner or Staff opens Manage Services. 2. the Owner or Staff adds, edits, or removes a service. 3. the Owner or Staff sets price, inclusions, duration, and age suitability. 4. the Owner or Staff sets slots and capacity per date. 5. the Owner or Staff toggles a slot to full when a provider reports it. 6. the Owner or Staff looks up whether a slot can take the requested pax. 7. System updates the customer-facing catalog |
 | **Extensions** | 2a. A service has existing bookings, the system refuses to delete it and offers to archive it instead. 5a. The toggle would make a confirmed booking invalid, the system lists the affected bookings before applying |
 | **Postconditions** | The catalog matches what the business actually sells |
 
@@ -583,15 +588,18 @@ The lesson says a use case answers who the actor is, what their goal is, what mu
 
 **One restriction that catches people out.** In UML two processes may **not** meet at a single point. In a plain flowchart they can. If two flows converge, use a fork and a join bar, not a crossing arrow.
 
-**So this project needs five activity diagrams**, one for each main function in section 5.1. The current plan draws **ten canvases**, because four functions have a customer side and a staff side, and Manage Booking has one more for the batch and advisory flow. The blueprint is `R5-Steps-For-Aurora.md`.
+**So this project needs six activity diagrams**, one for each main function in section 5.1. The current plan draws **eleven canvases**, because four functions have a customer side and a back-office side, Manage Booking has one more for the batch and advisory flow, and Manage Logs is a single canvas. The blueprint is `R5-Steps-For-Aurora.md`, and the generated set is in `../02-Diagrams/drawio`.
 
 | # | Function | Canvases | Status |
 |---|---|---|---|
-| 1 | **Login** | R-5.1 | **Existing PNG.** Add the passcode resend loop and the failed-attempt log from the blueprint |
-| 2 | **Manage Services** | R-5.2a Customer side, R-5.2b Admin side | **Missing. Both blueprinted.** The admin side needs adding, editing, removing, viewing, and setting capacity, plus the slot lookup |
-| 3 | **Manage Booking** | R-5.3a Customer side, R-5.3b Admin side, R-5.3c Batch and Advisory | **The customer PNG exists and needs four additions.** The admin canvas and the batch canvas are missing and blueprinted |
-| 4 | **Manage Inquiries** | R-5.4a Customer side, R-5.4b Admin side | **Missing. Both blueprinted** |
-| 5 | **Manage Payments** | R-5.5a Customer side, R-5.5b Admin side | **Missing. Both blueprinted.** This function was absent from the earlier drafting |
+| 1 | **Authenticate Access** | R-5.1 | **Generated.** Login, account creation, and password recovery, all reaching Verify Email |
+| 2 | **Manage Services** | R-5.2a Customer side, R-5.2b Owner and Staff side | **Generated.** The back-office canvas covers add, edit, remove, view, the slot lookup, and the capacity toggle |
+| 3 | **Manage Booking** | R-5.3a Customer side, R-5.3b Owner and Staff side, R-5.3c Batch and Advisory | **Generated.** A request stays Pending until staff confirm it into a Booking. Payment proof upload and verification sit inside the back-office canvas |
+| 4 | **Manage Inquiries** | R-5.4a Customer side, R-5.4b Owner and Staff side | **Generated** |
+| 5 | **Manage Account** | R-5.5a Customer side, R-5.5b Owner and Staff side | **Generated.** Replaces the retired Manage Payments pair |
+| 6 | **Manage Logs** | R-5.6 Owner | **Generated.** Owner only |
+
+**Manage Payments is retired as a function.** FR-PY-01 to FR-PY-05 stay numbered and now trace to Manage Booking through R-5.3a and R-5.3b.
 
 **The existing Booking diagram already meets the structural standard.** It has a precondition, a postcondition, two decisions with guarded branches, a fork to the email and the staff record, and a join. `R5-Steps-For-Aurora.md` section 11 lists the four content additions it still needs. Use its structure as the template for the other canvases.
 
@@ -615,7 +623,7 @@ The SDD template in `../04-SDD/AppendixC_Software design document.pdf` asks for 
 | SDD figure | Required by | Status |
 |---|---|---|
 | Figure D2.1 Detailed use case with dependences and inclusions | SDD section 2a | Partly exists, Manage Services only. One of five functions |
-| Figure D2.2 Swimlane diagram | SDD section 2a | One of five exists, Manage Booking. The existing file still uses Admin and needs the actor split |
+| Figure D2.2 Swimlane diagram | SDD section 2a | One of five exists, Manage Booking. The existing file still uses the Owner or Staff and needs the actor split |
 | Figure D2.3 System sequence diagram | SDD section 2b | **Missing** |
 | Figure D2.4.x Subsystem sequence diagrams | SDD section 2b | **Missing** |
 | Figure D3 E-R diagram | SDD section 3a | **Missing.** Section 6.1 lists the entities it must contain |
@@ -707,7 +715,7 @@ The SDD template in `../04-SDD/AppendixC_Software design document.pdf` asks for 
 | Payment | method | Enum | CASH, GCASH, BANK_TRANSFER, CARD_ON_SITE |
 | Payment | amount | Decimal | Amount received |
 | Payment | payment_status | Enum | PENDING, VERIFIED, REJECTED |
-| Payment | verified_by | UUID, nullable | Admin account, owner level |
+| Payment | verified_by | UUID, nullable | the Owner account |
 | Payment | verified_at | DateTime, nullable | When verified |
 | ProofOfPayment | proof_id | UUID | Primary key |
 | ProofOfPayment | payment_id | UUID | Foreign key |
@@ -725,7 +733,7 @@ The SDD template in `../04-SDD/AppendixC_Software design document.pdf` asks for 
 | Inquiry | channel | Enum | MESSENGER, FACEBOOK, TIKTOK, FORM, OTHER |
 | Inquiry | message | Text | The question |
 | Inquiry | inquiry_status | Enum | NEW, ANSWERED, CONVERTED, CLOSED |
-| Inquiry | assigned_to | UUID, nullable | Admin account |
+| Inquiry | assigned_to | UUID, nullable | an Owner or Staff account |
 | Advisory | advisory_id | UUID | Primary key |
 | Advisory | agency | String | Philippine Coast Guard |
 | Advisory | start_date, end_date | Date | Suspended range |
@@ -875,8 +883,8 @@ The lesson lists the questions a requirements review should ask. Each is answere
 | **S4.1 is two different features** | The final left side defines S4.1 as a red-dot indicator for updates in the last 24 hours. The delivered deck slide 9 defines it as a structured-field booking entry | The left side matches the revised A4.1, so FR-BK-08 follows the left side. Confirm which one the team intends |
 | **A13.1 says the opposite of itself** | The assumptions column says refund tracking is difficult, the riskiest table says it is possible | FR-CX-02 assumes it is difficult, which is the only version that justifies a requirement |
 | **S9.5 direction** | Experiment 12 pivoted on a negatively phrased assumption | Deferred until the team restates A9.5 positively |
-| **Owner and Staff split, decided** | The team decided the owner and staff remain **one back-office actor, Admin**, for now. The split returns in a later phase | **Decided.** This closes the actor conflict for FR-SC-05, FR-SC-06, and UC-10. Section 2.2 keeps the client's restriction as an account level permission flag. No actor level split until a later phase |
-| **FR-SC-05 and UC-10 actors, resolved** | FR-SC-05 gives Staff a slot lookup while UC-10 named only the Owner | **Resolved by the Admin decision.** Admin is one actor, so UC-10 now has Admin and includes the lookup at step 6. No further action |
+| **Owner and Staff split, decided** | The team decided on November 16, 2026 that **Owner and Staff are separate actors** and the Owner or Staff is retired. This supersedes the earlier one-actor decision | **Resolved.** The client's restriction is enforced at the actor level. Section 2.2 holds the updated permission matrix. FR-SC-05, FR-SC-06, and UC-10 name the Owner and Staff |
+| **FR-SC-05 and UC-10 actors, resolved** | FR-SC-05 gives Staff a slot lookup while UC-10 named only the Owner | **Resolved by the split.** Both FR-SC-05 and UC-10 name the Owner and Staff, and the lookup is at step 6 |
 
 ### 8.2 Test method per requirement
 
@@ -903,7 +911,7 @@ The lesson lists the questions a requirements review should ask. Each is answere
 | 3 | Whether S9.5 is built. Recommended, keep it deferred as a future enhancement | FR-CX-01 scope and the cancellation flow |
 | 4 | Whether to run Experiments 5, 6, and 7 | FR-BK-04, FR-PY-02, and the catalog requirements |
 | 5 | Actual peak-season booking volume | NFR-SCALE-01, NFR-PERF-01, and the SDD load assumptions |
-| 6 | **Decided.** The owner and staff are **one back-office actor, Admin**, for now. The split returns in a later phase. The client's restriction is preserved as an account level permission flag, not a separate actor | Closed. Recorded in section 2.2 and section 8.1 |
+| 6 | **Decided.** The owner and staff are **one back-office actor, the Owner or Staff**, for now. The split returns in a later phase. The client's restriction is preserved as an account level permission flag, not a separate actor | Closed. Recorded in section 2.2 and section 8.1 |
 | 7 | The real business name still appears in the fishbone and the deck | Every document that inherits either artifact |
 
 ---

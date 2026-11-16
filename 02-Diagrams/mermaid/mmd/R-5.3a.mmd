@@ -1,29 +1,27 @@
 flowchart TD
-    S([Start]) --> A[Create a new booking request]
-    A --> B[Enter name]
-    B --> C[Enter email address]
-    C --> D[Enter contact number]
-    D --> E[Enter number of guests]
-    E --> F[Choose an activity]
-    F --> G[Choose a timeslot]
-    G --> H{Are there sufficient slots?}
-    H -->|no| I[Offer the next available timeslot or date]
-    I --> G
-    H -->|yes| J[Add the activity to the itinerary]
-    J --> K{Add another activity?}
-    K -->|yes| F
-    K -->|no| L[Review the itinerary]
-    L --> M[Display the total price and accepted payment methods]
-    M --> N{Confirm the booking request?}
-    N -->|no| O[Edit the booking details]
-    O --> L
-    N -->|yes| P[Press the submit button]
-    P --> Q{All required fields complete?}
-    Q -->|no| R[Name the missing field and what is needed]
-    R --> O
-    Q -->|yes| T[FORK]
-    T --> U[Send the acknowledgment email with the saved details and the estimated confirmation time]
-    T --> V[Save the booking as pending and upload it to Admin Booking Records]
-    U --> W[JOIN]
-    V --> W
-    W --> X([End])
+    S([Start]) --> A{What does the customer want?}
+    A -->|create| B[Start a booking request]
+    B --> C[Choose the service and the date]
+    C --> D[Enter the number of guests]
+    D --> E[Enter name, email, and contact number]
+    E --> F[View the total price and the payment methods]
+    F --> G{Confirm?}
+    G -->|no| H[Return to the catalog]
+    H --> End1([No booking made])
+    G -->|yes| I[Submit the booking request]
+    I --> J[Validate the required fields]
+    J --> K{Any required field missing?}
+    K -->|yes| L[Name the missing field]
+    L --> E
+    K -->|no| M[Save the request as Pending]
+    M --> N[Send the acknowledgment email with the estimated confirmation time]
+    N --> End2([Request Pending])
+    A -->|view| O[Open the booking list]
+    O --> P[Open the request or the booking]
+    P --> Q{What next?}
+    Q -->|update a request| R[Change the date, guests, or service and save]
+    Q -->|cancel a request| T[Cancel the pending request]
+    Q -->|nothing| End3([Viewed])
+    R --> U[Confirm the change with the guest when the price or the schedule changes]
+    U --> End4([Request updated])
+    T --> End5([Request cancelled])
