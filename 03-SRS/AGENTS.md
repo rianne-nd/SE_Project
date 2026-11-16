@@ -116,7 +116,7 @@ These are real and unresolved. Do not silently fix them.
 | FR-SC-05 and UC-10, closed | Both name the Owner and Staff, and the lookup is at step 6 | Closed by the split |
 | Manage Logs has no FR | Manage Logs is a main function with canvas R-5.6, and no numbered requirement states it | `SRS.md` section 5.1 |
 | The STP appendix is unresolved | Class notes say Appendix B, the manual says Appendix D | `../05-STP/README.md` |
-| Open decisions | Notification channel, S4.1 meaning, S9.5, experiments 5 and 6 and 7, peak volume, real business name. The November 15 items are resolved: the six-function count, Create an Account, and the booking split. Manage Payments is still open | `SRS.md` section 9 and `../DECISIONS-NEEDED.md` |
+| Open decisions | Notification channel, S4.1 meaning, S9.5, experiments 5 and 6 and 7, peak volume, real business name. The November items are resolved: the six-function count, Create an Account, the booking split, and the retirement of Manage Payments as a function | `SRS.md` section 9 and `../DECISIONS-NEEDED.md` |
 
 If a task depends on one of these, state the gap and ask before changing scope.
 
@@ -254,7 +254,7 @@ Use this order:
 
 1. Purpose and scope, section 1.
 2. Users and permissions, section 2.
-3. Main functions and the ten canvases, section 5.
+3. Main functions and the eleven canvases, section 5.
 4. Requirement counts and priorities, section 3.10.
 5. Evidence and exclusions, section 7.
 6. Open decisions, section 9.
