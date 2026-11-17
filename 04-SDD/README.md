@@ -25,21 +25,28 @@ A solution is only useful if the developers know what it looks like. From the fe
 
 | File | What it is |
 |---|---|
-| `SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png` | Older detailed use case diagram, Manage Services only and using Admin. Superseded by the new D2.1 draft |
-| `SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png` | Swimlane diagram, Manage Booking, still using Admin. Needs the Customer, Owner, and Staff split |
-| `SAMPLE_SDD diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
-| `SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
-| `AppendixC_Software design document.pdf` | **The manual's template.** All eight required figures are defined there |
+| `SDD-LESSONS-GUIDE.md` | **The distilled rules from every lesson PDF in this folder.** Read it before drawing any SDD figure, so the PDFs never need re-reading |
+| `SDD1 Grp4 - 3ITE-Swimlane-Login-Customer.drawio` with `.svg` and `.png` | **Swimlane, Authenticate Access, Customer.** November 17, 2026, from the approved R-5.1a canvas |
+| `SDD1 Grp4 - 3ITE-Swimlane-Login-StaffOwner.drawio` with `.svg` and `.png` | **Swimlane, Authenticate Access, Staff/Owner.** November 17, 2026, from the approved R-5.1b canvas |
+| `SDD1 Grp4 - 3ITE-SystemSequence-Login.drawio` with `.svg` and `.png` | **System sequence diagram, Login.** November 17, 2026, from R-5.1a, R-5.1b, and UC-01. One SSD for SE1 with the Customer as the actor. The Staff/Owner flow is the same without the create-account fragment |
+| `Readings for sequence diagram/` and `Resources for creaating UML class diagrams and Entity relationship diagrams/` | The class lesson PDFs, already distilled into `SDD-LESSONS-GUIDE.md` |
+| `archive/SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png` | Older detailed use case, Manage Services only and using Admin. Superseded by the approved D2.1 |
+| `archive/SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png` | Swimlane, Manage Booking, still using Admin. The source to redo with Customer, Owner, and Staff lanes |
+| `SDD1 Grp4 - 3ITE-Swimlane-Login-Customer.drawio` plus `.svg` and `.png` | **Swimlane, Authenticate Access, Customer.** Generated November 17, 2026 from the approved R-5.1a canvas. Lanes: Customer, System, API |
+| `SDD1 Grp4 - 3ITE-Swimlane-Login-StaffOwner.drawio` plus `.svg` and `.png` | **Swimlane, Authenticate Access, Staff/Owner.** Generated November 17, 2026 from the approved R-5.1b canvas. Lanes: Staff/Owner, System, API |
+| `reference/SAMPLE_SDD diagrams-Page-1.drawio.png` | Class reference sample, not the group's work |
+| `reference/SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png` | Class reference sample, not the group's work. The two sample files are byte-identical |
+| `reference/AppendixC_Software design document.pdf` | **The manual's template.** All eight required figures are defined there |
 
 ## Figure status
 
-Cross-checked against `../03-SRS/SRS.md` section 5.4, which is the handover list. The SRS still lists five main functions: Login, Manage Services, Manage Booking, Manage Inquiries, and Manage Payments. **The November 15 model uses six**, adding Manage Account and Manage Logs and dropping Manage Payments. The SRS revision is pending.
+Cross-checked against `../03-SRS/SRS.md` section 5.4, which is the handover list. The SRS was revised to Owner and Staff on November 16, 2026, and now names six main functions and twelve activity canvases.
 
 | Figure | What it is | State |
 |---|---|---|
 | D2.1 | Detailed use case, four pages: combined plus one per actor | **APPROVED, November 16, 2026.** The approved PNGs sit in `../02-Diagrams`. `../02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` regenerates them as four pages. Six main functions led by Authenticate Access, with a main function including a View first |
-| D2.2 | Swimlane diagram, one per main function, six under the new model | One exists, Manage Booking. It still uses Admin and needs the Customer, Owner, and Staff split. Blocked on the detailed use case |
-| D2.3 | System sequence diagram, one, actor to system | Missing |
+| D2.2 | Swimlane diagram, one per main function, six under the new model | **Two exist, November 17, 2026.** Authenticate Access, Customer and Staff/Owner, generated from the approved R-5.1a and R-5.1b activity canvases. Lanes are the actor, System, and API. The Manage Booking swimlane still uses Admin. Three swimlanes remain |
+| D2.3 | System sequence diagram, one, actor to system | **Started, November 17, 2026.** The Login SSD exists in this folder, drawn from the approved R-5.1a and R-5.1b canvases and UC-01, with the alt, opt, and retry structure of the approved flows. The remaining functions follow when their activity canvases are approved |
 | D2.4.x | Subsystem sequence diagrams | **SE2 only**, per the manual |
 | D3 | E-R diagram, crow's foot, attributes, primary key underlined | Missing |
 | Table 3 | Data dictionary | Started, in SRS section 6.2 |
@@ -58,6 +65,6 @@ The Software Test Plan uses this folder twice. See `../05-STP/README.md`.
 ## Rules
 
 - Keep the `.drawio` source beside every `.png`.
-- One swimlane per main function, six under the new model, with a lane for each actor involved. Use Customer, Owner, and Staff. Admin is retired. The swimlanes are blocked until the detailed use case is approved.
+- One swimlane per main function, six under the new model, with a lane for each actor involved. Use Customer, Owner, and Staff. Admin is retired. The detailed use case is approved, and the Authenticate Access pair exists. The remaining four follow the same pattern.
 - Anonymize the client as **Client A**.
 - Follow the build order in `PROJECT-MEMORY.md` section 12 unless the SRS overrides it.

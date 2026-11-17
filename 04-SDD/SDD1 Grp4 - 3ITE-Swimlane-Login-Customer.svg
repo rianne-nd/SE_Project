@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1850" viewBox="0 0 1300 1850">
+<rect x="0" y="0" width="1300" height="1850" fill="white" />
+<text x="40" y="26" font-size="15" font-weight="bold" fill="#000000">Authenticate Access, Customer (Login)</text>
+<rect x="76" y="40" width="510" height="1760" fill="none" stroke="#000000" stroke-width="1.4" />
+<line x1="76" y1="68" x2="586" y2="68" stroke="#000000" stroke-width="1.2" />
+<text x="331" y="59" font-size="13" font-weight="bold" text-anchor="middle" fill="#000000">Customer</text>
+<rect x="586" y="40" width="470" height="1760" fill="none" stroke="#000000" stroke-width="1.4" />
+<line x1="586" y1="68" x2="1056" y2="68" stroke="#000000" stroke-width="1.2" />
+<text x="821" y="59" font-size="13" font-weight="bold" text-anchor="middle" fill="#000000">System</text>
+<rect x="1056" y="40" width="180" height="1760" fill="none" stroke="#000000" stroke-width="1.4" />
+<line x1="1056" y1="68" x2="1236" y2="68" stroke="#000000" stroke-width="1.2" />
+<text x="1146" y="59" font-size="13" font-weight="bold" text-anchor="middle" fill="#000000">API</text>
+<path d="M 181 118 L 181 150" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 181 192 L 181 206 L 691 206 L 691 220" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 691 262 L 691 278 L 181 278 L 181 292" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 181 356 L 181 388" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="185" y="352" font-size="11" fill="#000000">yes</text>
+<path d="M 256 324 L 276 324 L 276 246 L 296 246" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="260" y="320" font-size="11" fill="#000000">no</text>
+<path d="M 371 267 L 371 297" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 371 339 L 371 369" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 371 411 L 371 441" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 446 462 L 1010 462 L 1010 601 L 1081 601" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 1081 601 L 1010 601 L 1010 673 L 446 673" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 371 694 L 371 710 L 901 710 L 901 724" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 826 756 L 806 756 L 806 683.5 L 446 683.5" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="830" y="752" font-size="11" fill="#000000">no</text>
+<path d="M 901 788 L 901 891" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="905" y="784" font-size="11" fill="#000000">yes</text>
+<path d="M 826 912 L 796 912 L 796 241 L 766 241" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 181 430 L 181 460" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 181 502 L 181 532" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 256 564 L 276 564 L 276 941 L 296 941" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="260" y="560" font-size="11" fill="#000000">yes</text>
+<path d="M 181 596 L 181 628" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="185" y="592" font-size="11" fill="#000000">no</text>
+<path d="M 181 670 L 181 616 L 691 616 L 691 630" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 691 694 L 691 725" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="695" y="690" font-size="11" fill="#000000">no</text>
+<path d="M 691 767 L 691 797" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 691 839 L 691 869" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 616 901 L 592 901 L 592 495.7 L 256 495.7" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="620" y="897" font-size="11" fill="#000000">no</text>
+<path d="M 691 933 L 691 965" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="695" y="929" font-size="11" fill="#000000">yes</text>
+<path d="M 691 1007 L 691 1037" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 691 1079 L 691 1109" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 766 1141 L 800 1141 L 800 1058 L 766 1058" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="770" y="1137" font-size="11" fill="#000000">no</text>
+<path d="M 616 1141 L 600 1141 L 600 499.9 L 256 499.9" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="620" y="1137" font-size="11" fill="#000000">yes</text>
+<path d="M 766 662 L 1030 662 L 1030 1294 L 1081 1294" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="770" y="658" font-size="11" fill="#000000">yes</text>
+<path d="M 1081 1294 L 1044 1294 L 1044 1364 L 256 1364" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 181 1385 L 181 1399 L 691 1399 L 691 1413" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 691 1477 L 691 1508" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="695" y="1473" font-size="11" fill="#000000">no</text>
+<path d="M 616 1529 L 592 1529 L 592 1374.5 L 256 1374.5" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="620" y="1525" font-size="11" fill="#000000">no</text>
+<path d="M 691 1477 L 691 1580" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="695" y="1473" font-size="11" fill="#000000">yes</text>
+<path d="M 691 1622 L 691 1639 L 181 1639 L 181 1653" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 446 941 L 1010 941 L 1010 1078 L 1081 1078" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 1081 1078 L 1010 1078 L 1010 1085 L 446 1085" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 371 1106 L 371 1187 L 901 1187 L 901 1201" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 826 1233 L 806 1233 L 806 1095.5 L 446 1095.5" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="830" y="1229" font-size="11" fill="#000000">no</text>
+<path d="M 901 1265 L 901 1289 L 371 1289 L 371 1303" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="905" y="1261" font-size="11" fill="#000000">yes</text>
+<path d="M 371 1345 L 371 1426 L 901 1426 L 901 1440" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<path d="M 826 1472 L 806 1472 L 806 1334.5 L 446 1334.5" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="830" y="1468" font-size="11" fill="#000000">no</text>
+<path d="M 901 1504 L 901 1607" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<text x="905" y="1500" font-size="11" fill="#000000">yes</text>
+<path d="M 826 1628 L 776 1628 L 776 241 L 766 241" fill="none" stroke="#ff0000" stroke-width="1.3" marker-end="url(#arr)" />
+<circle cx="181" cy="104" r="12" fill="#000000" stroke="#ff0000" stroke-width="1.5" />
+<rect x="106" y="150" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="181" y="175" font-size="11" text-anchor="middle" fill="#000000">Access Website</text>
+<rect x="616" y="220" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="691" y="238" font-size="11" text-anchor="middle" fill="#000000">Display Login</text>
+<text x="691" y="252" font-size="11" text-anchor="middle" fill="#000000">Page</text>
+<path d="M 181 292 L 256 324 L 181 356 L 106 324 L 181 292" fill="none" stroke="#ff0000" stroke-width="1.3" />
+<text x="181" y="321" font-size="11" text-anchor="middle" fill="#000000">Has an Existing</text>
+<text x="181" y="335" font-size="11" text-anchor="middle" fill="#000000">Account?</text>
+<rect x="106" y="388" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="181" y="406" font-size="11" text-anchor="middle" fill="#000000">Enter Email or</text>
+<text x="181" y="420" font-size="11" text-anchor="middle" fill="#000000">Username</text>
+<rect x="106" y="460" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="181" y="485" font-size="11" text-anchor="middle" fill="#000000">Enter Password</text>
+<path d="M 181 532 L 256 564 L 181 596 L 106 564 L 181 532" fill="none" stroke="#ff0000" stroke-width="1.3" />
+<text x="181" y="568" font-size="11" text-anchor="middle" fill="#000000">Forgot Password?</text>
+<rect x="106" y="628" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="181" y="646" font-size="11" text-anchor="middle" fill="#000000">Click Login</text>
+<text x="181" y="660" font-size="11" text-anchor="middle" fill="#000000">Button</text>
+<path d="M 691 630 L 766 662 L 691 694 L 616 662 L 691 630" fill="none" stroke="#ff0000" stroke-width="1.3" />
+<text x="691" y="659" font-size="11" text-anchor="middle" fill="#000000">Valid</text>
+<text x="691" y="673" font-size="11" text-anchor="middle" fill="#000000">Credentials?</text>
+<rect x="616" y="725" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="691" y="743" font-size="11" text-anchor="middle" fill="#000000">Display Error</text>
+<text x="691" y="757" font-size="11" text-anchor="middle" fill="#000000">Message</text>
+<rect x="616" y="797" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="691" y="815" font-size="11" text-anchor="middle" fill="#000000">Increment Failed</text>
+<text x="691" y="829" font-size="11" text-anchor="middle" fill="#000000">Attempt Count</text>
+<path d="M 691 869 L 766 901 L 691 933 L 616 901 L 691 869" fill="none" stroke="#ff0000" stroke-width="1.3" />
+<text x="691" y="898" font-size="11" text-anchor="middle" fill="#000000">Attempt Count &gt;=</text>
+<text x="691" y="912" font-size="11" text-anchor="middle" fill="#000000">3?</text>
+<rect x="616" y="965" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="691" y="983" font-size="11" text-anchor="middle" fill="#000000">Calculate</text>
+<text x="691" y="997" font-size="11" text-anchor="middle" fill="#000000">Cooldown Timer</text>
+<rect x="616" y="1037" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="691" y="1055" font-size="11" text-anchor="middle" fill="#000000">Display Cooldown</text>
+<text x="691" y="1069" font-size="11" text-anchor="middle" fill="#000000">Timer</text>
+<path d="M 691 1109 L 766 1141 L 691 1173 L 616 1141 L 691 1109" fill="none" stroke="#ff0000" stroke-width="1.3" />
+<text x="691" y="1138" font-size="11" text-anchor="middle" fill="#000000">Cooldown Timer</text>
+<text x="691" y="1152" font-size="11" text-anchor="middle" fill="#000000">Finished?</text>
+<rect x="1081" y="1273" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="1156" y="1291" font-size="11" text-anchor="middle" fill="#000000">Send 2FA Code</text>
+<text x="1156" y="1305" font-size="11" text-anchor="middle" fill="#000000">Email</text>
+<rect x="106" y="1343" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="181" y="1368" font-size="11" text-anchor="middle" fill="#000000">Enter 2FA Code</text>
+<path d="M 691 1413 L 766 1445 L 691 1477 L 616 1445 L 691 1413" fill="none" stroke="#ff0000" stroke-width="1.3" />
+<text x="691" y="1442" font-size="11" text-anchor="middle" fill="#000000">2FA Correct and</text>
+<text x="691" y="1456" font-size="11" text-anchor="middle" fill="#000000">Unexpired?</text>
+<rect x="616" y="1508" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="691" y="1526" font-size="11" text-anchor="middle" fill="#000000">Display Error</text>
+<text x="691" y="1540" font-size="11" text-anchor="middle" fill="#000000">Message</text>
+<rect x="616" y="1580" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="691" y="1605" font-size="11" text-anchor="middle" fill="#000000">Display Homepage</text>
+<circle cx="181" cy="1667" r="13" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+<circle cx="181" cy="1667" r="7" fill="#000000" stroke="#000000" stroke-width="1" />
+<rect x="296" y="225" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="371" y="243" font-size="11" text-anchor="middle" fill="#000000">Click Create</text>
+<text x="371" y="257" font-size="11" text-anchor="middle" fill="#000000">Account</text>
+<rect x="296" y="297" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="371" y="315" font-size="11" text-anchor="middle" fill="#000000">Enter User</text>
+<text x="371" y="329" font-size="11" text-anchor="middle" fill="#000000">Details</text>
+<rect x="296" y="369" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="371" y="387" font-size="11" text-anchor="middle" fill="#000000">Enter and</text>
+<text x="371" y="401" font-size="11" text-anchor="middle" fill="#000000">Confirm Password</text>
+<rect x="296" y="441" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="371" y="459" font-size="11" text-anchor="middle" fill="#000000">Submit</text>
+<text x="371" y="473" font-size="11" text-anchor="middle" fill="#000000">Registration</text>
+<rect x="1081" y="580" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="1156" y="591" font-size="11" text-anchor="middle" fill="#000000">Send</text>
+<text x="1156" y="605" font-size="11" text-anchor="middle" fill="#000000">Verification</text>
+<text x="1156" y="619" font-size="11" text-anchor="middle" fill="#000000">Code Email</text>
+<rect x="296" y="652" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="371" y="663" font-size="11" text-anchor="middle" fill="#000000">Enter</text>
+<text x="371" y="677" font-size="11" text-anchor="middle" fill="#000000">Verification</text>
+<text x="371" y="691" font-size="11" text-anchor="middle" fill="#000000">Code</text>
+<path d="M 901 724 L 976 756 L 901 788 L 826 756 L 901 724" fill="none" stroke="#ff0000" stroke-width="1.3" />
+<text x="901" y="753" font-size="11" text-anchor="middle" fill="#000000">Code Correct and</text>
+<text x="901" y="767" font-size="11" text-anchor="middle" fill="#000000">Unexpired?</text>
+<rect x="826" y="891" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="901" y="916" font-size="11" text-anchor="middle" fill="#000000">Save New Account</text>
+<rect x="296" y="920" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="371" y="938" font-size="11" text-anchor="middle" fill="#000000">Enter Registered</text>
+<text x="371" y="952" font-size="11" text-anchor="middle" fill="#000000">Email</text>
+<rect x="1081" y="1057" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="1156" y="1075" font-size="11" text-anchor="middle" fill="#000000">Send Password</text>
+<text x="1156" y="1089" font-size="11" text-anchor="middle" fill="#000000">Reset Code</text>
+<rect x="296" y="1064" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="371" y="1089" font-size="11" text-anchor="middle" fill="#000000">Enter 2FA Code</text>
+<path d="M 901 1201 L 976 1233 L 901 1265 L 826 1233 L 901 1201" fill="none" stroke="#ff0000" stroke-width="1.3" />
+<text x="901" y="1223" font-size="11" text-anchor="middle" fill="#000000">Reset Code</text>
+<text x="901" y="1237" font-size="11" text-anchor="middle" fill="#000000">Correct and</text>
+<text x="901" y="1251" font-size="11" text-anchor="middle" fill="#000000">Unexpired?</text>
+<rect x="296" y="1303" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="371" y="1314" font-size="11" text-anchor="middle" fill="#000000">Enter and</text>
+<text x="371" y="1328" font-size="11" text-anchor="middle" fill="#000000">Confirm New</text>
+<text x="371" y="1342" font-size="11" text-anchor="middle" fill="#000000">Password</text>
+<path d="M 901 1440 L 976 1472 L 901 1504 L 826 1472 L 901 1440" fill="none" stroke="#ff0000" stroke-width="1.3" />
+<text x="901" y="1469" font-size="11" text-anchor="middle" fill="#000000">Does Password</text>
+<text x="901" y="1483" font-size="11" text-anchor="middle" fill="#000000">Match?</text>
+<rect x="826" y="1607" width="150" height="42" rx="10" fill="#ffffc0" stroke="#ff0000" stroke-width="1.3" />
+<text x="901" y="1632" font-size="11" text-anchor="middle" fill="#000000">Update Password</text>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8" fill="none" stroke="#ff0000" /></marker></defs>
+</svg>
