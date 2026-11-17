@@ -89,12 +89,12 @@
 
 ## 4. Hard invariants
 
-1. **Counts are read, not remembered.** As of November 16, 2026 the SRS counts are 45 functional requirements, 30 non-functional requirements, 10 use cases, 17 entities, **6 main functions**, and **11 activity canvases**. Re-read `SRS-MAP.md` before quoting them.
+1. **Counts are read, not remembered.** As of November 16, 2026 the SRS counts are 45 functional requirements, 30 non-functional requirements, 10 use cases, 17 entities, **6 main functions**, and **12 activity canvases**. Re-read `SRS-MAP.md` before quoting them.
 2. **No evidence, no requirement.** Every functional requirement traces to a problem, an assumption, a solution, and an experiment or a direct client statement. Do not invent any part of that chain.
 3. **Three excluded solutions must never become features or test cases:** S5.1, S4.2, and S13.2. Their experiments pivoted.
 4. **S9.5 is deferred, not deleted.** Do not build it or write a test case for it until the assumption is restated positively and a new experiment supports it.
 5. **Actor model, applied November 16, 2026.** `SRS.md` uses **Customer, Owner, and Staff**, and **Admin is retired**. Section 2.2, the permission matrix, the use case flows, and the data dictionary all reflect it. Only the Owner manages the catalog, the staff accounts, and the logs, and only the Owner sees payment records. Do not use Manage Login. The main function is **Authenticate Access** and Login is a subfunction.
-6. **Main functions, six.** **Authenticate Access**, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. **Login is a subfunction of Authenticate Access.** The max-5 note in the weekly notes belongs to Activity Diagrams. **Manage Payments is retired as a function** and FR-PY-01 to FR-PY-05 trace to Manage Booking. **Eleven R-5 canvases** cover the six functions. Do not add a function or a canvas without an explicit decision from the team.
+6. **Main functions, six.** **Authenticate Access**, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. **Login is a subfunction of Authenticate Access.** The max-5 note in the weekly notes belongs to Activity Diagrams. **Manage Payments is retired as a function** and FR-PY-01 to FR-PY-05 trace to Manage Booking. **Twelve R-5 canvases** cover the six functions. R-5.1 is drawn as two per-actor canvases, R-5.1a and R-5.1b, by the team decision of November 17, 2026. The approved PNG titles say Manage Login, which is the retired term, and map to these canvas IDs. Do not add a function or a canvas without an explicit decision from the team.
 7. **R-5 notation.** Bars are only for work that runs at the same time. Alternative choices use diamonds with one guard per branch. Do not add swimlanes.
 8. **Client A in every deliverable.** Never restore the real business name or personal names.
 9. **House punctuation.** Do not use em dashes, en dashes, or semicolons in deliverable prose. Use a period or a comma.
@@ -254,7 +254,7 @@ Use this order:
 
 1. Purpose and scope, section 1.
 2. Users and permissions, section 2.
-3. Main functions and the eleven canvases, section 5.
+3. Main functions and the twelve canvases, section 5.
 4. Requirement counts and priorities, section 3.10.
 5. Evidence and exclusions, section 7.
 6. Open decisions, section 9.

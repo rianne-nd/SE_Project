@@ -40,11 +40,11 @@ Edit `SRS.md`, then run `python 03-SRS/tools/build_srs_index.py`.
 | [2. Overall Description](SRS.md#2-overall-description) | 94-185 | Business, users, permission matrix, environment, constraints, assumptions |
 | [3. Functional Requirements](SRS.md#3-functional-requirements) | 186-304 | 45 FR in eight module groups, each with priority and source |
 | [4. Non-Functional Requirements](SRS.md#4-non-functional-requirements) | 305-375 | 30 NFR in seven quality groups, each with a stated reason |
-| [5. System Models](SRS.md#5-system-models) | 376-635 | Use case diagram, five functions, ten UC descriptions, ten activity canvases |
-| [6. Data Requirements](SRS.md#6-data-requirements) | 636-775 | 17 entities, first-cut data dictionary, data rules |
-| [7. Traceability](SRS.md#7-traceability) | 776-860 | Problem to requirement, exclusions, pending experiments, requirement to UC |
-| [8. Requirements Validation](SRS.md#8-requirements-validation) | 861-904 | Lesson checklist, known conflicts, test method per requirement class |
-| [9. Open decisions for the team](SRS.md#9-open-decisions-for-the-team) | 905-919 | 7 decisions that block requirements or test cases |
+| [5. System Models](SRS.md#5-system-models) | 376-637 | Use case diagram, six functions, ten UC descriptions, twelve activity canvases |
+| [6. Data Requirements](SRS.md#6-data-requirements) | 638-777 | 17 entities, first-cut data dictionary, data rules |
+| [7. Traceability](SRS.md#7-traceability) | 778-862 | Problem to requirement, exclusions, pending experiments, requirement to UC |
+| [8. Requirements Validation](SRS.md#8-requirements-validation) | 863-907 | Lesson checklist, known conflicts, test method per requirement class |
+| [9. Open decisions for the team](SRS.md#9-open-decisions-for-the-team) | 908-922 | 7 decisions that block requirements or test cases |
 
 ### Subsections
 
@@ -80,34 +80,33 @@ Edit `SRS.md`, then run `python 03-SRS/tools/build_srs_index.py`.
 | [5.1 Use case diagram](SRS.md#51-use-case-diagram) | 380-401 | Course rules for Figure R-3 and the existing diagram |
 | [Diagram, in text](SRS.md#diagram-in-text) | 423-452 | ASCII actor to function map for Figure R-3 |
 | [What belongs in the SDD instead](SRS.md#what-belongs-in-the-sdd-instead) | 453-460 | Models the SRS leaves to the SDD |
-| [5.2 Use case descriptions](SRS.md#52-use-case-descriptions) | 461-584 | Ten UC tables with actor, goal, flow, extensions, postconditions |
-| [5.3 Activity diagrams](SRS.md#53-activity-diagrams) | 585-607 | Ten canvases for five functions and the status of each |
-| [Branches inside the five functions that must not be dropped](SRS.md#branches-inside-the-five-functions-that-must-not-be-dropped) | 608-618 | Branches that must survive the ten canvases |
-| [5.4 Model gaps carried forward to the SDD](SRS.md#54-model-gaps-carried-forward-to-the-sdd) | 619-635 | What the SRS does not model and the SDD must |
-| [6.1 Entities](SRS.md#61-entities) | 638-659 | 17 entities and their purpose |
-| [6.2 Data dictionary, first cut](SRS.md#62-data-dictionary-first-cut) | 660-759 | Attributes, types, descriptions |
-| [6.3 Data rules](SRS.md#63-data-rules) | 760-775 | Integrity and retention rules |
-| [7.1 Problem to requirement](SRS.md#71-problem-to-requirement) | 778-820 | P to A to S to experiment to result to FR |
-| [7.2 What was excluded, and why](SRS.md#72-what-was-excluded-and-why) | 821-833 | Four pivots, including the deferred S9.5 |
-| [7.3 Pending experiments and what they affect](SRS.md#73-pending-experiments-and-what-they-affect) | 834-843 | Experiments 5, 6, and 7 |
-| [7.4 Requirement to use case](SRS.md#74-requirement-to-use-case) | 844-860 | UC to FR mapping |
-| [8.1 Known conflicts to resolve](SRS.md#81-known-conflicts-to-resolve) | 878-888 | Five contradictions to settle |
-| [8.2 Test method per requirement](SRS.md#82-test-method-per-requirement) | 889-904 | Acceptance approach by requirement class |
+| [5.2 Use case descriptions](SRS.md#52-use-case-descriptions) | 461-586 | Ten UC tables with actor, goal, flow, extensions, postconditions |
+| [5.3 Activity diagrams](SRS.md#53-activity-diagrams) | 587-609 | Ten canvases for five functions and the status of each |
+| [5.4 Model gaps carried forward to the SDD](SRS.md#54-model-gaps-carried-forward-to-the-sdd) | 621-637 | What the SRS does not model and the SDD must |
+| [6.1 Entities](SRS.md#61-entities) | 640-661 | 17 entities and their purpose |
+| [6.2 Data dictionary, first cut](SRS.md#62-data-dictionary-first-cut) | 662-761 | Attributes, types, descriptions |
+| [6.3 Data rules](SRS.md#63-data-rules) | 762-777 | Integrity and retention rules |
+| [7.1 Problem to requirement](SRS.md#71-problem-to-requirement) | 780-822 | P to A to S to experiment to result to FR |
+| [7.2 What was excluded, and why](SRS.md#72-what-was-excluded-and-why) | 823-835 | Four pivots, including the deferred S9.5 |
+| [7.3 Pending experiments and what they affect](SRS.md#73-pending-experiments-and-what-they-affect) | 836-845 | Experiments 5, 6, and 7 |
+| [7.4 Requirement to use case](SRS.md#74-requirement-to-use-case) | 846-862 | UC to FR mapping |
+| [8.1 Known conflicts to resolve](SRS.md#81-known-conflicts-to-resolve) | 880-891 | Five contradictions to settle |
+| [8.2 Test method per requirement](SRS.md#82-test-method-per-requirement) | 892-907 | Acceptance approach by requirement class |
 
 ## 4. Use case index
 
 | UC | Title | Actor | Goal | Requirements | Canvas | Lines |
 |---|---|---|---|---|---|---|
-| [UC-01](SRS.md#uc-01-login-and-access) | Login and access | Customer, Owner, Staff | Get into the system with the correct permissions | FR-AC-01, FR-AC-02, FR-AC-03, FR-AC-04 | R-5.1 | 465-476 |
-| [UC-02](SRS.md#uc-02-browse-the-service-catalog-and-check-availability) | Browse the service catalog and check availability | Customer, Owner, Staff | Find a service and know whether it is available | FR-SC-01, FR-SC-02, FR-SC-04, FR-SC-06, FR-IQ-04 | R-5.2a | 477-488 |
-| [UC-03](SRS.md#uc-03-create-a-booking-request) | Create a booking request | Customer, Owner, Staff | Submit a complete booking request | FR-BK-01, FR-BK-02, FR-BK-05, FR-SC-03, FR-SC-07, FR-UP-06, FR-UP-07, FR-UP-08 | R-5.3a | 489-500 |
-| [UC-04](SRS.md#uc-04-review-and-approve-a-booking) | Review and approve a booking | Owner and Staff | Confirm that a booking can proceed | FR-BK-06, FR-BK-07, FR-UP-09, FR-DB-01, FR-DB-02 | R-5.3b | 501-512 |
-| [UC-05](SRS.md#uc-05-submit-and-verify-proof-of-payment) | Submit and verify proof of payment | Customer, Owner, Staff | Record that payment was made, without the system processing money | FR-PY-01, FR-PY-02, FR-PY-03, FR-PY-04, FR-PY-05 | R-5.3a, R-5.3b | 513-524 |
-| [UC-06](SRS.md#uc-06-record-and-update-booking-details) | Record and update booking details | Owner and Staff | Keep the booking record correct after a change | FR-BK-03, FR-BK-04, FR-BK-05, FR-BK-08, FR-BK-09 | R-5.3b | 525-536 |
-| [UC-07](SRS.md#uc-07-handle-a-schedule-change) | Handle a schedule change | Owner and Staff | Move one or many bookings to a new date and tell everyone affected | FR-UP-01, FR-UP-02, FR-UP-05 | R-5.3c | 537-548 |
-| [UC-08](SRS.md#uc-08-handle-a-mass-cancellation-or-advisory) | Handle a mass cancellation or advisory | Owner and Staff | Deal with one Coast Guard advisory affecting many bookings | FR-CX-01, FR-CX-02, FR-CX-03, FR-CX-04, FR-UP-03, FR-UP-04, FR-DB-03 | R-5.3c | 549-560 |
-| [UC-09](SRS.md#uc-09-send-an-inquiry-and-get-an-acknowledgment) | Send an inquiry and get an acknowledgment | Customer | Get a fast answer that the message arrived, and help themselves if possible | FR-IQ-01, FR-IQ-02, FR-IQ-03 | R-5.4a, R-5.4b | 561-572 |
-| [UC-10](SRS.md#uc-10-manage-services-and-slots) | Manage services and slots | Owner and Staff | Keep the catalog and availability correct | FR-SC-05, FR-SC-06 | R-5.2b | 573-584 |
+| [UC-01](SRS.md#uc-01-login-and-access) | Login and access | Customer, Owner, Staff | Get into the system with the correct permissions | FR-AC-01, FR-AC-02, FR-AC-03, FR-AC-04 | R-5.1a, R-5.1b | 465-478 |
+| [UC-02](SRS.md#uc-02-browse-the-service-catalog-and-check-availability) | Browse the service catalog and check availability | Customer, Owner, Staff | Find a service and know whether it is available | FR-SC-01, FR-SC-02, FR-SC-04, FR-SC-06, FR-IQ-04 | R-5.2a | 479-490 |
+| [UC-03](SRS.md#uc-03-create-a-booking-request) | Create a booking request | Customer, Owner, Staff | Submit a complete booking request | FR-BK-01, FR-BK-02, FR-BK-05, FR-SC-03, FR-SC-07, FR-UP-06, FR-UP-07, FR-UP-08 | R-5.3a | 491-502 |
+| [UC-04](SRS.md#uc-04-review-and-approve-a-booking) | Review and approve a booking | Owner and Staff | Confirm that a booking can proceed | FR-BK-06, FR-BK-07, FR-UP-09, FR-DB-01, FR-DB-02 | R-5.3b | 503-514 |
+| [UC-05](SRS.md#uc-05-submit-and-verify-proof-of-payment) | Submit and verify proof of payment | Customer, Owner, Staff | Record that payment was made, without the system processing money | FR-PY-01, FR-PY-02, FR-PY-03, FR-PY-04, FR-PY-05 | R-5.3a, R-5.3b | 515-526 |
+| [UC-06](SRS.md#uc-06-record-and-update-booking-details) | Record and update booking details | Owner and Staff | Keep the booking record correct after a change | FR-BK-03, FR-BK-04, FR-BK-05, FR-BK-08, FR-BK-09 | R-5.3b | 527-538 |
+| [UC-07](SRS.md#uc-07-handle-a-schedule-change) | Handle a schedule change | Owner and Staff | Move one or many bookings to a new date and tell everyone affected | FR-UP-01, FR-UP-02, FR-UP-05 | R-5.3c | 539-550 |
+| [UC-08](SRS.md#uc-08-handle-a-mass-cancellation-or-advisory) | Handle a mass cancellation or advisory | Owner and Staff | Deal with one Coast Guard advisory affecting many bookings | FR-CX-01, FR-CX-02, FR-CX-03, FR-CX-04, FR-UP-03, FR-UP-04, FR-DB-03 | R-5.3c | 551-562 |
+| [UC-09](SRS.md#uc-09-send-an-inquiry-and-get-an-acknowledgment) | Send an inquiry and get an acknowledgment | Customer | Get a fast answer that the message arrived, and help themselves if possible | FR-IQ-01, FR-IQ-02, FR-IQ-03 | R-5.4a, R-5.4b | 563-574 |
+| [UC-10](SRS.md#uc-10-manage-services-and-slots) | Manage services and slots | Owner and Staff | Keep the catalog and availability correct | FR-SC-05, FR-SC-06 | R-5.2b | 575-586 |
 
 ## 5. Entity index
 

@@ -118,7 +118,7 @@ These files read the SRS. They are not sources for it.
 
 | Source | What it takes from the SRS |
 |---|---|
-| [`AppendixC_Software design document.pdf`](../04-SDD/AppendixC_Software%20design%20document.pdf) | The required SDD figures D2.1 to D5.2. SRS section 5.4 lists the gaps the SDD must fill |
+| [`AppendixC_Software design document.pdf`](../04-SDD/reference/AppendixC_Software%20design%20document.pdf) | The required SDD figures D2.1 to D5.2. SRS section 5.4 lists the gaps the SDD must fill |
 | [`04-SDD/README.md`](../04-SDD/README.md) | Figure status and handover from SRS section 5.4 |
 | [`05-STP/README.md`](../05-STP/README.md) | Test items, use cases, traceability seed, excluded solutions, and open decisions |
 | [`SRS-MAP.md`](SRS-MAP.md), [`REQUIREMENTS-INDEX.md`](REQUIREMENTS-INDEX.md), [`TRACEABILITY-MAP.md`](TRACEABILITY-MAP.md), [`GLOSSARY.md`](GLOSSARY.md) | Generated views of `SRS.md`. Rebuild them after any SRS change |

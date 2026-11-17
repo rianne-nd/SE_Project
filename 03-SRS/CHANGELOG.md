@@ -6,6 +6,15 @@
 
 ---
 
+## 2026-11-17, twelfth entry. Manage Login redrawn and approved as R-5.1a and R-5.1b
+
+- **The generated R-5.1 canvas is retired.** The group drew and approved two per-actor canvases, R-5.1a Authenticate Access, Customer, and R-5.1b Authenticate Access, Owner and Staff. The canvas set is twelve. The old generated files moved to `../02-Diagrams/archive/`.
+- **UC-01 updated.** The main flow now carries the 2FA code step. Extensions record the failed-attempt increment, the three-attempt cooldown, and the resend requirement as 1d. A note records that the 2FA code and the cooldown are team additions with no numbered FR yet.
+- **`R5-Steps-For-Aurora.md` section 4 rewritten** as the written flow record for both canvases, with Mermaid, pre and post conditions, and the trace to FR-AC-01 to FR-AC-04 and UC-01.
+- **Generators updated.** `CANVAS_TRACE`, the canvas status map, the UC canvas map, the diagram ID list, and the document canvas table all name R-5.1a and R-5.1b. `build_srs_document.py` embeds the two approved PNGs at the head of Figure R-5.
+- **Regenerated and validated.** The four index files, `SRS-Document.md`, the DOCX, and the PDF. Counts unchanged: FR 45, NFR 30, UC 10, entities 17.
+
+---
 ## 2026-11-16, eleventh entry. The SRS revised to Owner and Staff, and R-5 rebuilt
 
 - **Admin retired.** `SRS.md` section 2.2, the permission matrix, the use case flows, and the data dictionary now use **Owner** and **Staff**. The migration is `tools/revision_owner_staff.py`.

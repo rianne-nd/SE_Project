@@ -28,7 +28,7 @@
 
 ---
 
-## 2. The six main functions and the eleven canvases
+## 2. The six main functions and the twelve canvases
 
 Everything below follows the model approved on November 16, 2026. Login and account
 creation are combined under **Authenticate Access**, so six functions fit the same
@@ -47,14 +47,15 @@ allowance as five. **Owner** and **Staff** are separate actors, and **Admin** is
 Manage Booking, where the customer uploads proof and the staff member verifies it. The
 FR-PY requirements stay numbered and now trace to Manage Booking.
 
-**Eleven canvases.** The class rule is one activity diagram per main function. Six
+**Twelve canvases.** The class rule is one activity diagram per main function. Six
 functions need at least six. Four of them have a customer side and a back-office side
 that share almost no steps, and Manage Booking has one more for the batch and advisory
-flow, so the set is eleven.
+flow. Authenticate Access is drawn as two per-actor canvases, so the set is twelve.
 
 | Canvas | Function | Side |
 |---|---|---|
-| R-5.1 | Authenticate Access | All three accounts |
+| R-5.1a | Authenticate Access | Customer |
+| R-5.1b | Authenticate Access | Owner and Staff |
 | R-5.2a | Manage Services | Customer |
 | R-5.2b | Manage Services | Owner and Staff |
 | R-5.3a | Manage Booking | Customer |
@@ -69,6 +70,12 @@ flow, so the set is eleven.
 **What changed from the earlier set.** The old R-5.1 Login is now Authenticate Access.
 The old R-5.5a and R-5.5b Manage Payments canvases are retired, and their content moved
 into R-5.3b. Manage Account and Manage Logs take their place.
+
+**What changed on November 17, 2026.** The group redrew Authenticate Access as two
+per-actor canvases, R-5.1a and R-5.1b, approved in the drawing session. Login now sends
+a 2FA code at every login, and three failed attempts start a cooldown timer. The old
+email-verification branch is replaced by the 2FA step. The generated R-5.1 canvas and
+its files moved to `../02-Diagrams/archive/`.
 
 ---
 
@@ -98,54 +105,149 @@ into R-5.3b. Manage Account and Manage Logs take their place.
 
 ## 4. Authenticate Access
 
-### R-5.1 Authenticate Access | All Accounts
+### R-5.1a Authenticate Access | Customer
 
-**Title:** Authenticate Access | All Accounts
-**Precondition:** The user has the system open and does not have a session.
-**Postcondition:** An authenticated session with the dashboard for the role, or a new account, or a new password. Failed attempts are logged.
+**Title:** Authenticate Access | Customer (Login)
+**Precondition:** For login, the customer already has a registered account. For create an account, the customer has a valid email.
+**Postcondition:** The customer can access the homepage and can create a booking request. Creating an account and recovering a password return to the login page.
+
+**Source.** Drawn by the group and approved on November 17, 2026. The drawing is
+`../02-Diagrams/svg/Activity Diagram-Manage Login for Customer.drawio.png`. This section
+is the written flow record for it.
+
+**What the group added, recorded so the model and the diagram agree.** Login now sends a
+2FA code at every successful credential check, and three failed attempts start a cooldown
+timer before another try. Neither step has a numbered FR yet, the same situation as
+Manage Logs. The 2FA code is the one-time passcode that FR-AC-02 and NFR-SEC-04 already
+describe. UC-01 in `SRS.md` records both additions.
+
+**Trace.** FR-AC-01, FR-AC-02, FR-AC-03, FR-AC-04, and UC-01.
 
 ```mermaid
 flowchart TD
-    S([Start]) --> A{What does the user want to do?}
-    A -->|log in| B[Enter email address or username]
-    A -->|create an account| CA[Enter name, email, and mobile number]
-    A -->|recover a password| FP[Enter the registered email]
-    B --> C[Enter password]
-    C --> D{Are the credentials valid?}
-    D -->|no| E[Display Invalid credentials]
-    E --> F[Log the failed attempt]
-    F --> G{Recover the password?}
-    G -->|yes| FP
-    G -->|no| B
-    D -->|yes| VE{Is the email address verified?}
-    VE -->|no| OTP[Send a one-time passcode by email]
-    OTP --> OTPE[Enter the one-time passcode]
-    OTPE --> OTPC{Correct and unexpired?}
-    OTPC -->|no| OTP
-    OTPC -->|yes| DASH[Load the dashboard for the role]
-    VE -->|yes| DASH
-    CA --> OTPCA[Send a one-time passcode by email]
-    OTPCA --> CAE[Enter the one-time passcode]
-    CAE --> CAC{Correct and unexpired?}
-    CAC -->|no| OTPCA
-    CAC -->|yes| CAS[Set a password]
-    CAS --> CAR{Meets the password rules?}
-    CAR -->|no| CARF[Display the rule that failed]
-    CARF --> CAS
-    CAR -->|yes| CSAVE[Save the password as a salted hash and create the account]
-    CSAVE --> DASH
-    FP --> OTPF[Send a one-time passcode by email]
-    OTPF --> FPEN[Enter the one-time passcode]
-    FPEN --> FPC{Correct and unexpired?}
-    FPC -->|no| OTPF
-    FPC -->|yes| NP[Enter and confirm a new password]
-    NP --> NPR{Meets the password rules?}
-    NPR -->|no| NPRF[Display the rule that failed]
-    NPRF --> NP
-    NPR -->|yes| NPSAVE[Save the password as a salted hash]
-    NPSAVE --> DASH
-    DASH --> End([End])
+    S([Start]) --> W[Access the website]
+    W --> LP[Display the login page]
+    LP --> EX{Has an existing account?}
+    EX -->|no| R1[Click create account]
+    R1 --> R2[Enter the user details]
+    R2 --> R3[Register the email]
+    R3 --> R4[Enter a password]
+    R4 --> R5[Confirm the password]
+    R5 --> RM{Do the passwords match?}
+    RM -->|no| RE[Display an error message]
+    RE --> R5
+    RM -->|yes| R6[Submit the registration]
+    R6 --> R7[Send the email verification code]
+    R7 --> R8[Enter the verification code]
+    R8 --> RC{Correct and unexpired?}
+    RC -->|no| RF[Display an error message]
+    RF --> R8
+    RC -->|yes| R9[Save the new account]
+    R9 --> R10[Redirect to the login page]
+    R10 --> LP
+    EX -->|yes| B1[Enter the email or username]
+    B1 --> B2[Enter the password]
+    B2 --> FQ{Forgot the password?}
+    FQ -->|yes| C1[Click forgot password]
+    C1 --> C2[Enter the registered email]
+    C2 --> C3[Send the password reset code to the registered email]
+    C3 --> C4[Enter the 2FA code]
+    C4 --> CC{Correct and unexpired?}
+    CC -->|no| CD[Display an error message]
+    CD --> C4
+    CC -->|yes| C5[Enter the new password]
+    C5 --> C6[Confirm the new password]
+    C6 --> CM{Does the password match?}
+    CM -->|no| CE[Display an error message]
+    CE --> C6
+    CM -->|yes| C7[Update the password]
+    C7 --> C8[Redirect to the login page]
+    C8 --> LP
+    FQ -->|no| L1[Click the login button]
+    L1 --> L2{Are the credentials valid?}
+    L2 -->|no| L3[Display an error message]
+    L3 --> L4[Increment the failed attempt count]
+    L4 --> L5{Is the attempt count at 3 or more?}
+    L5 -->|no| B2
+    L5 -->|yes| L6[Calculate the cooldown timer]
+    L6 --> L7[Display the cooldown timer]
+    L7 --> L8{Has the cooldown timer finished?}
+    L8 -->|no| L7
+    L8 -->|yes| B2
+    L2 -->|yes| L9[Send the 2FA code to the email]
+    L9 --> L10[Enter the 2FA code]
+    L10 --> L11{Correct and unexpired?}
+    L11 -->|no| L12[Display an error message]
+    L12 --> L10
+    L11 -->|yes| L13[Display the homepage]
+    L13 --> E([End])
+    L7 --> L8{Has the cooldown timer finished?}
+    L8 -->|no| L7
+    L8 -->|yes| B2
+    L2 -->|yes| L9[Send the 2FA code to the email]
+    L9 --> L10[Enter the 2FA code]
+    L10 --> L11{Correct and unexpired?}
+    L11 -->|no| L12[Display an error message]
+    L12 --> L10
+    L11 -->|yes| L13[Display the homepage]
+    L13 --> E([End])
 ```
+
+### R-5.1b Authenticate Access | Owner and Staff
+
+**Title:** Authenticate Access | Owner and Staff (Login)
+**Precondition:** The Owner or a staff member is accessing the website with an account that already exists in the system.
+**Postcondition:** The Owner or the staff member can access their respective dashboards.
+
+**Source.** Drawn by the group and approved on November 17, 2026. The drawing is
+`../02-Diagrams/svg/Activity Diagram-Manage Login for Staff_Owner.drawio.png`. The
+recovery flow is the same as the customer canvas. There is no registration branch,
+because the Owner registers staff accounts under Manage Account.
+
+**Trace.** FR-AC-01, FR-AC-02, FR-AC-03, FR-AC-04, and UC-01.
+
+```mermaid
+flowchart TD
+    S([Start]) --> W[Access the website]
+    W --> LP[Display the login page]
+    LP --> B1[Enter the email or username]
+    B1 --> B2[Enter the password]
+    B2 --> FQ{Forgot the password?}
+    FQ -->|yes| C1[Click forgot password]
+    C1 --> C2[Enter the registered email]
+    C2 --> C3[Send the password reset code to the registered email]
+    C3 --> C4[Enter the 2FA code]
+    C4 --> CC{Correct and unexpired?}
+    CC -->|no| CD[Display an error message]
+    CD --> C4
+    CC -->|yes| C5[Enter the new password]
+    C5 --> C6[Confirm the new password]
+    C6 --> CM{Does the password match?}
+    CM -->|no| CE[Display an error message]
+    CE --> C6
+    CM -->|yes| C7[Update the password]
+    C7 --> C8[Redirect to the login page]
+    C8 --> LP
+    FQ -->|no| L1[Click the login button]
+    L1 --> L2{Are the credentials valid?}
+    L2 -->|no| L3[Display an error message]
+    L3 --> L4[Increment the failed attempt count]
+    L4 --> L5{Is the attempt count at 3 or more?}
+    L5 -->|no| B2
+    L5 -->|yes| L6[Calculate the cooldown timer]
+    L6 --> L7[Display the cooldown timer]
+    L7 --> L8{Has the cooldown timer finished?}
+    L8 -->|no| L7
+    L8 -->|yes| B2
+    L2 -->|yes| L9[Send the 2FA code to the email]
+    L9 --> L10[Enter the 2FA code]
+    L10 --> L11{Correct and unexpired?}
+    L11 -->|no| L12[Display an error message]
+    L12 --> L10
+    L11 -->|yes| L13[Display the homepage]
+    L13 --> E([End])
+```
+
 
 ---
 
@@ -498,7 +600,7 @@ server, not by hiding the menu entry.
 | # | Decision | What it changes |
 |---|---|---|
 | 1 | The ten-canvas presentation, one figure with two sides | Whether the pairs are captioned as sub-figures or as separate figures |
-| 2 | The notification channel, email, Messenger, or both | Every email action in R-5.1, R-5.3a, R-5.3b, R-5.3c, R-5.4a, and R-5.5a |
+| 2 | The notification channel, email, Messenger, or both | Every email action in R-5.1a, R-5.1b, R-5.3a, R-5.3b, R-5.3c, R-5.4a, and R-5.5a |
 | 3 | S4.1, the red-dot indicator or the structured-field entry | R-5.3b shows only "the updated indicator", which fits either answer |
 | 4 | Whether S9.5 is built | The advisory branch uses FR-UP-01 and FR-UP-02, so it works without S9.5. If S9.5 returns, add its preset replies to the notification step |
 | 5 | Experiments 5, 6, and 7 | If Experiment 5 fails, drop the search step in R-5.3b. If 6 fails, drop the upload branch in R-5.5a. If 7 fails, drop the guided booking in R-5.3a |

@@ -1,4 +1,4 @@
-> **Read a diagram without draw.io:** open [`MERMAID-DIAGRAMS.md`](MERMAID-DIAGRAMS.md). All eleven diagrams in one file, as Mermaid. Renders in Obsidian.
+> **Read a diagram without draw.io:** open [`MERMAID-DIAGRAMS.md`](MERMAID-DIAGRAMS.md). All twelve diagrams in one file, as Mermaid. Renders in Obsidian.
 
 # 02-Diagrams
 
@@ -11,7 +11,7 @@ Working area for the diagram deliverables. Everything here is a visual model of 
 | Fishbone diagram | Final version is `Fishbone-Final.md`, with the branch crops |
 | Context diagram | System boundary, external entities |
 | Use case diagram | Actors and their goals at the system level. Six main functions under the November 16 model, led by Authenticate Access. Login is a subfunction, not a main function. The max-5 note in the weekly notes belongs to Activity Diagrams, and that justification is recorded |
-| Activity diagrams | **One per main function** for the SRS, so five functions. The current plan draws ten canvases, because four functions have a customer side and a staff side, plus one batch and advisory canvas for Manage Booking |
+| Activity diagrams | **One per main function** for the SRS, so six functions. The plan draws twelve canvases, because four functions have a customer side and a staff side, Manage Booking has a batch and advisory canvas, Manage Logs is a single canvas, and Authenticate Access is drawn as two per-actor canvases, R-5.1a and R-5.1b |
 | ERD or class diagram | Entities and relationships. These live in `04-SDD` |
 | Data flow diagram | If the SRS calls for one |
 
@@ -31,7 +31,7 @@ The diagrams depend on one another, so the order is enforced.
 | R-1 | Fishbone diagram | Done. The image still needs the real business name removed |
 | R-2 | Validation Board | Done in `../Validation-Board/`. Use the final left side and the rendered right side |
 | R-3 | Main use case diagram | Generated as `drawio/R-3-UseCaseDiagram.drawio`, which is now stale, five functions with Customer and Admin. **The revised diagram is `Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png`**, three actors and six main functions. R-3 itself is not regenerated yet |
-| R-5 | Activity diagrams, five functions and ten canvases | **Login and Booking customer side exist.** Both need small additions. The other eight are blueprinted in `../03-SRS/R5-Steps-For-Aurora.md` and still to draw |
+| R-5 | Activity diagrams, six functions and twelve canvases | **The Authenticate Access pair is drawn and approved, November 17, 2026.** R-5.1a Customer and R-5.1b Owner and Staff, drawn by the group. Booking customer side exists. The rest are blueprinted in `../03-SRS/R5-Steps-For-Aurora.md` and still to draw |
 
 **One note on the blueprints.** `Blueprint-SRS-Diagrams.md` now holds the **use case diagram for Figure R-3**, the drawing convention, and the map of the ten activity canvases. For the activity flows themselves, use `../03-SRS/R5-Steps-For-Aurora.md`. It is the reviewed version, and it carries every pre and post condition, Mermaid source, and requirement trace.
 
@@ -62,12 +62,16 @@ The diagrams depend on one another, so the order is enforced.
 | `Grp4_UseCase_[Example] DetailedUseCaseDiagram.drawio.xml` | Class reference. The example drawio source, used for the shape styles |
 | `Blueprint-SRS-Diagrams.md` | Blueprint for Figure R-3, the use case diagram, with the drawing convention and the canvas map. For the activity flows, use `../03-SRS/R5-Steps-For-Aurora.md` |
 | `Blueprint-SDD-Diagrams.md` | Blueprint for the SDD diagrams, six swimlanes and the detailed use case, revised to the November 16 model with Authenticate Access and four pages |
+| `svg/Activity Diagram-Manage Login for Customer.drawio.png` | **The approved R-5.1a canvas, November 17, 2026.** Canonical copy: `svg/R-5.1a-AuthenticateAccess-Customer.png` |
+| `svg/Activity Diagram-Manage Login for Staff_Owner.drawio.png` | **The approved R-5.1b canvas, November 17, 2026.** Canonical copy: `svg/R-5.1b-AuthenticateAccess-OwnerStaff.png` |
+| `Grp4_UseCase-Notes _ Swimlane.drawio.png` and `Grp4_UseCase-Notes_Swimlane.drawio.xml` | Class reference for the swimlane style. The two generated swimlanes follow its lane structure |
+| `archive/` | The retired generated R-5.1 canvas and its drawio, svg, png, and Mermaid files |
 
 ## Generated diagram files
 
 | Folder | Contents |
 |---|---|
-| `drawio/` | Editable `.drawio` source for Figure R-3, the ten R-5 canvases, and the four-page D2.1. Open in draw.io, adjust, then export a PNG |
+| `drawio/` | Editable `.drawio` source for Figure R-3, the remaining R-5 canvases, with the retired generated R-5.1 source in `archive/`, and the four-page D2.1. Open in draw.io, adjust, then export a PNG |
 | `svg/` | An SVG preview of each of the same diagrams. Open in a browser or embed in a document |
 | `tools/` | The generators. `build_r5.py` reads the Mermaid in `03-SRS/R5-Steps-For-Aurora.md`, `build_r3.py` builds the use case diagram, `build_d21.py` builds the four-page detailed use case diagram, `build_diagrams.py` holds the drawing code |
 

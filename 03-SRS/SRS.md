@@ -83,7 +83,7 @@ Client A is a booking intermediary. Guests reach the business through Facebook, 
 | `../Validation-Board/Experiment_Travel Booking Inquiry Experience Survey_Response.md` | Seven customer survey responses |
 | `../02-Diagrams/Fishbone-Final.md` | The finalized cause and effect analysis |
 | `../00-Lessons/SRS-Lessons/` | The requirements, use case, and activity diagram lessons |
-| `../04-SDD/AppendixC_Software design document.pdf` | The SDD structure this document feeds |
+| `../04-SDD/reference/AppendixC_Software design document.pdf` | The SDD structure this document feeds |
 
 ### 1.5 Document overview
 
@@ -470,9 +470,11 @@ The lesson says a use case answers who the actor is, what their goal is, what mu
 | **Goal** | Get into the system with the correct permissions |
 | **Preconditions** | The user has an account. The user is on the login page |
 | **Trigger** | The user opens the system, or a session expires |
-| **Main flow** | 1. User enters email or username and password. 2. System validates the credentials. 3. System loads the dashboard for that user's role. 4. Postcondition, the user can access the permitted functions |
-| **Extensions** | 1a. Credentials invalid, system shows an error and offers password recovery. 1b. User chooses recovery, enters email, receives a one-time passcode, enters it, sets a new password, then returns to step 1. 1c. Passcode wrong or expired, system shows an error and allows a resend |
+| **Main flow** | 1. User enters email or username and password. 2. System validates the credentials. 3. System sends a 2FA code to the user's email. 4. User enters the 2FA code. 5. System verifies the code and loads the dashboard for that user's role. 6. Postcondition, the user can access the permitted functions |
+| **Extensions** | 1a. Credentials invalid, system shows an error, increments the failed attempt count, and offers password recovery. 1b. After three failed attempts, a cooldown timer locks further attempts until it finishes. 1c. User chooses recovery, enters email, receives a one-time passcode, enters it, sets a new password, then returns to step 1. 1d. Passcode wrong or expired, system shows an error and allows a resend |
 | **Postconditions** | An authenticated session with a role. Failed attempts are logged |
+
+**Group additions recorded here, November 17, 2026.** The approved login activity diagrams, R-5.1a and R-5.1b, add a 2FA code at every login and a cooldown after three failed attempts. The team approved both, and neither has a numbered FR yet, the same situation as Manage Logs. The 2FA code is the one-time passcode that FR-AC-02 and NFR-SEC-04 already describe. Extension 1d still requires a resend offer after a wrong or expired passcode, which the drawings do not show yet, so the drawings need that branch on the next re-export.
 
 #### UC-02 Browse the service catalog and check availability
 
@@ -588,11 +590,11 @@ The lesson says a use case answers who the actor is, what their goal is, what mu
 
 **One restriction that catches people out.** In UML two processes may **not** meet at a single point. In a plain flowchart they can. If two flows converge, use a fork and a join bar, not a crossing arrow.
 
-**So this project needs six activity diagrams**, one for each main function in section 5.1. The current plan draws **eleven canvases**, because four functions have a customer side and a back-office side, Manage Booking has one more for the batch and advisory flow, and Manage Logs is a single canvas. The blueprint is `R5-Steps-For-Aurora.md`, and the generated set is in `../02-Diagrams/drawio`.
+**So this project needs six activity diagrams**, one for each main function in section 5.1. The plan draws **twelve canvases**, because four functions have a customer side and a back-office side, Manage Booking has one more for the batch and advisory flow, Manage Logs is a single canvas, and Authenticate Access is drawn as two per-actor canvases, R-5.1a and R-5.1b. The blueprint is `R5-Steps-For-Aurora.md`, and the drawn set is in `../02-Diagrams/svg`.
 
 | # | Function | Canvases | Status |
 |---|---|---|---|
-| 1 | **Authenticate Access** | R-5.1 | **Generated.** Login, account creation, and password recovery, all reaching Verify Email |
+| 1 | **Authenticate Access** | R-5.1a Customer side, R-5.1b Owner and Staff side | **Approved and drawn by the group, November 17, 2026.** Login with a 2FA code at every login, account creation for the Customer, password recovery, and a cooldown after three failed attempts |
 | 2 | **Manage Services** | R-5.2a Customer side, R-5.2b Owner and Staff side | **Generated.** The back-office canvas covers add, edit, remove, view, the slot lookup, and the capacity toggle |
 | 3 | **Manage Booking** | R-5.3a Customer side, R-5.3b Owner and Staff side, R-5.3c Batch and Advisory | **Generated.** A request stays Pending until staff confirm it into a Booking. Payment proof upload and verification sit inside the back-office canvas |
 | 4 | **Manage Inquiries** | R-5.4a Customer side, R-5.4b Owner and Staff side | **Generated** |
@@ -603,9 +605,9 @@ The lesson says a use case answers who the actor is, what their goal is, what mu
 
 **The existing Booking diagram already meets the structural standard.** It has a precondition, a postcondition, two decisions with guarded branches, a fork to the email and the staff record, and a join. `R5-Steps-For-Aurora.md` section 11 lists the four content additions it still needs. Use its structure as the template for the other canvases.
 
-**The missing canvases are assigned as Figure R-5.** See `R5-Steps-For-Aurora.md` for the flow, the pre and post conditions, the Mermaid source, and the requirement trace for each one. The PNGs are still to be drawn in draw.io.
+**The canvases are assigned as Figure R-5.** See `R5-Steps-For-Aurora.md` for the flow, the pre and post conditions, the Mermaid source, and the requirement trace for each one. The Authenticate Access pair is drawn and approved. The remaining canvases are still to be drawn in draw.io.
 
-### Branches inside the five functions that must not be dropped
+### Branches inside the six functions that must not be dropped
 
 | Flow | Where it lives | Closes |
 |---|---|---|
@@ -618,7 +620,7 @@ The lesson says a use case answers who the actor is, what their goal is, what mu
 
 ### 5.4 Model gaps carried forward to the SDD
 
-The SDD template in `../04-SDD/AppendixC_Software design document.pdf` asks for models this SRS does not include, because they belong to design rather than requirements. They are listed here so the handover is explicit.
+The SDD template in `../04-SDD/reference/AppendixC_Software design document.pdf` asks for models this SRS does not include, because they belong to design rather than requirements. They are listed here so the handover is explicit.
 
 | SDD figure | Required by | Status |
 |---|---|---|
@@ -883,6 +885,7 @@ The lesson lists the questions a requirements review should ask. Each is answere
 | **S4.1 is two different features** | The final left side defines S4.1 as a red-dot indicator for updates in the last 24 hours. The delivered deck slide 9 defines it as a structured-field booking entry | The left side matches the revised A4.1, so FR-BK-08 follows the left side. Confirm which one the team intends |
 | **A13.1 says the opposite of itself** | The assumptions column says refund tracking is difficult, the riskiest table says it is possible | FR-CX-02 assumes it is difficult, which is the only version that justifies a requirement |
 | **S9.5 direction** | Experiment 12 pivoted on a negatively phrased assumption | Deferred until the team restates A9.5 positively |
+| **Experiment 11 assumption** | The board records experiment 11 on P8 as testing A8.4, staff send incomplete requests. The SRS evidence chain records it as A8.2, pending bookings buried in chat, paired with S8.2. The final left side carries S8.1 and S8.2 but no S8.4 | The board is the evidence, so the chain should follow it. Confirm with the team which assumption and which S8 solution experiment 11 tested, then correct section 7.1 |
 | **Owner and Staff split, decided** | The team decided on November 16, 2026 that **Owner and Staff are separate actors** and the Owner or Staff is retired. This supersedes the earlier one-actor decision | **Resolved.** The client's restriction is enforced at the actor level. Section 2.2 holds the updated permission matrix. FR-SC-05, FR-SC-06, and UC-10 name the Owner and Staff |
 | **FR-SC-05 and UC-10 actors, resolved** | FR-SC-05 gives Staff a slot lookup while UC-10 named only the Owner | **Resolved by the split.** Both FR-SC-05 and UC-10 name the Owner and Staff, and the lookup is at step 6 |
 

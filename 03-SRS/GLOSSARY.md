@@ -76,8 +76,9 @@ Edit `SRS.md`, then run `python 03-SRS/tools/build_srs_index.py`.
 | R-1 | Fishbone diagram |
 | R-2 | Validation Board |
 | R-3 | Main use case diagram |
-| R-5 | Activity diagrams, eleven canvases for six functions |
-| R-5.1 | Authenticate Access, all accounts |
+| R-5 | Activity diagrams, twelve canvases for six functions |
+| R-5.1a | Authenticate Access, Customer side |
+| R-5.1b | Authenticate Access, Owner and Staff side |
 | R-5.2a | Manage Services, Customer side |
 | R-5.2b | Manage Services, Owner and Staff side |
 | R-5.3a | Manage Booking, Customer side |

@@ -46,7 +46,7 @@ Design figures belong in `../04-SDD`. Raw interview and board evidence stays in 
 | [`SOURCES.md`](SOURCES.md) | Source hierarchy, client evidence, course inputs, section-to-source map, unresolved conflicts | Yes |
 | [`CHANGELOG.md`](CHANGELOG.md) | Dated change history | Yes |
 | [`SRS-Reasoning-and-Guide.md`](SRS-Reasoning-and-Guide.md) | **Read before defending the SRS.** How it was built, why each decision was made, what is still undecided, and the questions to expect | Yes |
-| [`R5-Steps-For-Aurora.md`](R5-Steps-For-Aurora.md) | **The reviewed R-5 blueprint.** Ten canvases for five functions, with Mermaid source, pre and post conditions, requirement traces, and fixes for the two existing PNGs | Yes |
+| [`R5-Steps-For-Aurora.md`](R5-Steps-For-Aurora.md) | **The reviewed R-5 blueprint.** Twelve canvases for six functions, with Mermaid source, pre and post conditions, requirement traces, and fixes for the two existing PNGs | Yes |
 | [`Ed-R5-Activity-Diagram-Brief.md`](Ed-R5-Activity-Diagram-Brief.md) | The original R-5 brief. Keep it for the narrative format and symbol rules. The flows are superseded by `R5-Steps-For-Aurora.md` | Yes, with care |
 | [`tools/build_srs_index.py`](tools/build_srs_index.py) | Generator for the four derived files | Yes |
 | [`tools/validate_docs.py`](tools/validate_docs.py) | Validator for punctuation, links, Mermaid blocks, and counts | Yes |
@@ -83,7 +83,7 @@ Design figures belong in `../04-SDD`. Raw interview and board evidence stays in 
 | Functional requirements | 45 written, 19 Must, 23 Should, 3 Could |
 | Non-functional requirements | 30 written, each with a stated reason |
 | Use case descriptions | 10 written |
-| Activity diagrams | Five functions, ten canvases. Login and Booking customer side exist as PNGs and need the additions in R-5 section 11. Eight canvases are blueprinted and still to draw |
+| Activity diagrams | Six functions, twelve canvases. The Authenticate Access pair is drawn and approved, November 17, 2026. Booking customer side exists as a PNG. The remaining canvases are blueprinted and still to draw |
 | Data entities | 17 listed, data dictionary started |
 | Traceability | Complete in section 7, with the known gaps recorded |
 | Excluded or deferred | S5.1, S4.2, S13.2, and S9.5. S9.5 is deferred, not deleted |
@@ -157,5 +157,5 @@ The short list is below. The full source map, including what is superseded, is i
 - Do not hand-edit a generated file.
 - Do not build S5.1, S4.2, or S13.2. Do not build S9.5 until it is restated and tested.
 - Use Customer and Admin. Admin covers the owner and the staff for now. Do not draw separate Staff or Owner actors until the team reverses the decision.
-- Keep the five main functions and the ten canvases.
+- Keep the six main functions and the twelve canvases.
 - Bars are only for parallel work. Alternative choices use diamonds with one guard per branch.

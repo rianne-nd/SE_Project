@@ -93,11 +93,12 @@ The system has three user accounts. The table shows what each account is, how it
 
 ### 2.3 Project functions
 
-The process flow is documented as **eleven activity canvases across the six main functions**, because a customer flow and a staff flow share almost no steps. The canvases are:
+The process flow is documented as **twelve activity canvases across the six main functions**, because a customer flow and a staff flow share almost no steps. The canvases are:
 
 | Canvas | Function | Side |
 |---|---|---|
-| R-5.1 | Authenticate Access | All accounts |
+| R-5.1a | Authenticate Access | Customer |
+| R-5.1b | Authenticate Access | Owner and Staff |
 | R-5.2a | Manage Services | Customer |
 | R-5.2b | Manage Services | Owner and Staff |
 | R-5.3a | Manage Booking | Customer |
@@ -111,9 +112,11 @@ The process flow is documented as **eleven activity canvases across the six main
 
 Each canvas carries a precondition, a postcondition, and a trace to the requirements it serves.
 
-**Figure R-5. Activity diagrams, eleven canvases.**
+**Figure R-5. Activity diagrams, twelve canvases.**
 
-![R-5.1-AuthenticateAccessAllAccounts](../02-Diagrams/svg/R-5.1-AuthenticateAccessAllAccounts.png)
+![R-5.1a-AuthenticateAccess-Customer](../02-Diagrams/svg/R-5.1a-AuthenticateAccess-Customer.png)
+
+![R-5.1b-AuthenticateAccess-OwnerStaff](../02-Diagrams/svg/R-5.1b-AuthenticateAccess-OwnerStaff.png)
 
 ![R-5.2a-ManageServicesCustomerSide](../02-Diagrams/svg/R-5.2a-ManageServicesCustomerSide.png)
 

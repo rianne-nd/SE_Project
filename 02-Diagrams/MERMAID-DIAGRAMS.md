@@ -6,7 +6,8 @@ from `03-SRS/R5-Steps-For-Aurora.md`, which is the authoritative source.
 
 | Canvas | Title | Nodes | Arrows |
 |---|---|---|---|
-| R-5.1 | Authenticate Access | All Accounts | 30 | 39 |
+| R-5.1a | Authenticate Access | Customer (Login) | 47 | 66 |
+| R-5.1b | Authenticate Access | Owner and Staff (Login) | 32 | 38 |
 | R-5.2a | Manage Services | Customer Side | 16 | 19 |
 | R-5.2b | Manage Services | Owner and Staff Side | 25 | 29 |
 | R-5.3a | Manage Booking | Customer Side | 26 | 26 |
@@ -20,49 +21,120 @@ from `03-SRS/R5-Steps-For-Aurora.md`, which is the authoritative source.
 
 ---
 
-## R-5.1, Authenticate Access | All Accounts
+## R-5.1a, Authenticate Access | Customer (Login)
 
 ```mermaid
 flowchart TD
-    S([Start]) --> A{What does the user want to do?}
-    A -->|log in| B[Enter email address or username]
-    A -->|create an account| CA[Enter name, email, and mobile number]
-    A -->|recover a password| FP[Enter the registered email]
-    B --> C[Enter password]
-    C --> D{Are the credentials valid?}
-    D -->|no| E[Display Invalid credentials]
-    E --> F[Log the failed attempt]
-    F --> G{Recover the password?}
-    G -->|yes| FP
-    G -->|no| B
-    D -->|yes| VE{Is the email address verified?}
-    VE -->|no| OTP[Send a one-time passcode by email]
-    OTP --> OTPE[Enter the one-time passcode]
-    OTPE --> OTPC{Correct and unexpired?}
-    OTPC -->|no| OTP
-    OTPC -->|yes| DASH[Load the dashboard for the role]
-    VE -->|yes| DASH
-    CA --> OTPCA[Send a one-time passcode by email]
-    OTPCA --> CAE[Enter the one-time passcode]
-    CAE --> CAC{Correct and unexpired?}
-    CAC -->|no| OTPCA
-    CAC -->|yes| CAS[Set a password]
-    CAS --> CAR{Meets the password rules?}
-    CAR -->|no| CARF[Display the rule that failed]
-    CARF --> CAS
-    CAR -->|yes| CSAVE[Save the password as a salted hash and create the account]
-    CSAVE --> DASH
-    FP --> OTPF[Send a one-time passcode by email]
-    OTPF --> FPEN[Enter the one-time passcode]
-    FPEN --> FPC{Correct and unexpired?}
-    FPC -->|no| OTPF
-    FPC -->|yes| NP[Enter and confirm a new password]
-    NP --> NPR{Meets the password rules?}
-    NPR -->|no| NPRF[Display the rule that failed]
-    NPRF --> NP
-    NPR -->|yes| NPSAVE[Save the password as a salted hash]
-    NPSAVE --> DASH
-    DASH --> End([End])
+    S([Start]) --> W[Access the website]
+    W --> LP[Display the login page]
+    LP --> EX{Has an existing account?}
+    EX -->|no| R1[Click create account]
+    R1 --> R2[Enter the user details]
+    R2 --> R3[Register the email]
+    R3 --> R4[Enter a password]
+    R4 --> R5[Confirm the password]
+    R5 --> RM{Do the passwords match?}
+    RM -->|no| RE[Display an error message]
+    RE --> R5
+    RM -->|yes| R6[Submit the registration]
+    R6 --> R7[Send the email verification code]
+    R7 --> R8[Enter the verification code]
+    R8 --> RC{Correct and unexpired?}
+    RC -->|no| RF[Display an error message]
+    RF --> R8
+    RC -->|yes| R9[Save the new account]
+    R9 --> R10[Redirect to the login page]
+    R10 --> LP
+    EX -->|yes| B1[Enter the email or username]
+    B1 --> B2[Enter the password]
+    B2 --> FQ{Forgot the password?}
+    FQ -->|yes| C1[Click forgot password]
+    C1 --> C2[Enter the registered email]
+    C2 --> C3[Send the password reset code to the registered email]
+    C3 --> C4[Enter the 2FA code]
+    C4 --> CC{Correct and unexpired?}
+    CC -->|no| CD[Display an error message]
+    CD --> C4
+    CC -->|yes| C5[Enter the new password]
+    C5 --> C6[Confirm the new password]
+    C6 --> CM{Does the password match?}
+    CM -->|no| CE[Display an error message]
+    CE --> C6
+    CM -->|yes| C7[Update the password]
+    C7 --> C8[Redirect to the login page]
+    C8 --> LP
+    FQ -->|no| L1[Click the login button]
+    L1 --> L2{Are the credentials valid?}
+    L2 -->|no| L3[Display an error message]
+    L3 --> L4[Increment the failed attempt count]
+    L4 --> L5{Is the attempt count at 3 or more?}
+    L5 -->|no| B2
+    L5 -->|yes| L6[Calculate the cooldown timer]
+    L6 --> L7[Display the cooldown timer]
+    L7 --> L8{Has the cooldown timer finished?}
+    L8 -->|no| L7
+    L8 -->|yes| B2
+    L2 -->|yes| L9[Send the 2FA code to the email]
+    L9 --> L10[Enter the 2FA code]
+    L10 --> L11{Correct and unexpired?}
+    L11 -->|no| L12[Display an error message]
+    L12 --> L10
+    L11 -->|yes| L13[Display the homepage]
+    L13 --> E([End])
+    L7 --> L8{Has the cooldown timer finished?}
+    L8 -->|no| L7
+    L8 -->|yes| B2
+    L2 -->|yes| L9[Send the 2FA code to the email]
+    L9 --> L10[Enter the 2FA code]
+    L10 --> L11{Correct and unexpired?}
+    L11 -->|no| L12[Display an error message]
+    L12 --> L10
+    L11 -->|yes| L13[Display the homepage]
+    L13 --> E([End])
+```
+
+## R-5.1b, Authenticate Access | Owner and Staff (Login)
+
+```mermaid
+flowchart TD
+    S([Start]) --> W[Access the website]
+    W --> LP[Display the login page]
+    LP --> B1[Enter the email or username]
+    B1 --> B2[Enter the password]
+    B2 --> FQ{Forgot the password?}
+    FQ -->|yes| C1[Click forgot password]
+    C1 --> C2[Enter the registered email]
+    C2 --> C3[Send the password reset code to the registered email]
+    C3 --> C4[Enter the 2FA code]
+    C4 --> CC{Correct and unexpired?}
+    CC -->|no| CD[Display an error message]
+    CD --> C4
+    CC -->|yes| C5[Enter the new password]
+    C5 --> C6[Confirm the new password]
+    C6 --> CM{Does the password match?}
+    CM -->|no| CE[Display an error message]
+    CE --> C6
+    CM -->|yes| C7[Update the password]
+    C7 --> C8[Redirect to the login page]
+    C8 --> LP
+    FQ -->|no| L1[Click the login button]
+    L1 --> L2{Are the credentials valid?}
+    L2 -->|no| L3[Display an error message]
+    L3 --> L4[Increment the failed attempt count]
+    L4 --> L5{Is the attempt count at 3 or more?}
+    L5 -->|no| B2
+    L5 -->|yes| L6[Calculate the cooldown timer]
+    L6 --> L7[Display the cooldown timer]
+    L7 --> L8{Has the cooldown timer finished?}
+    L8 -->|no| L7
+    L8 -->|yes| B2
+    L2 -->|yes| L9[Send the 2FA code to the email]
+    L9 --> L10[Enter the 2FA code]
+    L10 --> L11{Correct and unexpired?}
+    L11 -->|no| L12[Display an error message]
+    L12 --> L10
+    L11 -->|yes| L13[Display the homepage]
+    L13 --> E([End])
 ```
 
 ## R-5.2a, Manage Services | Customer Side

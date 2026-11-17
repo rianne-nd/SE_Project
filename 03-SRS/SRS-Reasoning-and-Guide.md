@@ -15,7 +15,7 @@ You dropped five lesson files. They do not all say the same kind of thing, which
 | `SSE.ppt` | Despite the name, this is an **activity diagram** lecture. Branches, forks, joins, swimlanes | The **activity diagram section** 5.3 and the swimlane reference |
 | `ActivityDiagrams1.ppt` | Activity diagram basics. Action states versus activity states, initial and final states | Section 5.3 wording |
 | `ActivityDiagrams2.ppt` | Activity diagrams, chapter 8 level. More on forks, joins, and partitioning | Section 5.3 |
-| `AppendixC_Software design document.pdf` | **Not an SRS source.** This is the SDD template with its required figures D2.1 to D5.2 | Section 5.4 lists the gaps so the SDD can pick them up |
+| `04-SDD/reference/AppendixC_Software design document.pdf` | **Not an SRS source.** This is the SDD template with its required figures D2.1 to D5.2 | Section 5.4 lists the gaps so the SDD can pick them up |
 
 **What the lessons do not give you: an SRS template.** There is no prescribed section list for the SRS the way AppendixC prescribes one for the SDD. So the structure had to be chosen deliberately. Section 3 below explains the choice.
 

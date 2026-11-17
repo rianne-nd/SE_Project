@@ -34,6 +34,8 @@ def figure(caption, rel_web, rel_local):
 def activity_figures():
     import glob
     out = []
+    out.append("![R-5.1a-AuthenticateAccess-Customer](../02-Diagrams/svg/R-5.1a-AuthenticateAccess-Customer.png)")
+    out.append("![R-5.1b-AuthenticateAccess-OwnerStaff](../02-Diagrams/svg/R-5.1b-AuthenticateAccess-OwnerStaff.png)")
     files = sorted(glob.glob(os.path.join(SVG_DIR, "R-5*.svg")))
     for path in files:
         name = os.path.basename(path)
@@ -243,12 +245,13 @@ def build():
 
     A("### 2.3 Project functions")
     A("")
-    A("The process flow is documented as **eleven activity canvases across the six main functions**, "
+    A("The process flow is documented as **twelve activity canvases across the six main functions**, "
       "because a customer flow and a staff flow share almost no steps. The canvases are:")
     A("")
     A("| Canvas | Function | Side |")
     A("|---|---|---|")
-    A("| R-5.1 | Authenticate Access | All accounts |")
+    A("| R-5.1a | Authenticate Access | Customer |")
+    A("| R-5.1b | Authenticate Access | Owner and Staff |")
     A("| R-5.2a | Manage Services | Customer |")
     A("| R-5.2b | Manage Services | Owner and Staff |")
     A("| R-5.3a | Manage Booking | Customer |")
@@ -263,7 +266,7 @@ def build():
     A("Each canvas carries a precondition, a postcondition, and a trace to the requirements it "
       "serves.")
     A("")
-    A("**Figure R-5. Activity diagrams, eleven canvases.**")
+    A("**Figure R-5. Activity diagrams, twelve canvases.**")
     A("")
     for _fig in activity_figures():
         A(_fig)

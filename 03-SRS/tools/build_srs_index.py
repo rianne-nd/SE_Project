@@ -276,7 +276,7 @@ SECTION_NOTES = {
     "2. Overall Description": "Business, users, permission matrix, environment, constraints, assumptions",
     "3. Functional Requirements": f"{len(functional)} FR in eight module groups, each with priority and source",
     "4. Non-Functional Requirements": f"{len(nonfunctional)} NFR in seven quality groups, each with a stated reason",
-    "5. System Models": "Use case diagram, five functions, ten UC descriptions, ten activity canvases",
+    "5. System Models": "Use case diagram, six functions, ten UC descriptions, twelve activity canvases",
     "6. Data Requirements": f"{len(entities)} entities, first-cut data dictionary, data rules",
     "7. Traceability": "Problem to requirement, exclusions, pending experiments, requirement to UC",
     "8. Requirements Validation": "Lesson checklist, known conflicts, test method per requirement class",
@@ -340,7 +340,8 @@ EXTRA_SUBSECTIONS = {
 # requirement trace under each canvas. A requirement drawn on both sides of a
 # function lists both canvases. R-5.4b has no direct FR, by design.
 CANVAS_TRACE = {
-    "R-5.1": [f"FR-AC-{number:02d}" for number in range(1, 5)],
+    "R-5.1a": [f"FR-AC-{number:02d}" for number in range(1, 5)],
+    "R-5.1b": [f"FR-AC-{number:02d}" for number in range(1, 5)],
     "R-5.2a": [
         "FR-SC-01",
         "FR-SC-02",
@@ -394,7 +395,8 @@ CANVAS_TRACE = {
 
 # Canvas status from SRS.md section 5.3 and R5-Steps-For-Aurora.md section 11.
 CANVAS_STATUS = {
-    "R-5.1": "Generated. Authenticate Access, covering login, account creation, and password recovery",
+    "R-5.1a": "Approved and drawn, November 17, 2026. Authenticate Access, customer side. Login with 2FA, account creation, and password recovery",
+    "R-5.1b": "Approved and drawn, November 17, 2026. Authenticate Access, Owner and Staff side. Login with 2FA and password recovery",
     "R-5.2a": "Generated. Manage Services, customer side",
     "R-5.2b": "Generated. Manage Services, Owner and Staff side",
     "R-5.3a": "Generated. Manage Booking, customer side, Request stays Pending",
@@ -415,7 +417,7 @@ FR_CANVAS = {key: ", ".join(value) for key, value in canvas_map.items()}
 
 # Use case to R-5 canvas, from R5-Steps-For-Aurora.md section 2.
 UC_CANVAS = {
-    "UC-01": "R-5.1",
+    "UC-01": "R-5.1a, R-5.1b",
     "UC-02": "R-5.2a",
     "UC-03": "R-5.3a",
     "UC-04": "R-5.3b",
@@ -813,8 +815,9 @@ glossary_lines += [
     "| R-1 | Fishbone diagram |",
     "| R-2 | Validation Board |",
     "| R-3 | Main use case diagram |",
-    "| R-5 | Activity diagrams, eleven canvases for six functions |",
-    "| R-5.1 | Authenticate Access, all accounts |",
+    "| R-5 | Activity diagrams, twelve canvases for six functions |",
+    "| R-5.1a | Authenticate Access, Customer side |",
+    "| R-5.1b | Authenticate Access, Owner and Staff side |",
     "| R-5.2a | Manage Services, Customer side |",
     "| R-5.2b | Manage Services, Owner and Staff side |",
     "| R-5.3a | Manage Booking, Customer side |",

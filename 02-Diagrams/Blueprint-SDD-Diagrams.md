@@ -22,7 +22,8 @@
 | Diagram | Status |
 |---|---|
 | Swimlane, Manage Booking | **Exists, needs changes.** `../04-SDD/SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png`. Lanes are Customer, System, API, Admin. The title says Manage Bookings |
-| Swimlane, Login, Manage Services, Manage Inquiries, Manage Payments | **Missing** |
+| Swimlane, Authenticate Access | **Done, November 17, 2026.** Two files, Customer and Staff/Owner, in `../04-SDD/` |
+| Swimlane, Manage Services, Manage Inquiries, Manage Account, Manage Logs | **Missing** |
 | Detailed use case, Manage Services | **Exists, partial.** Shows Add, Remove, Update, View Services with Extends and Includes. Uses Admin and covers one function |
 | Detailed use case | **APPROVED, November 16, 2026.** `D2.1-DetailedUseCaseDiagram.md` covers all six functions across four pages with the Customer, Owner, and Staff actors. A main function includes a View first and the other subfunctions extend that View |
 
@@ -30,61 +31,31 @@
 
 ## 2. Swimlane diagrams
 
-> **Stale under the November 15 model.** The flow content below is still useful, but every lane named **Admin** must become **Customer**, **Owner**, or **Staff** when the swimlanes are drawn. The swimlanes are blocked until the detailed use case is approved. Section 1 and section 3 are current.
+> **Updated November 17, 2026.** Section 2.1 is current. The Authenticate Access swimlanes are drawn with Customer or Staff/Owner, System, and API lanes. The rest of section 2 is still stale under the six-function model, and every lane named **Admin** must become **Owner** or **Staff** when those swimlanes are drawn.
 
-**The rules.** One per main function. One lane for each actor involved. The SRS actors are **Customer** and **Admin**. Admin covers both the owner and the staff for now, so the existing Admin lane in the Manage Booking swimlane is correct and can be kept. System and API lanes are allowed because they carry system work and email. In a later phase, Admin splits into separate Staff and Owner lanes.
+**The rules.** One per main function. One lane for each actor involved. The SRS actors are **Customer**, **Owner**, and **Staff**, and Admin is retired. System and API lanes are allowed because they carry system work and email. The two Authenticate Access swimlanes already use the correct lane names.
 
 **Why a combined Admin lane is acceptable.** Both roles approve bookings and verify payments. If the professor requires one lane per role, split the lane and duplicate the shared steps. Do not put an action in a lane for a role that cannot perform it.
 
-### 2.1 Swimlane, Login
+### 2.1 Swimlanes, Authenticate Access (Login)
 
-```mermaid
-flowchart TD
-    subgraph A[Customer / Admin]
-        A1[Enter username or email]
-        A2[Enter password]
-        A3[Click the login button]
-        A4[Enter the registered email]
-        A5[Enter the one-time passcode]
-        A6{Resend the passcode?}
-        A7[Enter a new password]
-        A8[Confirm the new password]
-    end
-    subgraph S[System]
-        S1{Are the credentials valid?}
-        S2[Display Invalid credentials]
-        S3[Log the failed attempt]
-        S4{Recover the password?}
-        S5[Generate a one-time passcode]
-        S6{Is the passcode correct and unexpired?}
-        S7[Display the password rule that failed]
-        S8[Save the password as a salted hash]
-        S9[Load the dashboard for the role]
-        S10{Do the passwords match and meet the rules?}
-    end
-    subgraph P[API]
-        P1[Send the passcode by email]
-    end
-    Start([Start]) --> A1 --> A2 --> A3 --> S1
-    S1 -->|no| S2 --> S3 --> S4
-    S4 -->|no| A1
-    S4 -->|yes| A4 --> S5 --> P1 --> A5 --> S6
-    S6 -->|no| A6
-    A6 -->|yes| S5
-    A6 -->|no| A5
-    S6 -->|yes| A7 --> A8 --> S10
-    S10 -->|no| S7 --> A7
-    S10 -->|yes| S8 --> A1
-    S1 -->|yes| S9 --> End([End])
-```
+**Status: done, November 17, 2026.** Two swimlanes, generated from the approved activity
+canvases R-5.1a and R-5.1b. Files in `../04-SDD/`:
+
+| File | Covers | Lanes |
+|---|---|---|
+| `SDD1 Grp4 - 3ITE-Swimlane-Login-Customer.drawio`, with `.svg` and `.png` | Login with the 2FA code, the three-attempt cooldown, account creation, and password recovery | Customer, System, API |
+| `SDD1 Grp4 - 3ITE-Swimlane-Login-StaffOwner.drawio`, with `.svg` and `.png` | Login with the 2FA code, the cooldown, and password recovery. No registration branch, because the Owner registers staff accounts | Staff / Owner, System, API |
 
 | Field | Content |
 |---|---|
-| **Lanes** | Customer / Admin, System, API |
-| **Precondition** | The user is on the login page and has an existing account |
-| **Postcondition** | An authenticated session with the role loaded, or a new password saved. Failed attempts are logged |
+| **Precondition** | The customer, for login, has a registered account. For create an account, the customer has a valid email. The Owner or staff member accesses the website with an account that already exists |
+| **Postcondition** | The customer can access the homepage and create a booking request. The Owner or staff member can access their respective dashboards |
+| **Source flows** | `../03-SRS/R5-Steps-For-Aurora.md` sections R-5.1a and R-5.1b. Their connector tables are the definitive arrow lists |
 
-**Lane note.** All three actors follow the same flow, so they share one lane. The role is loaded at the end. If the professor requires one lane per actor, duplicate the actor steps in three lanes.
+**Style.** The lane structure and node styles follow the class sample
+`../02-Diagrams/Grp4_UseCase-Notes _ Swimlane.drawio.png`: pale yellow actions, yellow
+decisions, red orthogonal connectors, a black start, and a ringed end state.
 
 ### 2.2 Swimlane, Manage Services
 
@@ -411,7 +382,7 @@ flowchart LR
 
 ## 4. Checklist before submitting the SDD diagrams
 
-- [ ] Six swimlanes under the current model
+- [ ] Six swimlanes under the current model. Two are done, Authenticate Access Customer and Staff/Owner, November 17, 2026
 - [ ] Every swimlane uses Customer, Owner, and Staff. Admin is retired
 - [ ] Every swimlane has a lane for each actor involved, and nothing in a lane the actor cannot do
 - [ ] Every message from an actor goes to System, not to another actor

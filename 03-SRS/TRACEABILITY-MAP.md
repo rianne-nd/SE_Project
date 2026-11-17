@@ -91,7 +91,8 @@ Curated from `R5-Steps-For-Aurora.md` section 2. Canvas status is from `SRS.md` 
 
 | Canvas | Status |
 |---|---|
-| R-5.1 | Generated. Authenticate Access, covering login, account creation, and password recovery |
+| R-5.1a | Approved and drawn, November 17, 2026. Authenticate Access, customer side. Login with 2FA, account creation, and password recovery |
+| R-5.1b | Approved and drawn, November 17, 2026. Authenticate Access, Owner and Staff side. Login with 2FA and password recovery |
 | R-5.2a | Generated. Manage Services, customer side |
 | R-5.2b | Generated. Manage Services, Owner and Staff side |
 | R-5.3a | Generated. Manage Booking, customer side, Request stays Pending |
@@ -105,10 +106,10 @@ Curated from `R5-Steps-For-Aurora.md` section 2. Canvas status is from `SRS.md` 
 
 | Requirement | Canvas | Note |
 |---|---|---|
-| **FR-AC-01** | R-5.1 | Mapped |
-| **FR-AC-02** | R-5.1 | Mapped |
-| **FR-AC-03** | R-5.1, R-5.2b, R-5.5b | Mapped |
-| **FR-AC-04** | R-5.1, R-5.5a, R-5.5b | Mapped |
+| **FR-AC-01** | R-5.1a, R-5.1b | Mapped |
+| **FR-AC-02** | R-5.1a, R-5.1b | Mapped |
+| **FR-AC-03** | R-5.1a, R-5.1b, R-5.2b, R-5.5b | Mapped |
+| **FR-AC-04** | R-5.1a, R-5.1b, R-5.5a, R-5.5b | Mapped |
 | **FR-SC-01** | R-5.2a, R-5.2b | Mapped |
 | **FR-SC-02** | R-5.2a | Mapped |
 | **FR-SC-03** | R-5.3a | Mapped |
@@ -171,6 +172,7 @@ Curated from `R5-Steps-For-Aurora.md` section 2. Canvas status is from `SRS.md` 
 | S4.1 is two different features | The final left side defines S4.1 as a red-dot indicator for updates in the last 24 hours. The delivered deck slide 9 defines it as a structured-field booking entry | The left side matches the revised A4.1, so FR-BK-08 follows the left side. Confirm which one the team intends |
 | A13.1 says the opposite of itself | The assumptions column says refund tracking is difficult, the riskiest table says it is possible | FR-CX-02 assumes it is difficult, which is the only version that justifies a requirement |
 | S9.5 direction | Experiment 12 pivoted on a negatively phrased assumption | Deferred until the team restates A9.5 positively |
+| Experiment 11 assumption | The board records experiment 11 on P8 as testing A8.4, staff send incomplete requests. The SRS evidence chain records it as A8.2, pending bookings buried in chat, paired with S8.2. The final left side carries S8.1 and S8.2 but no S8.4 | The board is the evidence, so the chain should follow it. Confirm with the team which assumption and which S8 solution experiment 11 tested, then correct section 7.1 |
 | Owner and Staff split, decided | The team decided on November 16, 2026 that **Owner and Staff are separate actors** and the Owner or Staff is retired. This supersedes the earlier one-actor decision | **Resolved.** The client's restriction is enforced at the actor level. Section 2.2 holds the updated permission matrix. FR-SC-05, FR-SC-06, and UC-10 name the Owner and Staff |
 | FR-SC-05 and UC-10 actors, resolved | FR-SC-05 gives Staff a slot lookup while UC-10 named only the Owner | **Resolved by the split.** Both FR-SC-05 and UC-10 name the Owner and Staff, and the lookup is at step 6 |
 

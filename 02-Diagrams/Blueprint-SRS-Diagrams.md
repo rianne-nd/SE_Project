@@ -15,7 +15,7 @@
 | Detailed use case | Not stated in what we have | SDD |
 | Swimlane | Not confirmed. The class notes say the SDD diagrams are SA and Devs, which includes Ed | SDD |
 
-The class rule is **one activity diagram per function**. The SRS defines **five** main functions, so there are five functions to cover. The team draws them as **ten canvases**, because four functions have a customer side and a staff side, and Manage Booking has one more for the batch and advisory flow. The canvas map is in section 5.
+The class rule is **one activity diagram per function**. The SRS defines **five** main functions, so there are five functions to cover. The team draws them as **twelve canvases**, with Authenticate Access split into R-5.1a and R-5.1b on November 17, 2026, because four functions have a customer side and a staff side, and Manage Booking has one more for the batch and advisory flow. The canvas map is in section 5.
 
 ---
 
@@ -103,13 +103,14 @@ Read from `Activitydiagram_Grp4 - 3ITE-Login.drawio.png` and `Activitydiagram_Gr
 
 ---
 
-## 5. The eleven canvases and where their content lives
+## 5. The twelve canvases and where their content lives
 
 The flow, the pre and post conditions, the Mermaid source, and the requirement trace for each canvas are in **`../03-SRS/R5-Steps-For-Aurora.md`**. This table is the map.
 
 | Function | Canvas | Actor | Status |
 |---|---|---|---|
-| Authenticate Access | R-5.1 | Customer, Owner, Staff | Generated |
+| Authenticate Access | R-5.1a | Customer | **Approved and drawn, November 17, 2026** |
+| Authenticate Access | R-5.1b | Owner, Staff | **Approved and drawn, November 17, 2026** |
 | Manage Services | R-5.2a | Customer | Generated |
 | Manage Services | R-5.2b | Owner and Staff | Generated |
 | Manage Booking | R-5.3a | Customer | Generated. The request stays Pending |
