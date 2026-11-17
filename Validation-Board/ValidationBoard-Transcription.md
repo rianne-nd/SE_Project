@@ -88,7 +88,19 @@ to the right side to be tested.
 | S3.1 | A digital booking record that can be searched or sorted by guest name, date, and pax |
 | S3.2 | A booking slot lookup. Staff select an activity with the customer's desired date, time, and group size. The lookup shows whether the slot is full, how many slots remain, and a warning when the remaining slots cannot accommodate the required pax |
 | S4.1 | A visual indicator, a red dot and a highlight, on a booking in the centralized record to notify staff that it was updated in the previous 24 hours |
-| S8.4 | An inquiry template for staff, so all required details are requested in one message |
+| S8.1 | An entry form when creating a booking record for a customer that contains all required guest information fields (and optional notes) before they can proceed with creating their itinerary |
+| S8.2 | A dashboard tab for incomplete bookings that shows how many days a customer has been on standby, helping staff spot and follow up on older requests first |
+| S9.1 | A dashboard feature with checkboxes that lets staff select multiple bookings at once to change their booking status, for example mark as Pending Reschedule, or shift them to a new date without editing each record individually |
+| S9.2 | An option for staff to automatically inform customers with affected itineraries due to weather suspensions by entering canceled dates. Affected bookings are identified and an email is sent to inform the customer and offer replacement activities |
+| S9.3 | Batch notification via email that sends the change to all affected guests |
+| S9.5 | Interactive cancellation message with preset reply options, Reschedule, Refund, or Alternate Activity, that automatically logs the guest's choice on the booking record. Deferred, see the SRS |
+
+**Transcription correction, November 18, 2026.** The earlier version of this table listed only
+S8.4. The final left side, `ValidationBoard_Final_LeftSide.md`, carries S8.1 and S8.2 but no
+S8.3, S8.4, or S8.5. S8.4, an inquiry template for staff, appears only in the archived canvas
+draft and in the experiment 11 row. Experiment 11 tested A8.4, and the SRS evidence chain
+currently pairs it with A8.2 and S8.2. That conflict is recorded in `SRS.md` section 8.1 and in
+`TRACEABILITY-CHECKLIST.md`.
 
 **Customer**
 
@@ -100,9 +112,11 @@ to the right side to be tested.
 | S6.2 | A guided booking process with clear steps and a progress indicator |
 | S6.3 | A review section for completed bookings, with ratings, photos, and dates |
 | S6.4 | Activity filters by budget, duration, and age suitability |
+| S10.1 | A confirmation email with payment instructions and stating where to submit proof of payment |
 | S10.2 | A form-based payment upload page |
 | S10.3 | A booking cost summary showing the itemized total and the accepted payment methods before confirmation |
 | S11.1 | A reservation acknowledgment that summarizes the customer's saved details |
+| S11.2 | An automatic update on the staff-side booking table when customers book, reschedule, or cancel |
 | S12.1 | Read-only live slot availability with color-coded badges in the service catalog |
 | S12.2 | An email confirming that a booking request is being reviewed, with an estimated response time |
 | S12.3 | A full-capacity toggle in the admin dashboard that updates the customer-facing catalog when a provider reports a slot full |
@@ -115,7 +129,7 @@ from a booking list whether a booking is lagging, because supplier updates live 
 chats between particular staff and suppliers. A2.1 verification time is tied to decentralized
 paper-based records. A2.2 staff manually check whether services, dates, and guest counts match
 the request. A2.3 the owner or staff manually double-check every booking detail before passing
-it to a provider. A13.1 refund details are recorded separately. A13.2 staff must check each
+it to a provider. A7.2 the owner must wait for service providers to confirm alternative arrangements before finalizing changes with guests. A13.1 refund details are recorded separately. A13.2 staff must check each
 affected booking individually for the amount paid and the refund due. A13.3 staff spend
 unnecessary time untangling package itineraries to see which activities an advisory affects.
 
@@ -133,7 +147,8 @@ bookings.
 for staff to say which details to provide. A5.3 customers write outside office hours expecting a
 next-day reply. A6.1 customers prefer to navigate services themselves. A6.2 customers cannot
 easily identify the steps needed to book. A6.3 customers doubt the authenticity of static social
-media posts without verified photos. A10.2 customers are willing to upload proof of payment
+media posts without verified photos. A10.1 booking information does not clearly explain where
+customers should submit proof of payment. A10.2 customers are willing to upload proof of payment
 through an automated form. A10.3 customers want to know the price and the payment methods before
 confirming. A11.1 customers expect their details to be reused without being asked again. A11.2
 customers experience delays because staff transfer information between records by hand. A12.1
