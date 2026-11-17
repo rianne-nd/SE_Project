@@ -6,7 +6,7 @@
 
 **Sources.** The SE Manual VER3_2026 (timetables and appendices), the Module 7 class notes of November 13, 2026, and the project's own files.
 
-**Last checked:** November 15, 2026.
+**Last checked:** November 17, 2026.
 
 ---
 
@@ -57,6 +57,17 @@ Actors are now **Customer, Owner, and Staff**, and `Admin` is retired. The **six
 - [x] Export the SRS document to DOCX and PDF
 - [ ] Send the BA the corrections note and the assembled document for her review
 
+**New items from the Manage Login replacement, November 17, 2026.**
+
+- [x] Approve the two group-drawn Manage Login activity diagrams as R-5.1a and R-5.1b, replacing the generated R-5.1 canvas
+- [x] Record the 2FA at login and the three-attempt cooldown in UC-01 and the R-5 blueprint
+- [x] Generate the two Authenticate Access swimlanes for the SDD
+- [ ] Relabel Enter Email to Enter Email or Username on the next re-export of both PNGs
+- [ ] Add the resend branch after a wrong or expired 2FA code, required by UC-01 extension 1d
+- [ ] Add the password-rules check to the registration and recovery paths
+- [ ] Align the R-5.1b end node wording, Display Homepage, with the postcondition, respective dashboards
+- [ ] Rename the two PNG titles from Manage Login to Authenticate Access on the next re-export, and file the drawing sources in 02-Diagrams
+
 ### 2.1 By deliverable
 
 | # | Deliverable | State | Notes |
@@ -77,7 +88,7 @@ Actors are now **Customer, Owner, and Staff**, and `Admin` is retired. The **six
 | R-2 | Validation Board | Team | Done. Use the final left side and the rendered right side |
 | R-3 | Main use case diagram | Nae and Rick | **Generated.** `02-Diagrams/drawio/R-3-UseCaseDiagram.drawio` and `.svg`. Needs the PNG export |
 | R-4 | Not yet defined in any file | Confirm with the PM | Confirm whether it is required |
-| R-5 | Activity diagrams, five functions and ten canvases | Ed and Aurora | **Generated.** Ten `.drawio`, ten `.svg`, and the Mermaid in `MERMAID-DIAGRAMS.md`. Needs the PNG exports |
+| R-5 | Activity diagrams, six functions and twelve canvases | Ed and Aurora | **Generated, and the Authenticate Access pair is drawn and approved, November 17, 2026.** Ten `.drawio`, ten `.svg`, and the Mermaid in `MERMAID-DIAGRAMS.md`. Needs the PNG exports |
 
 - [x] Activity diagram, Login. Existing PNG. Two additions needed, the passcode resend and the failed-attempt log
 - [x] Activity diagram, Manage Services, customer side. Blueprinted, to draw
@@ -89,7 +100,7 @@ Actors are now **Customer, Owner, and Staff**, and `Admin` is retired. The **six
 - [x] Activity diagram, Manage Inquiries, staff side. Blueprinted, to draw
 - [x] Activity diagram, Manage Payments, customer side. Blueprinted, to draw
 - [x] Activity diagram, Manage Payments, staff and owner side. Blueprinted, to draw
-- [ ] Export all ten canvases from the Mermaid source into draw.io, then PNG
+- [ ] Export the remaining R-5 canvases from the Mermaid source into draw.io, then PNG. The Authenticate Access pair is drawn and approved as PNGs, November 17, 2026
 
 ### 2.3 SDD figures
 
@@ -99,7 +110,7 @@ Source of truth is `03-SRS/SRS.md` section 5.4. The manual's Appendix C is the t
 |---|---|---|
 | D2.1 | Detailed use case, all main functions plus subfunctions, one combined diagram | **Drafted, pending approval.** `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` is **approved, November 16, 2026**. The three approved PNGs are in `02-Diagrams`. The generated source is four pages, Combined, Customer, Owner, and Staff. Six main functions led by Authenticate Access |
 | D2.2 | Swimlane diagram, one per main function, six total | One exists, Manage Booking. It still uses Admin and needs the Owner, Staff, and Customer split. Blocked on the detailed use case |
-| D2.3 | System sequence diagram, one, actor to system | Missing |
+| D2.3 | System sequence diagram, one, actor to system | **Started, November 17, 2026.** The Login SSD exists in `04-SDD/`, drawn from the approved R-5.1a and R-5.1b canvases and UC-01 |
 | D2.4.x | Subsystem sequence diagrams | **SE2 only** per the manual |
 | D3 | E-R diagram, crow's foot, primary key underlined | Missing |
 | Table 3 | Data dictionary | Started, in SRS section 6.2 |

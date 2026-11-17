@@ -950,7 +950,7 @@ Files: `03-SRS/SRS.md` and `03-SRS/SRS-Reasoning-and-Guide.md`.
 
 ### The SDD, next
 
-Template: `04-SDD/AppendixC_Software design document.pdf`. It requires eight figures.
+Template: `04-SDD/reference/AppendixC_Software design document.pdf`. It requires eight figures.
 
 | SDD figure | Source already available |
 |---|---|
@@ -1041,7 +1041,7 @@ Template: `04-SDD/AppendixC_Software design document.pdf`. It requires eight fig
 |---|---|
 | `03-SRS/SRS.md` section 3.1 | Added the note that the eight FR modules are **not** the use case main functions |
 | `03-SRS/SRS.md` section 5.1 | Rewritten. Defines **five** main functions including Login, names them with verbs, and maps all eight modules onto them |
-| `03-SRS/SRS.md` section 5.3 | Rewritten. Activity diagrams are **one per function**, so five functions, drawn as **ten canvases** with a customer side and a staff side, and the UML no intersection rule is stated |
+| `03-SRS/SRS.md` section 5.3 | Rewritten. Activity diagrams are **one per function**, so five functions, drawn as **twelve canvases** (R-5.1 split into R-5.1a and R-5.1b on November 17, 2026) with a customer side and a staff side, and the UML no intersection rule is stated |
 | `03-SRS/Ed-R5-Activity-Diagram-Brief.md` | Superseded for the flow by `03-SRS/R5-Steps-For-Aurora.md`, which is the reviewed blueprint. R-5 is **five functions and ten canvases**. Two exist, eight to draw |
 | `PROJECT-TIMELINE.md` | The class rules added to stages 6 and 7 |
 
@@ -1145,7 +1145,7 @@ The team decided the owner and the staff remain **one back-office actor, named A
 
 | Path | Contents |
 |---|---|
-| `02-Diagrams/MERMAID-DIAGRAMS.md` | **All eleven diagrams as Mermaid in one file.** Renders in Obsidian. The entry point |
+| `02-Diagrams/MERMAID-DIAGRAMS.md` | **All twelve diagrams as Mermaid in one file.** Renders in Obsidian. The entry point |
 | `02-Diagrams/mermaid/` | One file per diagram, each with a table of every connector and its guard |
 | `02-Diagrams/mermaid/mmd/` | Raw `.mmd`, for mermaid.live |
 | `02-Diagrams/drawio/` | Editable source, the submission format |

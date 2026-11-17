@@ -132,7 +132,7 @@ A requirement whose experiment pivoted does not exist. That is why three solutio
 
 **What it is.** The Software Design Document. The SRS says **what** the system must do. The SDD says **how** it is built.
 
-**The template.** `04-SDD/AppendixC_Software design document.pdf`. It requires eight figures.
+**The template.** `04-SDD/reference/AppendixC_Software design document.pdf`. It requires eight figures.
 
 **The class rules for those figures**, from the PM's weekly notes.
 
@@ -217,8 +217,18 @@ A requirement whose experiment pivoted does not exist. That is why three solutio
 
 ---
 
+## Stage 9. The Manage Login redraw and the login swimlanes, November 17, 2026
+
+**What happened.** The group redrew Manage Login as two per-actor activity diagrams and approved them. They replaced the generated R-5.1 canvas as R-5.1a, Authenticate Access for the Customer, and R-5.1b, Authenticate Access for the Owner and Staff. The canvas set is now twelve. The SRS use case, the R-5 blueprint, the generated indexes, and the submittable document with its DOCX and PDF were regenerated. Two Authenticate Access swimlanes were generated for the SDD from the approved canvases.
+
+**Why.** The whole group reviewed the login flow and added a 2FA code at every login and a cooldown after three failed attempts. The drawn diagrams are clearer than the generated canvas and carry the failed-attempt counter the old canvas lacked.
+
+**Where it is now.** The approved PNGs are in `02-Diagrams/svg/`, the written flows are in `03-SRS/R5-Steps-For-Aurora.md` sections R-5.1a and R-5.1b, and the swimlanes are in `04-SDD/`. The old generated canvas is in `02-Diagrams/archive/`.
+
+---
+
 ## The one-line summary
 
 **Interview, then Validation Board, then recording and feedback, then the finalized board and fishbone, then SRS, then SDD, then STP, then the proposal defense. SE2 is coding, testing, deployment, maintenance, and the sign-off.**
 
-Right now: the SRS figures and the SDD figures are being drawn, and the STP is the next document to write. `PROJECT-CHECKLIST.md` tracks the remaining work item by item.
+Right now: the R-5 figures are being drawn, with the Authenticate Access pair approved and its two swimlanes generated, and the STP is the next document to write. `PROJECT-CHECKLIST.md` tracks the remaining work item by item.

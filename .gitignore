@@ -16,3 +16,6 @@ desktop.ini
 
 # Windows console device phantom that MSYS can create
 CON
+
+# DSH harness local state
+.dsh-ops/

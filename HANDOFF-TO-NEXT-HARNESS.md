@@ -66,7 +66,7 @@ See section 7 of the handoff for the full task list, section 8 for the unresolve
 | Course | Software Engineering 1, 3-IT3, Group 4 |
 | Current phase | Design. The SRS is written, version 1.0. SRS and SDD figures are in progress. The STP is not started |
 | Canonical document | `03-SRS/SRS.md` |
-| Main functions | New model, pending SRS revision: Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, Manage Logs. The SRS still lists Manage Payments |
+| Main functions | Current model: Authenticate Access, Manage Services, Manage Booking, Manage Inquiries, Manage Account, Manage Logs. The SRS still lists Manage Payments |
 | Functional requirements | 45 across 8 modules |
 | Non-functional requirements | 30 |
 | Use case descriptions | 10 |
@@ -119,16 +119,16 @@ The SRS is complete as a text document. It has nine sections, 45 functional requ
 | Non-functional requirements | 30 |
 | Use cases | 10 |
 | Entities | 17 |
-| Main functions | 5 |
-| Activity canvases | 10 |
+| Main functions | 6 |
+| Activity canvases | 12 |
 
-**The main functions and their actors. New model, pending SRS revision.**
+**The main functions and their actors. Current as of the November 16 revision, with the Manage Login split applied on November 17.**
 
 The team adopted a new model on November 15, 2026. Actors are Customer, Owner, and Staff, and Admin is retired. Six main functions replace the earlier five. `03-SRS/SRS.md` is deliberately unchanged.
 
 | Function | Actors |
 |---|---|
-| Login | Customer, Owner, Staff |
+| Authenticate Access | Customer, Owner, Staff |
 | Manage Services | Customer, Owner, Staff |
 | Manage Booking | Customer, Owner, Staff |
 | Manage Inquiries | Customer, Owner, Staff |
@@ -153,7 +153,8 @@ The earlier SRS model, still in `03-SRS/SRS.md` until approval.
 
 | Canvas | Function | Status |
 |---|---|---|
-| R-5.1 | Login | `.drawio` and `.svg` generated |
+| R-5.1a | Authenticate Access, Customer | Approved and drawn, November 17, 2026 |
+| R-5.1b | Authenticate Access, Owner and Staff | Approved and drawn, November 17, 2026 |
 | R-5.2a | Manage Services, customer side | `.drawio` and `.svg` generated |
 | R-5.2b | Manage Services, admin side | `.drawio` and `.svg` generated |
 | R-5.3a | Manage Booking, customer side | `.drawio` and `.svg` generated |
@@ -197,6 +198,17 @@ Not started. The guidance is in `05-STP/README.md` and `00-Lessons/Lesson_STP.md
 ## 5. What changed in the latest session
 
 This section records the work that must not be undone.
+
+### 5.0 November 17, 2026. Manage Login redrawn and approved, and the login swimlanes
+
+- The group-drawn Manage Login activity diagrams were checked against FR-AC-01 to FR-AC-04 and UC-01 and approved. They replace the generated R-5.1 canvas as **R-5.1a Authenticate Access, Customer** and **R-5.1b Authenticate Access, Owner and Staff**. The canvas set is twelve.
+- The old generated R-5.1 canvas and its drawio, svg, png, and Mermaid files moved to `02-Diagrams/archive/`. Nothing was deleted.
+- UC-01 in `SRS.md` gained the 2FA code at every login and the three-attempt cooldown, plus the resend requirement kept as extension 1d. The R-5 blueprint section 4 was rewritten as the written flow record for both canvases.
+- Regenerated: the four index files, `SRS-Document.md`, the DOCX, and the PDF, now 15 images.
+- Two SDD swimlanes were generated from the approved canvases: `04-SDD/SDD1 Grp4 - 3ITE-Swimlane-Login-Customer.drawio` and `04-SDD/SDD1 Grp4 - 3ITE-Swimlane-Login-StaffOwner.drawio`, each with `.svg` and `.png`.
+- A punch list for the next re-export sits in `PROJECT-CHECKLIST.md`: relabel Enter Email to Enter Email or Username, add the resend branch, add the password-rules check, align the R-5.1b end wording, and rename the Manage Login titles.
+- The SDD was started. Every lesson PDF in `04-SDD/` was read and distilled into `04-SDD/SDD-LESSONS-GUIDE.md`, so future sessions read the guide, not the PDFs. The folder was organized, class samples and the manual template into `04-SDD/reference/`, superseded Admin-era outputs into `04-SDD/archive/`, with every path reference updated.
+- The Login system sequence diagram was generated as `04-SDD/SDD1 Grp4 - 3ITE-SystemSequence-Login.drawio` with `.svg` and `.png`, following the Larman SSD rules from the guide, with opt and alt frames matching the approved R-5.1a and R-5.1b flows and UC-01.
 
 ### 5.1 SRS corrections
 
@@ -311,12 +323,12 @@ Updated for the five-function SDD status.
 | File | What it is |
 |---|---|
 | `README.md` | Figure status and requirements |
-| `AppendixC_Software design document.pdf` | The manual template |
+| `reference/AppendixC_Software design document.pdf` | The manual template |
 | `Creating SDD diagrams.pdf` | Course reading |
 | `SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png` | Existing detailed use case. Manage Services only, uses Admin |
 | `SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png` | Existing swimlane. Manage Booking only, uses Admin |
-| `SAMPLE_SDD diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
-| `SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
+| `reference/SAMPLE_SDD diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
+| `reference/SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
 
 ### 05-STP
 
@@ -466,7 +478,7 @@ These are real. Do not silently fix them.
 
 **The diagrams are generated, not hand drawn.** `02-Diagrams/tools/build_r5.py` reads the Mermaid in `R5-Steps-For-Aurora.md` and writes `drawio/` and `svg/`. Never hand-edit a generated file and then regenerate, or the edit is lost.
 
-**Read a diagram without draw.io:** `02-Diagrams/MERMAID-DIAGRAMS.md` holds all eleven as Mermaid in one file.
+**Read a diagram without draw.io:** `02-Diagrams/MERMAID-DIAGRAMS.md` holds all twelve as Mermaid in one file.
 
 **Repository.** Private, at https://github.com/rianne-nd/SE_Project. Do not make it public without scrubbing the client name from the transcript, the deck, and the fishbone images.
 
@@ -486,7 +498,7 @@ These are real. Do not silently fix them.
 10. **Use Admin, not separate Staff and Owner actors, until the team reverses it.** The actors are Customer and Admin. Optionally record an owner or staff permission level on an Admin account, but do not draw them as two actors yet.
 11. **Do not add Register Account.** It is not in the SRS.
 12. **Do not put Owner on Manage Inquiries.** The SRS section 5.1 actor map and the R-3 blueprint both exclude the Owner.
-13. **Do not add a sixth function or an eleventh canvas** without an explicit team decision.
+13. **Do not add a seventh function or a thirteenth canvas** without an explicit team decision.
 14. **Do not use swimlanes in R-5.** Lanes belong to the SDD swimlane diagrams.
 15. **Bars are only for parallel work.** Choices use diamonds with one guard per branch.
 16. **No em dash, en dash, or semicolon in deliverable prose.** Use a period or a comma. The validator checks this outside fenced code, so also keep Mermaid labels clean.

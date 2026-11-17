@@ -6,6 +6,66 @@
 
 ---
 
+## 2026-11-18, the traceability audit and the manual checklist
+
+### What was checked
+
+- The full board to SRS to diagram chain was audited: problems, assumptions, and solutions on the board, the evidence chain in `TRACEABILITY-MAP.md` section 1, the use case and canvas maps, and the SDD figures. The chain is real and walkable, and the excluded solutions S5.1, S4.2, and S13.2 and the deferred S9.5 are correctly fenced off.
+- **One conflict found.** The board records experiment 11 on P8 as testing A8.4. The SRS chain records A8.2 paired with S8.2. Recorded in `SRS.md` section 8.1 as an open conflict for the team, not silently changed.
+- **One defect fixed.** `ValidationBoard-Transcription.md` was missing Staff solutions S8.1, S8.2, S9.1, S9.2, S9.3, S9.5, Customer solutions S10.1 and S11.2, and assumptions A7.2 and A10.1. All restored from `ValidationBoard_Final_LeftSide.md`, with a dated correction note. The transcription now mirrors the final left side.
+- **One inconsistency recorded.** `ValidationBoard.md` claims the left side has S8.1 through S8.5. It has S8.1 and S8.2 only. Left for the team, noted in the checklist.
+
+### New file
+
+- **`Validation-Board/TRACEABILITY-CHECKLIST.md`**, the manual reference: the per-problem walk with tick boxes, the counters, the open items, and the step list for checking any feature back to its board problem.
+
+---
+## 2026-11-17, the SDD started. Lessons guide, the Login SSD, and the folder organized
+
+### The lessons guide
+
+- Every SDD lesson PDF in `04-SDD/` was extracted with `03-SRS/tools/pdf_extract.py` and distilled into **`04-SDD/SDD-LESSONS-GUIDE.md`**: the Appendix C template with its eight figures, the Module 6 detailed use case and swimlane rules, the Larman, Felici, and Eichberg sequence diagram rules with frames and operation contracts, and the ER and class diagram notation with the weekly-notes overrides. Future sessions read the guide, not the PDFs.
+
+### The Login SSD
+
+- **D2.3, the System Sequence Diagram, started.** `04-SDD/SDD1 Grp4 - 3ITE-SystemSequence-Login.drawio` with `.svg` and `.png`, generated from the approved R-5.1a and R-5.1b canvases and UC-01. One SSD for SE1, the Customer as the actor, `:System` and `:API` as black-box lifelines. `opt [no existing account]` registration, `alt [credentials valid]` with the 2FA check and the `opt [failed attempts >= 3]` cooldown, and `opt [forgot password]` recovery.
+
+### The folder organization
+
+- Class samples and the manual template moved to `04-SDD/reference/`. The superseded Admin-era detailed use case and Manage Booking swimlane moved to `04-SDD/archive/`. Every path reference across the docs was updated. Nothing was deleted.
+
+---
+## 2026-11-17, Manage Login redrawn by the group and approved, plus the two login swimlanes
+
+### The decision
+
+- The group redrew Manage Login as two per-actor activity diagrams and approved them. They replace the generated R-5.1 canvas as **R-5.1a Authenticate Access, Customer** and **R-5.1b Authenticate Access, Owner and Staff**. The canvas set is now **twelve**.
+- The old generated R-5.1 canvas and its drawio, svg, png, and Mermaid files moved to `02-Diagrams/archive/`. Nothing was deleted.
+- New behavior recorded in UC-01 and the blueprint: a 2FA code at every login, and a cooldown timer after three failed attempts. Neither has a numbered FR yet, the same situation as Manage Logs.
+
+### The SRS
+
+- `SRS.md` section 5.3 now lists R-5.1a and R-5.1b as approved and drawn. UC-01 gained the 2FA step, the cooldown extension, and the resend requirement as extension 1d.
+- `R5-Steps-For-Aurora.md` section 4 was rewritten as the written flow record for both new canvases, with Mermaid, pre and post conditions, and traces.
+- Regenerated: the four index files, `SRS-Document.md`, the DOCX, and the PDF, now with 15 images including the two approved PNGs.
+
+### The swimlanes
+
+- Two SDD swimlanes generated from the approved canvases, following the class sample style: `04-SDD/SDD1 Grp4 - 3ITE-Swimlane-Login-Customer.drawio` and `04-SDD/SDD1 Grp4 - 3ITE-Swimlane-Login-StaffOwner.drawio`, each with `.svg` and `.png`. Lanes are the actor, System, and API.
+
+### Documentation
+
+- `02-Diagrams/README.md`, `02-Diagrams/Blueprint-SRS-Diagrams.md`, `02-Diagrams/Blueprint-SDD-Diagrams.md`, `04-SDD/README.md`, `PROJECT-INDEX.md`, `PROJECT-CHECKLIST.md`, `PROJECT-MEMORY.md`, `PROJECT-TIMELINE.md`, `HANDOFF-TO-NEXT-HARNESS.md`, `README.md`, and `03-SRS/AGENTS.md` updated.
+
+### Punch list for the next re-export
+
+- Relabel Enter Email to Enter Email or Username, per FR-AC-01.
+- Add the resend branch after a wrong or expired 2FA code, per UC-01 extension 1d.
+- Add the password-rules check to the registration and recovery paths.
+- Align the R-5.1b end node with its postcondition wording.
+- Rename the two titles from Manage Login to Authenticate Access.
+
+---
 ## 2026-11-16, the SRS revised to Owner and Staff, and the R-5 canvases rebuilt
 
 ### The SRS revision

@@ -4,7 +4,7 @@
 
 **Last updated:** November 16, 2026, after the submittable SRS document was assembled and the Validation Board folder was reorganised. Every path below is current.
 
-**New in this pass, latest first.** The SRS is revised to **Owner and Staff**, the eleven R-5 activity canvases are regenerated as drawio, svg, and **png**, and `03-SRS/SRS-Document.docx` is exported. `03-SRS/SRS-Document.md` is the submittable SRS. `03-SRS/BA-Working/` holds the BA's draft, the professor's template, the corrections note, and the recovered figures. `03-SRS/archive/` holds the original PDFs. `Validation-Board/ValidationBoard-Transcription.md` is the board as searchable markdown. `Validation-Board/archive/` holds the superseded board material.
+**New in this pass, latest first.** The group-drawn Manage Login activity diagrams were approved and replaced the generated R-5.1 canvas as R-5.1a and R-5.1b, twelve canvases now. Two Authenticate Access swimlanes were generated for the SDD. The SRS is revised to **Owner and Staff**, the twelve R-5 activity canvases are regenerated as drawio, svg, and **png**, and `03-SRS/SRS-Document.docx` is exported. `03-SRS/SRS-Document.md` is the submittable SRS. `03-SRS/BA-Working/` holds the BA's draft, the professor's template, the corrections note, and the recovered figures. `03-SRS/archive/` holds the original PDFs. `Validation-Board/ValidationBoard-Transcription.md` is the board as searchable markdown. `Validation-Board/archive/` holds the superseded board material.
 
 > **Scope change, November 15, 2026, pending SRS revision.** Actors are Customer, Owner, and Staff. The six main functions are Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. `03-SRS/SRS.md` and its generated indexes are unchanged until the detailed use case is approved.
 
@@ -69,22 +69,22 @@
 
 | File | What it is |
 |---|---|
-| `ValidationBoard_Final_LeftSide.md` | **FINAL LEFT SIDE, as submitted.** Thirteen problems, the solutions, and the assumptions, plus the riskiest assumptions table. Revised from the draft: S4.1 replaced, A4.1 reworded, S9.5 note removed |
-| `ValidationBoard_Draft (Left Side).md` | The previous left side revision. Superseded by `ValidationBoard_Final_LeftSide.md` |
-| `ValidationBoard_Draft (Right Side).md` | The right side content. Twelve experiments with criteria, results, and learnings |
+| `TRACEABILITY-CHECKLIST.md` | **The manual checklist for walking a board problem to its feature.** Per-problem walk with tick boxes, counters, and open label conflicts. Written November 18, 2026 |
+| `ValidationBoard_Final_LeftSide.md` | **FINAL LEFT SIDE, as submitted.** Thirteen problems, the solutions, and the assumptions, plus the riskiest assumptions table |
+| `ValidationBoard-Transcription.md` | **The whole board as searchable markdown.** Corrected November 18, 2026 to mirror the final left side. The file to read instead of the images |
+| `ValidationBoard.md` | Consolidated status, the professor feedback compliance check, and the remaining draft issues. Its Staff solutions summary overstates the left side, see the checklist |
+| `ValidationBoard-Final-Board.png` | The whole board, rendered |
 | `ValidationBoard_Final_RightSide_1.png` | **FINAL RIGHT SIDE, rendered.** Experiments 1 to 5 in the Javelin board layout |
 | `ValidationBoard_Final_RightSide_2.png` | **FINAL RIGHT SIDE, rendered, detail view.** Shows the Learning column for Experiments 2 and 5. **A partial screenshot, not the whole board** |
-| `Validation Board Presentation - Group 4.pptx` | **THE PRESENTATION THAT WAS DELIVERED.** 19 slides. It is the clearest summary of the final board narrative, and slide 15 settles the experiment count |
+| `Validation Board Presentation - Group 4.pptx` | **THE PRESENTATION THAT WAS DELIVERED.** 19 slides. Slide 15 settles the experiment count |
 | `Flow of Script.md` | **AUTHORITATIVE SCRIPT.** The 45-minute recording flow, with part assignments across the team |
-| `VB_ProfFeedback.md` | The professor's feedback on the **previous** submission, plus the recording logistics. A checklist, since the drafts already address most of it |
-| `ActualValidationBoard.md` | **WORK IN PROGRESS, BEHIND.** Transcription of the canvas mid assembly. Thirteen problems, thirty assumptions, five experiments. Not the content |
-| `ValidationBoard.md` | Consolidated status, the professor-feedback compliance check, and the remaining draft issues |
-| `DEV1-Script-Brief.md` | The brief and draft script for DEV1, covering P13 and P3, with the context block for a new chat |
-| `ValidationBoard_Template.md` | The blank Javelin Board template |
-| `README-Forms.md` | Index of the live Google Forms, their success criteria, and the retired files |
-| `Form-1-Corrected-AppsScript.gs` | Apps Script for the reply-time form |
-| `Experiment-B-Cancellation-Audit.gs` | Apps Script for the mass-cancellation form |
-| `Experiment-C-Storage-Audit.gs` | Apps Script for the scattered-storage form |
+| `ValidationBoard_Script.md` and `DEV1-Script-Brief.md` | The recording script notes and the DEV1 brief covering P13 and P3 |
+| `VB_ProfFeedback.md` | The professor's feedback on the **previous** submission. A checklist, since the drafts already address most of it |
+| `Experiment_Booking Verification and Schedule Updates_Response.md` and `Experiment_Travel Booking Inquiry Experience Survey_Response.md` | The two experiment response exports |
+| `Experiment-3-Intake-Format.md` and `Fishbone-Methods-Branch.md` | Experiment 3 notes and the fishbone methods branch source |
+| `ValidationBoard_Template.md` and `README-Forms.md` | The blank Javelin template and the live Google Forms index |
+| `Form-1-Corrected-AppsScript.gs`, `Experiment-B-Cancellation-Audit.gs`, `Experiment-C-Storage-Audit.gs` | Apps Script for the three forms |
+| `archive/` | The draft left and right sides and the mid-assembly canvas transcription. Superseded by the final files |
 | `Experiment-3-Intake-Format.md` | The intake-format experiment and the booking-button findings |
 | `Experiment_Booking Verification and Schedule Updates_Response.md` | Full survey responses for the owner and staff booking verification form |
 | `Experiment_Travel Booking Inquiry Experience Survey_Response.md` | Full survey responses for the customer inquiry form |
@@ -119,7 +119,7 @@
 
 | Path | What it is |
 |---|---|
-| `02-Diagrams/MERMAID-DIAGRAMS.md` | **All eleven diagrams in one file, as Mermaid.** Open in Obsidian and each block renders. The fastest way to read or check a diagram without draw.io |
+| `02-Diagrams/MERMAID-DIAGRAMS.md` | **All twelve diagrams in one file, as Mermaid.** Open in Obsidian and each block renders. The fastest way to read or check a diagram without draw.io |
 | `02-Diagrams/mermaid/mmd/` | Raw `.mmd` source per diagram. Paste into mermaid.live |
 | `02-Diagrams/drawio/` | **Thirteen editable diagrams.** Figure R-3, the ten R-5 canvases, D2.1, and the D2.1 proposal. Open in draw.io, adjust, export PNG |
 | `02-Diagrams/svg/` | The same twelve as SVG previews. Open in a browser |
@@ -158,7 +158,7 @@ python 02-Diagrams/tools/build_d21.py
 | `CHANGELOG.md` | Dated changes to the SRS and the AI navigation layer |
 | `SRS-Reasoning-and-Guide.md` | **How the SRS was built and why.** The lesson review, the derivation rule, every judgement call, the seven open decisions, and the defence questions |
 | `Ed-R5-Activity-Diagram-Brief.md` | **The original Figure R-5 brief.** Narrative format, symbol rules, and drawing steps. Superseded for the flows by `R5-Steps-For-Aurora.md` |
-| `R5-Steps-For-Aurora.md` | **The reviewed R-5 blueprint.** Five functions and ten canvases, with Mermaid source, pre and post conditions, requirement traces, and the fixes to the two existing PNGs. Ready to send to Aurora |
+| `R5-Steps-For-Aurora.md` | **The reviewed R-5 blueprint.** Six functions and twelve canvases, with Mermaid source, pre and post conditions, requirement traces, and the fixes to the two existing PNGs. Ready to send to Aurora |
 | `tools/build_srs_index.py` | Generator for `SRS-MAP.md`, `REQUIREMENTS-INDEX.md`, `TRACEABILITY-MAP.md`, and `GLOSSARY.md` |
 | `tools/validate_docs.py` | Validator for punctuation, local links, Mermaid blocks, and requirement counts |
 | `README.md` | Human and AI entry point, requirement scheme, current state, and the traceability rule |
@@ -169,6 +169,11 @@ python 02-Diagrams/tools/build_d21.py
 |---|---|
 | `SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png` | Older detailed use case diagram. Manage Services only, five-function model, Admin actor. Superseded by the new D2.1 draft |
 | `SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png` | Swimlane diagram |
+| `SDD1 Grp4 - 3ITE-Swimlane-Login-Customer.drawio` with `.svg` and `.png` | Swimlane, Authenticate Access, Customer, November 17, 2026 |
+| `SDD1 Grp4 - 3ITE-Swimlane-Login-StaffOwner.drawio` with `.svg` and `.png` | Swimlane, Authenticate Access, Staff/Owner, November 17, 2026 |
+| `SDD1 Grp4 - 3ITE-SystemSequence-Login.drawio` with `.svg` and `.png` | System sequence diagram, Login, November 17, 2026 |
+| `SDD-LESSONS-GUIDE.md` | The distilled rules from every SDD lesson PDF |
+| `reference/` and `archive/` | Class samples and the manual template in reference, superseded Admin-era outputs in archive |
 | `SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
 | `README.md` | What belongs here, the figure status per SRS section 5.4, and what the STP takes from the SDD |
 
@@ -278,7 +283,7 @@ Compact reference so you do not have to reread the transcripts.
 - **The Module 7 lesson on the Software Test Plan documented** in `00-Lessons/Lesson_STP.md`, with the STP work area created in `05-STP/`
 
 **In progress:**
-- **SRS figures.** Figure R-3, the use case diagram, by Nae and Rick. Figure R-5, five functions and ten canvases, by Ed and Aurora. The blueprint is reviewed in `03-SRS/R5-Steps-For-Aurora.md`. Two canvases exist, eight are to draw
+- **SRS figures.** Figure R-3, the use case diagram, by Nae and Rick. Figure R-5, six functions and twelve canvases, by Ed and Aurora. The blueprint is reviewed in `03-SRS/R5-Steps-For-Aurora.md`. Two canvases exist, eight are to draw
 - **SDD figures.** Two exist: one detailed use case for Manage Services, one swimlane for Manage Booking. Both still use Admin. The SDD needs one combined five-function detailed use case and five swimlanes. The rest are listed in the checklist
 - Anonymization fixes, including the real business name that appears in the fishbone
 - The Customer riskiest assumption is still blank
@@ -421,8 +426,8 @@ SE/
     README.md
     SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png
     SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png
-    SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png
-    AppendixC_Software design document.pdf
+    reference/SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png
+    reference/AppendixC_Software design document.pdf
   05-STP/
     README.md
   tools/

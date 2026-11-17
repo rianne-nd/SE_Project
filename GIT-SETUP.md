@@ -55,6 +55,28 @@ If `git add -A` errors with `unable to stat 'CON'`, ignore it. That is a Windows
 
 ---
 
+
+---
+
+## Commit message convention, adopted November 18, 2026
+
+Every commit header uses **type(scope): summary**. The summary is imperative mood, starts lowercase, has no trailing period, and stays within 72 characters. The body lists what changed and why, one bullet per line.
+
+| Type | Use it for |
+|---|---|
+| feat | A new figure, section, requirement, or capability |
+| fix | A correction to existing content |
+| docs | Documentation only, no spec content change |
+| chore | Tooling, ignore rules, folder moves, generated files |
+
+The scope is the document or folder the commit is about, for example `srs`, `sdd`, `board`, `project`. One logical change per commit, so a figure and its documentation go together.
+
+Example from this repository:
+
+```text
+feat(srs): replace generated R-5.1 canvas with approved login pair
+```
+
 ## What is tracked
 
 | Included | Excluded |
