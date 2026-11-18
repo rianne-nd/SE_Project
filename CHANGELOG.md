@@ -10,6 +10,7 @@
 
 - New `03-SRS/R5-FEATURE-CHECKLIST.md`. It groups the functional requirements by activity diagram. Each of the twelve canvases lists every FR the SRS traces to it, phrased as what the drawn PNG must show, with tick boxes and the Must, Should, or Could priority. It also lists the four requirements with no canvas by design, the two canvases that carry no numbered requirements yet, and the excluded and deferred solutions that may not be drawn.
 - The mapping mirrors `TRACEABILITY-MAP.md` section 5, so the two stay consistent. `R5-Steps-For-Aurora.md` section 14 now points here for content, keeping that section as the drawing style check.
+- Same evening, reworked into tables. Every row now carries its evidence chain in a Traces to column, problem, to assumption, to solution, with the experiment result, copied from the Source column of the requirements index, so the trace map stays closed while drawing or checking a canvas.
 
 ---
 
