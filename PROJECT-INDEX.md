@@ -2,9 +2,9 @@
 
 **What this file is:** the map of this folder. Start here. It says what every file is, which one is authoritative, and what is still open.
 
-**Last updated:** November 16, 2026, after the submittable SRS document was assembled and the Validation Board folder was reorganised. Every path below is current.
+**Last updated:** November 18, 2026, after the diagram and board assets were reorganized into one home each and the authoritative transcriptions were placed. Every path below is current.
 
-**New in this pass, latest first.** The group-drawn Manage Login activity diagrams were approved and replaced the generated R-5.1 canvas as R-5.1a and R-5.1b, twelve canvases now. Two Authenticate Access swimlanes were generated for the SDD. The SRS is revised to **Owner and Staff**, the twelve R-5 activity canvases are regenerated as drawio, svg, and **png**, and `03-SRS/SRS-Document.docx` is exported. `03-SRS/SRS-Document.md` is the submittable SRS. `03-SRS/BA-Working/` holds the BA's draft, the professor's template, the corrections note, and the recovered figures. `03-SRS/archive/` holds the original PDFs. `Validation-Board/ValidationBoard-Transcription.md` is the board as searchable markdown. `Validation-Board/archive/` holds the superseded board material.
+**New in this pass, latest first.** The three authoritative transcriptions of the submitted board, fishbone, and use case images were moved beside their subjects, the four submitted board slides were copied into `Validation-Board/` as `ValidationBoard_Final_Slide1.png` to `_Slide4.png`, the duplicate `Group4-3ITE.pptx/` folder and the duplicate root question, workbook, and script files were removed, and SRS section 8.1 now records that the submitted board slides display Experiments 1 to 5 while the delivered deck presents the twelve. The group-drawn Manage Login activity diagrams were approved and replaced the generated R-5.1 canvas as R-5.1a and R-5.1b, twelve canvases now. Two Authenticate Access swimlanes were generated for the SDD. The SRS is revised to **Owner and Staff**, the twelve R-5 activity canvases are regenerated as drawio, svg, and **png**, and `03-SRS/SRS-Document.docx` is exported. `03-SRS/SRS-Document.md` is the submittable SRS. `03-SRS/BA-Working/` holds the BA's draft, the professor's template, the corrections note, and the recovered figures. `03-SRS/archive/` holds the original PDFs. `Validation-Board/ValidationBoard-Transcription.md` is the board as searchable markdown. `Validation-Board/archive/` holds the superseded board material.
 
 > **Scope change, November 15, 2026, pending SRS revision.** Actors are Customer, Owner, and Staff. The six main functions are Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. `03-SRS/SRS.md` and its generated indexes are unchanged until the detailed use case is approved.
 
@@ -70,9 +70,11 @@
 | File | What it is |
 |---|---|
 | `TRACEABILITY-CHECKLIST.md` | **The manual checklist for walking a board problem to its feature.** Per-problem walk with tick boxes, counters, and open label conflicts. Written November 18, 2026 |
+| `validation_board_current_state.md` | **THE SUBMITTED BOARD, TRANSCRIBED.** Authoritative transcription of the four final board slides. Experiments 1 to 5 with results and learning |
+| `ValidationBoard_Final_Slide1.png` to `_Slide4.png` | **The four submitted board slides**, board-named copies of the recovered figures `figure-2.png` to `figure-5.png` |
 | `ValidationBoard_Final_LeftSide.md` | **FINAL LEFT SIDE, as submitted.** Thirteen problems, the solutions, and the assumptions, plus the riskiest assumptions table |
 | `ValidationBoard-Transcription.md` | **The whole board as searchable markdown.** Corrected November 18, 2026 to mirror the final left side. The file to read instead of the images |
-| `ValidationBoard.md` | Consolidated status, the professor feedback compliance check, and the remaining draft issues. Its Staff solutions summary overstates the left side, see the checklist |
+| `ValidationBoard.md` | Consolidated status, the professor feedback compliance check, and the remaining draft issues. Its Staff solutions summary overstates the left side, see the checklist. The artefact note distinguishes the five experiments displayed on the submitted slides from the twelve-experiment working record |
 | `ValidationBoard-Final-Board.png` | The whole board, rendered |
 | `ValidationBoard_Final_RightSide_1.png` | **FINAL RIGHT SIDE, rendered.** Experiments 1 to 5 in the Javelin board layout |
 | `ValidationBoard_Final_RightSide_2.png` | **FINAL RIGHT SIDE, rendered, detail view.** Shows the Learning column for Experiments 2 and 5. **A partial screenshot, not the whole board** |
@@ -102,7 +104,6 @@
 | `Fishbone-Branch-Measurements.png` | Measurements branch crop |
 | `Activitydiagram_Grp4 - 3ITE-Booking.drawio.png` | Booking activity flow |
 | `Activitydiagram_Grp4 - 3ITE-Login.drawio.png` | Login activity flow |
-| `UseCase_Activity.png` | Use case and activity reference. Stale, Admin and four functions |
 | `Grp4_UseCase-[UPDATED] Use-Case.drawio.png` | **The revised use case diagram, uploaded November 15, 2026.** Three actors, Customer, Owner, and Staff, and six main functions. The new authoritative model, not yet reflected in Figure R-3 |
 | `D2.1-DetailedUseCaseDiagram.md` | **Transcription of D2.1.** Four pages. Every bubble, every connector, the nesting rule, the team decisions, and Mermaid |
 | `Detailed Use Case Diagram-Customer Detailed Use Case.drawio.png` | **The approved Customer detailed use case diagram, November 16, 2026** |
@@ -227,10 +228,10 @@ Use this when you need a fact and are not sure which file holds it.
 | Spare question options for Operations | `Questions/Operations_Question_Bank.md` |
 | The team's definitions of fact and assumption | `PROJECT-MEMORY.md`, section 1b |
 | What the survey responses showed | `PROJECT-MEMORY.md`, section 6b |
-| **The current problems, solutions, and assumptions** | `Validation-Board/ValidationBoard_Draft (Left Side).md` |
-| **Which experiment tests what, and its result** | `Validation-Board/ValidationBoard_Draft (Right Side).md` |
+| **The current problems, solutions, and assumptions** | `Validation-Board/ValidationBoard_Final_LeftSide.md`, transcribed in `Validation-Board/validation_board_current_state.md` |
+| **Which experiment tests what, and its result** | `Validation-Board/ValidationBoard-Transcription.md` section 3, the working record. The submitted slides display Experiments 1 to 5 |
 | **What to say in the recording, and in what order** | `Validation-Board/Flow of Script.md` |
-| **What to fix before recording** | `Validation-Board/ValidationBoard.md`, "Issues to fix before recording" |
+| **What the board drafts still need fixed** | `Validation-Board/ValidationBoard.md`, "Remaining issues in the final drafts" |
 | The Methods branch causes and their evidence | `Validation-Board/Fishbone-Methods-Branch.md` |
 | Raw survey answers, owner and staff | `Validation-Board/Experiment_Booking Verification and Schedule Updates_Response.md` |
 | Raw survey answers, customers | `Validation-Board/Experiment_Travel Booking Inquiry Experience Survey_Response.md` |
@@ -347,7 +348,6 @@ SE/
   PROJECT-TIMELINE.md
   SE Manual_VER3_2026.pdf
   Weekly Notes.pdf
-  Group4-3ITE.pptx/            unpacked presentation assets
   00-Lessons/
     Activity_SRS_Writing interview Questions.md
     Lesson_ValidationBoard.md
@@ -375,15 +375,15 @@ SE/
     Question_Critique_v1.md
     Operations_Question_Bank.md
   Validation-Board/
-    ActualValidationBoard.md
+    validation_board_current_state.md
+    ValidationBoard_Final_Slide1.png to Slide4.png
     VB_ProfFeedback.md
     Flow of Script.md
     ValidationBoard.md
     ValidationBoard_Final_LeftSide.md
     ValidationBoard_Final_RightSide_1.png
     ValidationBoard_Final_RightSide_2.png
-    ValidationBoard_Draft (Left Side).md
-    ValidationBoard_Draft (Right Side).md
+    ValidationBoard-Transcription.md
     DEV1-Script-Brief.md
     ValidationBoard_Template.md
     README-Forms.md
@@ -394,6 +394,11 @@ SE/
     Experiment_Booking Verification and Schedule Updates_Response.md
     Experiment_Travel Booking Inquiry Experience Survey_Response.md
     Fishbone-Methods-Branch.md
+    archive/
+      ValidationBoard-Draft-LeftSide.md
+      ValidationBoard-Draft-RightSide.md
+      ValidationBoard-Canvas-WorkInProgress.md
+      ValidationBoard-Snapshot-1 to 3.png
   02-Diagrams/
     README.md
     Fishbone-Final.md
@@ -404,7 +409,8 @@ SE/
     Fishbone-Branch-Measurements.png
     Activitydiagram_Grp4 - 3ITE-Booking.drawio.png
     Activitydiagram_Grp4 - 3ITE-Login.drawio.png
-    UseCase_Activity.png
+    fishbone_diagram_root_cause_analysis.md
+    use_case_diagram_system_functional_overview.md
     Blueprint-SRS-Diagrams.md
     Blueprint-SDD-Diagrams.md
   03-SRS/
@@ -424,10 +430,15 @@ SE/
       build_srs_index.py
   04-SDD/
     README.md
-    SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png
-    SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png
+    SDD-LESSONS-GUIDE.md
+    SDD1 Grp4 - 3ITE-Swimlane-Login-Customer.drawio with svg and png
+    SDD1 Grp4 - 3ITE-Swimlane-Login-StaffOwner.drawio with svg and png
+    SDD1 Grp4 - 3ITE-SystemSequence-Login.drawio with svg and png
     reference/SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png
     reference/AppendixC_Software design document.pdf
+    archive/
+      SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png
+      SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png
   05-STP/
     README.md
   tools/
@@ -469,17 +480,4 @@ A single file could not be moved or deleted by the tools: the original `Lesson_V
 - `JavilinValidationBoard.md` (copied to `Validation-Board/`)
 - `Requirements, instructions, and lesson/Lesson_ValidationBoard.md` (the blocked file)
 
-**Two more files to delete at the root, for the same reason.** They are duplicates of copies already under `Questions/`:
-
-- `Interview_Questions_Scoring_Matrix.xlsx`
-- `Question_Critique_v1.md`
-- `Operations_Question_Bank.md`
-
-**Two more at the root, duplicates of copies already under `tools/`:**
-
-- `build_matrix.py`
-- `build_matrix_v2.py`
-
-Once those five root files and the `_old-superseded` folder are deleted, the structure will match the diagram above exactly.
-
-**If you would rather have me finish it:** switch this session to full access temporarily and I can complete the deletions, or I can retry with a permission request. Either way, deleting the folder in File Explorer takes about five seconds and needs no approval.
+**Root duplicates, all removed.** `Operations_Question_Bank.md` and `Question_Critique_v1.md` were removed on November 18, 2026, then `Interview_Questions_Scoring_Matrix.xlsx`, `build_matrix.py`, and `build_matrix_v2.py` the same day, each byte-identical to the copy under `Questions/` or `tools/`. The root now matches the diagram above. `_old-superseded/` stays on disk by convention, excluded from git history.

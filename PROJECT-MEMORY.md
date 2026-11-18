@@ -256,14 +256,13 @@ Two forms were sent. The owner and staff form received **six responses**, three 
 
 ## 7. Current problems, assumptions, and solutions
 
-**The two draft files are the final board.** They were written after the professor's feedback.
+**Board status, updated November 18, 2026.** The submitted board is the four final slides, transcribed in `Validation-Board/validation_board_current_state.md` and copied there as `ValidationBoard_Final_Slide1.png` to `_Slide4.png`. They display 13 problems and Experiments 1 to 5. The working chain records 12 experiments, presented in the delivered deck, and remains the evidence base of the SRS. The drafts below are superseded and live in `Validation-Board/archive/`.
 
 | Version | Scope | Status |
 |---|---|---|
-| **The two drafts** | 13 problems, 38 assumptions, 12 experiments | **Final and authoritative.** `ValidationBoard_Draft (Left Side).md` and `(Right Side).md` |
-| **The canvas** | 13 problems, 30 assumptions, 15 solutions, 5 experiments | **Behind.** `ActualValidationBoard.md` is a transcription of the canvas mid assembly. The canvas will be built up from the drafts |
-
-**If the canvas and a draft disagree, the draft is correct.** The canvas is catching up, not the other way round.
+| **The submitted slides** | 13 problems, Experiments 1 to 5 with results and learning | **Final and authoritative.** Transcribed in `validation_board_current_state.md` |
+| **The working record** | 13 problems, 38 assumptions, 12 experiments | **The deck presented it.** `ValidationBoard-Transcription.md` section 3, drafts in `archive/` |
+| **The canvas** | 13 problems, 30 assumptions, 15 solutions, 5 experiments | **Behind.** `archive/ValidationBoard-Canvas-WorkInProgress.md` is a transcription of the canvas mid assembly |
 
 ### Where the canvas still lags the final drafts
 
@@ -1197,8 +1196,10 @@ The team decided the owner and the staff remain **one back-office actor, named A
 | `01-Interview/FollowUpQuestions_AndAnswers.md` | Written follow-up with the client, including consent |
 | `01-Interview/Interview_Synthesis_KeyFindings.md` | Full synthesis of the initial interview |
 | `Validation-Board/ValidationBoard_Final_LeftSide.md` | **FINAL LEFT SIDE, as submitted.** The revised version. Differs from the draft in three ways: S4.1 replaced with the visual indicator solution, A4.1 reworded to overlooked updates, and the S9.5 exclusion note removed |
-| `Validation-Board/ValidationBoard_Draft (Left Side).md` | The previous left side revision. Superseded by the final file above |
-| `Validation-Board/ValidationBoard_Draft (Right Side).md` | The right side content. Twelve experiments with criteria, results, and learnings |
+| `Validation-Board/archive/ValidationBoard-Draft-LeftSide.md` | The previous left side revision. Superseded by the final file above |
+| `Validation-Board/archive/ValidationBoard-Draft-RightSide.md` | The right side content. Twelve experiments with criteria, results, and learnings. The working record |
+| `Validation-Board/validation_board_current_state.md` | **THE SUBMITTED BOARD, TRANSCRIBED.** The four final slides as markdown. Experiments 1 to 5 |
+| `Validation-Board/ValidationBoard_Final_Slide1.png` to `_Slide4.png` | The four submitted board slides, copies of the recovered figures |
 | `Validation-Board/ValidationBoard_Final_RightSide_1.png` | **FINAL RIGHT SIDE, rendered.** Experiments 1 to 5 in the board layout |
 | `Validation-Board/ValidationBoard_Final_RightSide_2.png` | **FINAL RIGHT SIDE, rendered detail.** Shows the Learning column for Experiments 2 and 5 |
 | `02-Diagrams/Fishbone-Final.md` | **FINAL FISHBONE, transcribed.** Effect, four branches, every sub-cause, the gap analysis, and the anonymization issue |

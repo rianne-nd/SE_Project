@@ -6,7 +6,7 @@
 
 **Canonical source:** `03-SRS/SRS.md`, version 1.0. If any derived file disagrees, `SRS.md` wins.
 
-**Last prepared:** November 15, 2026.
+**Last prepared:** November 15, 2026. **Updated November 18, 2026:** the board and diagram assets were reorganized, the three authoritative transcriptions were placed beside their subjects, and SRS section 8.1 records the board versus deck experiment count. `PROJECT-INDEX.md` is the current map.
 
 **Repository:** https://github.com/rianne-nd/SE_Project, **private**. **Pushed and current.** `origin/main` matches the local `main`. On this machine the bundled `niugit` cannot complete TLS, so use the standard Git for Windows at `C:/Program Files/Git/cmd/git.exe` for any push. Commit history plus `CHANGELOG.md` at the root.
 
@@ -313,7 +313,7 @@ Updated for the five-function SDD status.
 | `Blueprint-SDD-Diagrams.md` | Five swimlanes and one combined detailed use case |
 | `Fishbone-Final.md` | Final fishbone transcription |
 | `Fishbone-Diagram-Final-Full.png` | Final fishbone image. Still contains the real business name |
-| `UseCase_Activity.png` | Older use case reference. Stale: Admin, four functions, subfunction side notes |
+| `fishbone_diagram_root_cause_analysis.md` and `use_case_diagram_system_functional_overview.md` | The authoritative transcriptions of the submitted fishbone and use case images. The older `UseCase_Activity.png` reference was removed on November 18, 2026 |
 | `Activitydiagram_Grp4 - 3ITE-Login.drawio.png` | Existing Login activity PNG |
 | `Activitydiagram_Grp4 - 3ITE-Booking.drawio.png` | Existing Booking customer activity PNG |
 | `README.md` | What belongs here and the figure status |
@@ -324,9 +324,9 @@ Updated for the five-function SDD status.
 |---|---|
 | `README.md` | Figure status and requirements |
 | `reference/AppendixC_Software design document.pdf` | The manual template |
-| `Creating SDD diagrams.pdf` | Course reading |
-| `SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png` | Existing detailed use case. Manage Services only, uses Admin |
-| `SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png` | Existing swimlane. Manage Booking only, uses Admin |
+| `Readings for sequence diagram/Creating SDD diagrams.pdf` | Course reading. The duplicate copy at the folder root was removed on November 18, 2026 |
+| `archive/SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png` | Existing detailed use case. Manage Services only, uses Admin. Superseded, in archive |
+| `archive/SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png` | Existing swimlane. Manage Booking only, uses Admin. Superseded, in archive |
 | `reference/SAMPLE_SDD diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
 | `reference/SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
 
@@ -357,7 +357,7 @@ Record the decision in `SRS.md` section 8.1 or section 9, then update the affect
 
 ### 7.2 Redraw the three stale PNGs
 
-**1. `02-Diagrams/UseCase_Activity.png` becomes Figure R-3. GENERATED.**
+**1. Figure R-3, the use case diagram.** The older `UseCase_Activity.png` reference was removed on November 18, 2026. See `PROJECT-CHECKLIST.md` section 2.2 for the current figure state.
 
 A new `.drawio` and `.svg` exist at `02-Diagrams/drawio/R-3-UseCaseDiagram.drawio` and `02-Diagrams/svg/R-3-UseCaseDiagram.svg`. It shows Customer and Admin and all five main functions. The remaining work is to export a PNG and confirm it against this list:
 

@@ -68,15 +68,24 @@ Actors are now **Customer, Owner, and Staff**, and `Admin` is retired. The **six
 - [ ] Align the R-5.1b end node wording, Display Homepage, with the postcondition, respective dashboards
 - [ ] Rename the two PNG titles from Manage Login to Authenticate Access on the next re-export, and file the drawing sources in 02-Diagrams
 
+**New items from the November 18, 2026 structure and transcription sync.**
+
+- [x] Move the three authoritative transcriptions beside their subjects, board to Validation-Board, fishbone and use case to 02-Diagrams
+- [x] Copy the four submitted board slides into Validation-Board as ValidationBoard_Final_Slide1 to Slide4
+- [x] Remove the duplicate Group4-3ITE.pptx folder, the root question files, the root scoring workbook, the root build scripts, and the duplicate SDD course PDF
+- [x] Record the board versus deck experiment count in SRS.md section 8.1 and the board documents
+- [x] Update every reference to the removed UseCase_Activity.png and the moved files
+- [ ] Team confirms the SRS header Basis row, the submitted board displays five experiments, the deck carries the twelve
+
 ### 2.1 By deliverable
 
 | # | Deliverable | State | Notes |
 |---|---|---|---|
 | 1 | SPMP | Not in this folder | The manual's SE1 document 1. Confirm with the PM |
 | 2 | Requirements evidence | **Done** | Transcript, follow-up, synthesis, 6 owner and staff responses, 7 customer responses |
-| 3 | Validation Board | **Done, delivered** | 13 problems, 12 experiments: 4 pivots, 5 perseveres, 3 pending |
+| 3 | Validation Board | **Done, delivered** | 13 problems. The submitted board slides display 5 experiments. The working chain records 12, 4 pivots, 5 perseveres, 3 pending, presented in the deck |
 | 4 | Fishbone diagram | **Done** | Two fixes pending, see 2.5 |
-| 5 | SRS | **Text complete. Figures generated.** | 45 FR across 8 modules, 30 NFR, 10 use cases, 17 entities. Figure R-3 and all ten R-5 canvases exist as `.drawio` and `.svg`. PNG export outstanding. Six open decisions |
+| 5 | SRS | **Text complete. Figures generated.** | 45 FR across 8 modules, 30 NFR, 10 use cases, 17 entities. Figure R-3 and all twelve R-5 canvases exist as `.drawio`, `.svg`, and `.png`. Seven open decisions |
 | 6 | SDD | **In progress** | Two figures exist. The rest are listed in 2.3 |
 | 7 | STP | **Not started** | Taught in Module 7. The manual template is Appendix D. The fourth and last SE1 document |
 

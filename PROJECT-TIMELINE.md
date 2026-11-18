@@ -227,6 +227,16 @@ A requirement whose experiment pivoted does not exist. That is why three solutio
 
 ---
 
+## Stage 10. The structure and transcription sync, November 18, 2026
+
+**What happened.** The three authoritative transcriptions of the submitted board, fishbone, and use case images moved beside their subjects, the four submitted board slides were copied into `Validation-Board/` under board names, and the duplicate deck, question, workbook, and script files were removed. SRS section 8.1 now records that the submitted board slides display Experiments 1 to 5 while the delivered deck presents the twelve working experiments, verified against deck slide 15.
+
+**Why.** The recovered figures had become the authoritative record of what was submitted, and the folder layout had drifted from the index. One home per artefact keeps the traceability walk honest.
+
+**Where it is now.** The board transcription and slides are in `Validation-Board/`, the fishbone and use case transcriptions are in `02-Diagrams/`, the canonical figures stay in `03-SRS/BA-Working/figures/`, and `PROJECT-INDEX.md` maps all of it.
+
+---
+
 ## The one-line summary
 
 **Interview, then Validation Board, then recording and feedback, then the finalized board and fishbone, then SRS, then SDD, then STP, then the proposal defense. SE2 is coding, testing, deployment, maintenance, and the sign-off.**

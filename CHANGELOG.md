@@ -6,6 +6,29 @@
 
 ---
 
+## 2026-11-18, the structure and transcription sync
+
+### What moved
+
+- The three authoritative transcriptions of the submitted images moved beside their subjects. `validation_board_current_state.md` to `Validation-Board/`, `fishbone_diagram_root_cause_analysis.md` and `use_case_diagram_system_functional_overview.md` to `02-Diagrams/`.
+- The four submitted board slides were copied into `Validation-Board/` as `ValidationBoard_Final_Slide1.png` to `_Slide4.png`, byte-identical to the canonical `figure-2.png` to `figure-5.png` in `03-SRS/BA-Working/figures/`, which were updated to the finalized high-resolution set.
+- Why the Validation Board folder held no copies of figure-2 to figure-5: the four images were recovered on November 16 from the base64 images inside the BA draft and kept as SRS working assets. With the transcription confirming them as the submitted board, they now also live in the board folder under board names.
+
+### What was removed
+
+- The `Group4-3ITE.pptx/` folder, three byte-identical deck copies.
+- Root duplicates of `Operations_Question_Bank.md`, `Question_Critique_v1.md`, `Interview_Questions_Scoring_Matrix.xlsx`, `build_matrix.py`, and `build_matrix_v2.py`, each identical to the folder copy.
+- The duplicate `Creating SDD diagrams.pdf` at the `04-SDD` root.
+- The stale `02-Diagrams/UseCase_Activity.png` reference image, with its six references updated.
+
+### What was recorded
+
+- SRS section 8.1 and the board documents now distinguish the submitted board slides, which display Experiments 1 to 5, from the twelve-experiment working record that the delivered deck presented. Deck slide 15 was verified: four pivots, five perseveres, three pending.
+- `Fishbone-Final.md` carries a supersession note pointing at the authoritative transcription and its three grouping corrections.
+- `validate_docs.py` exempts the two verbatim image transcriptions from the deliverable-prose punctuation rule. Validator: PASS.
+
+---
+
 ## 2026-11-18, the traceability audit and the manual checklist
 
 ### What was checked

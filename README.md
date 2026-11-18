@@ -46,15 +46,16 @@ Commit history is the line-by-line record. [`CHANGELOG.md`](CHANGELOG.md) is the
 
 ## Diagrams
 
-**Want to read a diagram without opening draw.io?** Open [`02-Diagrams/MERMAID-DIAGRAMS.md`](02-Diagrams/MERMAID-DIAGRAMS.md). Every diagram in the project as Mermaid source, all eleven in one file. Render it in Obsidian and each block draws itself.
+**Want to read a diagram without opening draw.io?** Open [`02-Diagrams/MERMAID-DIAGRAMS.md`](02-Diagrams/MERMAID-DIAGRAMS.md). Every diagram in the project as Mermaid source, all twelve in one file. Render it in Obsidian and each block draws itself.
 
 | Path | What it holds |
 |---|---|
-| `02-Diagrams/MERMAID-DIAGRAMS.md` | **All eleven diagrams in one file**, with an index and every precondition and postcondition |
+| `02-Diagrams/MERMAID-DIAGRAMS.md` | **All twelve diagrams in one file**, with an index and every precondition and postcondition |
 | `02-Diagrams/mermaid/` | One file per diagram, each with a table of every connector |
 | `02-Diagrams/mermaid/mmd/` | The raw `.mmd` source. Paste into mermaid.live to render online |
 | `02-Diagrams/drawio/` | The editable `.drawio` files, which are the submission |
 | `02-Diagrams/svg/` | SVG previews of the same diagrams |
+| `02-Diagrams` transcriptions | `fishbone_diagram_root_cause_analysis.md` and `use_case_diagram_system_functional_overview.md`, the authoritative transcriptions of the submitted images |
 
 ## Folders
 
@@ -62,15 +63,15 @@ Commit history is the line-by-line record. [`CHANGELOG.md`](CHANGELOG.md) is the
 |---|---|
 | `00-Lessons/` | Class lessons, rubrics, and course rules extracted from the PM's weekly notes |
 | `01-Interview/` | The client interview transcript, follow-up answers, synthesis, and interview guide |
-| `02-Diagrams/` | The fishbone, activity and use case diagrams, and the diagram blueprints |
+| `02-Diagrams/` | The fishbone, activity and use case diagrams, the diagram blueprints, and the authoritative transcriptions of the submitted fishbone and use case images |
 | `03-SRS/` | The Software Requirements Specification, version 1.0, the R-5 blueprint, and the AI navigation layer |
 | `04-SDD/` | The Software Design Description work area: use case, swimlane, and the upcoming figures |
 | `05-STP/` | The Software Test Plan work area. The next document to write |
 | `Questions/` | The interview question bank, scoring matrix, and critique |
-| `Validation-Board/` | The finalized Javelin board, experiments, survey responses, and the delivered deck |
+| `Validation-Board/` | The finalized Javelin board, its transcription and the four submitted board slides, experiments, survey responses, and the delivered deck |
 | `tools/` | Generator scripts and diagnostics. Safe to ignore for the project itself |
 
-## Status, November 15, 2026
+## Status, November 18, 2026
 
 | Phase | State |
 |---|---|
