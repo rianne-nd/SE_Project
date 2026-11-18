@@ -1,0 +1,117 @@
+flowchart TD
+    %% ==================== ENTRY & NAVIGATION ====================
+    N2((Start)) --> N3([Access Website])
+    N3 --> N4([Display Login Page])
+    N5((B)) --> N4
+    N6((A)) --> N4
+
+    N4 --> N59{"Forgot Password?"}
+    N59 -->|Yes| N60((C))
+    N59 -->|No| N7{"Has An Existing Account?"}
+    N7 -->|No| N13([Click Create Account Button])
+    N7 -->|Yes| N57([Enter Email])
+
+    %% ==================== CUSTOMER REGISTRATION FLOW ====================
+    N13 --> N14([Display Registration Form])
+    N14 --> N15([Enter User Details])
+    N15 --> N16{" "}
+    N16 --> N17([Enter Password])
+    N17 --> N18([Confirm Password])
+    N18 --> N19{"Meets Password Rules?"}
+    N19 -->|No| N20([Display Password Rule Failed])
+    N20 --> N16
+
+    N19 -->|Yes| N21{"Do Passwords Match?"}
+    N21 -->|No| N22(["Display Error Message 'Passwords Do Not Match'"])
+    N22 --> N16
+
+    N21 -->|Yes| N23([Click Submit Registration Button])
+    N23 --> N170{"Is Email Already Registered?"}
+    N170 -->|Yes| N171(["Display Error Message 'Email Already Registered'"])
+    N171 --> N15
+
+    N170 -->|No| N24([Send Email Verification Code])
+    N24 --> N25{"Resend Verification Code?"}
+    N25 -->|Yes| N180{"Cooldown Timer Finished?"}
+    N180 -->|No| N181([Display Cooldown Timer])
+    N181 --> N180
+    N180 -->|Yes| N24
+
+    N25 -->|No| N26([Enter Verification Code])
+    N26 --> N27([Click Verify Code Button])
+    N27 --> N28{"Code Correct and Unexpired?"}
+    N28 -->|No| N29(["Display Error Message 'Invalid/Expired Code'"])
+    N29 --> N25
+
+    N28 -->|Yes| N30([Save New Account])
+    N30 --> N31([Redirect to Login Page])
+    N31 --> N32((B))
+
+    %% ==================== CUSTOMER LOGIN & 2FA FLOW ====================
+    N57 --> N58([Enter Password])
+    N58 --> N169([Click Login Button])
+    N169 --> N61{"Valid Credentials?"}
+
+    %% Failed Login & Lockout Subflow
+    N61 -->|No| N69(["Display Error Message 'Invalid Credentials'"])
+    N69 --> N70([Log Failed Attempt])
+    N70 --> N71([Increment Failed Attempt Count])
+    N71 --> N72{"Is Attempt Count >= 3?"}
+    N72 -->|No| N4
+    N72 -->|Yes| N73([Calculate Cooldown Timer])
+    N73 --> N74([Display Cooldown Timer])
+    N74 --> N75{"Cooldown Timer Finished?"}
+    N75 -->|No| N74
+    N75 -->|Yes| N4
+
+    %% 2FA & Session Initialization
+    N61 -->|Yes| N102([Send 2FA Code to Email])
+    N102 --> N103{"Resend 2FA Code?"}
+    N103 -->|Yes| N185{"Cooldown Timer Finished?"}
+    N185 -->|No| N186([Display Cooldown Timer])
+    N186 --> N185
+    N185 -->|Yes| N102
+
+    N103 -->|No| N104([Enter 2FA Code])
+    N104 --> N105([Click Verify 2FA Button])
+    N105 --> N106{"2FA Code Correct and Unexpired?"}
+    N106 -->|No| N107(["Display Error Message 'Invalid/Expired 2FA'"])
+    N107 --> N103
+    N106 -->|Yes| N108([Initialize Authenticated Session])
+    N108 --> N109([Display Customer Homepage])
+    N109 --> N110(((End)))
+
+    %% ==================== FORGOT PASSWORD FLOW ====================
+    N123((C)) --> N124([Click Forgot Password Link])
+    N124 --> N125([Enter Registered Email])
+    N125 --> N126([Click Send Reset Code Button])
+    N126 --> N172{"Is Email Registered?"}
+    N172 -->|No| N173(["Display Error Message 'Email Not Found'"])
+    N173 --> N125
+
+    N172 -->|Yes| N127([Send Password Reset Code to Registered Email])
+    N127 --> N128{"Resend Reset Code?"}
+    N128 -->|Yes| N195{"Cooldown Timer Finished?"}
+    N195 -->|No| N196([Display Cooldown Timer])
+    N196 --> N195
+    N195 -->|Yes| N127
+
+    N128 -->|No| N129([Enter Reset Code])
+    N129 --> N130([Click Verify Code Button])
+    N130 --> N131{"Reset Code Correct and Unexpired?"}
+    N131 -->|No| N132(["Display Error Message 'Invalid/Expired Code'"])
+    N132 --> N128
+
+    N131 -->|Yes| N133{" "}
+    N133 --> N134([Enter New Password])
+    N134 --> N135([Confirm New Password])
+    N135 --> N136{"Meets Password Rules?"}
+    N136 -->|No| N137([Display Password Rule Failed])
+    N137 --> N133
+    N136 -->|Yes| N138{"Do Passwords Match?"}
+    N138 -->|No| N139(["Display Error Message 'Passwords Do Not Match'"])
+    N139 --> N133
+    N138 -->|Yes| N140([Click Submit Password Button])
+    N140 --> N141([Update Password])
+    N141 --> N142([Redirect to Login Page])
+    N142 --> N143((A))
