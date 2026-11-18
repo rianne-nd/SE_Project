@@ -1,14 +1,14 @@
 """Generate activity diagrams as .drawio and .svg from a compact spec.
 
 No external dependencies. Output:
-  02-Diagrams/drawio/<file>.drawio   open in draw.io, edit, export PNG
-  02-Diagrams/svg/<file>.svg         preview in a browser or embed in docs
+  02-Diagrams/SRS/drawio/<file>.drawio   open in draw.io, edit, export PNG
+  02-Diagrams/SRS/svg/<file>.svg         preview in a browser or embed in docs
 """
 
 import os, html
 
-OUT_DRAWIO = os.path.join(os.path.dirname(__file__), "..", "drawio")
-OUT_SVG = os.path.join(os.path.dirname(__file__), "..", "svg")
+OUT_DRAWIO = os.path.join(os.path.dirname(__file__), "..", "SRS", "drawio")
+OUT_SVG = os.path.join(os.path.dirname(__file__), "..", "SRS", "svg")
 
 THEME = {
     "bg": "#ffffff",

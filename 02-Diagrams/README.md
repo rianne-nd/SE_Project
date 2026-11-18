@@ -42,38 +42,35 @@ The diagrams depend on one another, so the order is enforced.
 - **Anonymize.** The client is **Client A**. Never the real business name. The current fishbone still says the real name and must be fixed.
 - **Trace every diagram back to a problem.** If a diagram element does not come from a Validation Board problem or a client statement, label it as inferred.
 
-## Current contents
+## Layout, November 18, 2026
 
-| File | What it is |
+The diagrams are split by document. Each side keeps the same three formats: Mermaid source with connector tables, editable `.drawio`, and the `.svg` and `.png` exports.
+
+| Folder | What it holds |
 |---|---|
-| `Fishbone-Final.md` | Transcription of the finalized fishbone, four branches |
-| `Fishbone-Diagram-Final-Full.png` | The finalized full diagram |
-| `Fishbone-Branch-*.png` | Crop of each branch |
-| `fishbone_diagram_root_cause_analysis.md` | **Authoritative fishbone transcription, November 18, 2026.** Transcribed from the submitted image (`figure-1.png`, held in `../03-SRS/BA-Working/figures/`), with three grouping corrections against `Fishbone-Final.md` and the anonymization alerts |
-| `Activitydiagram_Grp4 - 3ITE-Booking.drawio.png` | Booking activity flow |
-| `Activitydiagram_Grp4 - 3ITE-Login.drawio.png` | Login activity flow |
-| `Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png` | **The revised use case diagram, November 16, 2026.** Customer, Owner, and Staff, six main functions led by Authenticate Access. This is the current R-3 model |
-| `Grp4_UseCase-[UPDATED] Use-Case.drawio.png` | Superseded by the 2.0 version |
-| `use_case_diagram_system_functional_overview.md` | **Authoritative use case transcription, November 18, 2026.** The submitted diagram as an actor matrix, per-actor sub-use-case lists, and an RBAC comparison table, transcribed from the submitted image (`figure-6.png`) |
-| `D2.1-DetailedUseCaseDiagram.md` | **Transcription of D2.1.** Four pages, Combined, Customer, Owner, and Staff. Every bubble, every connector, the nesting rule, the team decisions, and Mermaid |
-| `Detailed Use Case Diagram-Customer Detailed Use Case.drawio.png` | **The approved Customer detailed use case diagram, November 16, 2026** |
-| `Detailed Use Case Diagram-Owner Detailed Use Case.drawio.png` | **The approved Owner detailed use case diagram, November 16, 2026** |
-| `Detailed Use Case Diagram-Staff Detailed Use Case.drawio.png` | **The approved Staff detailed use case diagram, November 16, 2026** |
-| `Grp4_UseCase-Notes _ Detailed Use-Case.drawio.png` | Class reference. The detailed use case example |
-| `Grp4_UseCase_[Example] DetailedUseCaseDiagram.drawio.xml` | Class reference. The example drawio source, used for the shape styles |
-| `Blueprint-SRS-Diagrams.md` | Blueprint for Figure R-3, the use case diagram, with the drawing convention and the canvas map. For the activity flows, use `../03-SRS/R5-Steps-For-Aurora.md` |
-| `Blueprint-SDD-Diagrams.md` | Blueprint for the SDD diagrams, six swimlanes and the detailed use case, revised to the November 16 model with Authenticate Access and four pages |
-| `svg/Activity Diagram-Manage Login for Customer.drawio.png` | **The approved R-5.1a canvas, November 17, 2026.** Canonical copy: `svg/R-5.1a-AuthenticateAccess-Customer.png` |
-| `svg/Activity Diagram-Manage Login for Staff_Owner.drawio.png` | **The approved R-5.1b canvas, November 17, 2026.** Canonical copy: `svg/R-5.1b-AuthenticateAccess-OwnerStaff.png` |
-| `Grp4_UseCase-Notes _ Swimlane.drawio.png` and `Grp4_UseCase-Notes_Swimlane.drawio.xml` | Class reference for the swimlane style. The two generated swimlanes follow its lane structure |
-| `archive/` | The retired generated R-5.1 canvas and its drawio, svg, png, and Mermaid files |
+| `SRS/` | **The SRS figure set.** The fishbone, Figure R-1, with both transcriptions and the branch crops, the use case transcription, and the three format folders |
+| `SRS/mermaid/` | One renderable file per R-3 and R-5 canvas, each with a connector table, plus `mmd/` holding the raw `.mmd` |
+| `SRS/svg/` | The R-3 and R-5 exports, the group-drawn use case and activity PNGs, and the Manage Login pair awaiting its retitle |
+| `SRS/drawio/` | The editable R-3 and R-5 canvas sources, the submission format |
+| `SRS/archive/` | The retired generated R-5.1 canvas |
+| `SDD/` | **The SDD figure set**, moved here from `04-SDD` on November 18, 2026 |
+| `SDD/mermaid/` | The D2.1 transcription with its Mermaid and connector tables |
+| `SDD/svg/` | The four-page D2.1 exports, the approved per-actor detailed use case PNGs, and the SDD1 swimlane and SSD exports |
+| `SDD/drawio/` | The D2.1 and SDD1 editable sources |
+| `SDD/reference/` | Class reference samples for the detailed use case and swimlane styles |
+| `SDD/archive/` | The superseded Admin-era SDD figures |
+| `tools/` | The generators. They write into `SRS/` and `SDD/` |
+
+The blueprints and the Mermaid index stay at the folder root: `Blueprint-SRS-Diagrams.md`, `Blueprint-SDD-Diagrams.md`, and `MERMAID-DIAGRAMS.md`. For the activity flows, use `../03-SRS/R5-Steps-For-Aurora.md`.
 
 ## Generated diagram files
 
 | Folder | Contents |
 |---|---|
-| `drawio/` | Editable `.drawio` source for Figure R-3, the remaining R-5 canvases, with the retired generated R-5.1 source in `archive/`, and the four-page D2.1. Open in draw.io, adjust, then export a PNG |
-| `svg/` | An SVG preview of each of the same diagrams. Open in a browser or embed in a document |
+| `SRS/drawio/` | Editable `.drawio` source for Figure R-3 and the ten generated R-5 canvases. Open in draw.io, adjust, then export a PNG |
+| `SRS/svg/` | SVG and PNG exports of the same diagrams, beside the group-drawn use case and activity PNGs |
+| `SDD/drawio/` | The four-page D2.1 and the three SDD1 figures, Swimlane Login Customer, Swimlane Login Staff and Owner, and the Login SSD |
+| `SDD/svg/` | Their SVG and PNG exports, plus the approved per-actor detailed use case PNGs |
 | `tools/` | The generators. `build_r5.py` reads the Mermaid in `03-SRS/R5-Steps-For-Aurora.md`, `build_r3.py` builds the use case diagram, `build_d21.py` builds the four-page detailed use case diagram, `build_diagrams.py` holds the drawing code |
 
 **Regenerate everything.**

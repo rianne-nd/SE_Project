@@ -1,8 +1,8 @@
 """Regenerate the per-diagram Mermaid files and MERMAID-DIAGRAMS.md from the R-5 blueprint.
 
 Reads the Mermaid blocks in 03-SRS/R5-Steps-For-Aurora.md and writes:
-  02-Diagrams/mermaid/<canvas>-<Title>.md   one renderable file per canvas, with a connector table
-  02-Diagrams/mermaid/mmd/<canvas>.mmd      raw source for mermaid.live
+  02-Diagrams/SRS/mermaid/<canvas>-<Title>.md   one renderable file per canvas, with a connector table
+  02-Diagrams/SRS/mermaid/mmd/<canvas>.mmd      raw source for mermaid.live
   02-Diagrams/MERMAID-DIAGRAMS.md           every canvas in one file
 
 Any R-5 file in mermaid/ or mmd/ that no longer has a canvas is removed.
@@ -19,8 +19,8 @@ from mermaid_flow import parse_mermaid
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.normpath(os.path.join(HERE, "..", "..", "03-SRS", "R5-Steps-For-Aurora.md"))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
-MD_DIR = os.path.join(ROOT, "mermaid")
-MMD_DIR = os.path.join(ROOT, "mermaid", "mmd")
+MD_DIR = os.path.join(ROOT, "SRS", "mermaid")
+MMD_DIR = os.path.join(ROOT, "SRS", "mermaid", "mmd")
 INDEX = os.path.join(ROOT, "MERMAID-DIAGRAMS.md")
 
 NL = chr(10)

@@ -122,7 +122,7 @@ The flow, the pre and post conditions, the Mermaid source, and the requirement t
 | Manage Account | R-5.5b | Owner and Staff | Generated |
 | Manage Logs | R-5.6 | Owner | Generated |
 
-**File names.** The generator writes them, for example `R-5.3b-ManageBookingOwnerAndStaffSide.drawio`, with the SVG beside it in `02-Diagrams/svg/`. Regenerate with `python 02-Diagrams/tools/build_r5.py`.
+**File names.** The generator writes them, for example `R-5.3b-ManageBookingOwnerAndStaffSide.drawio`, with the SVG beside it in `02-Diagrams/SRS/svg/`. Regenerate with `python 02-Diagrams/tools/build_r5.py`.
 
 ---
 

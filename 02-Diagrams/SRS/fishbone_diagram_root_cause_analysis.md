@@ -6,7 +6,7 @@
 **Team:** ABUDA | AQUINO | CIAR | MUÑOZ | NUESTRO | PUNO | REYES | SANTOS  
 **Course / Section:** Group 4 – Software Engineering | 3ITE
 
-> **Repository note, November 18, 2026.** The transcription source image is held as `../03-SRS/BA-Working/figures/figure-1.png`. This file now sits beside `Fishbone-Final.md` in `02-Diagrams`. Where the two disagree, this transcription wins, per the grouping corrections at the end of this file.
+> **Repository note, November 18, 2026.** The transcription source image is held as `../03-SRS/BA-Working/figures/figure-1.png`. This file sits beside `Fishbone-Final.md` in `02-Diagrams/SRS`. Where the two disagree, this transcription wins, per the grouping corrections at the end of this file.
 
 > **Pre-SRS / SDD Cleanup Alerts:**
 > 1. **Client Anonymization:** The **Methods** branch currently mentions **"Boracay Jade"** by name. Replace this with **Client A** before embedding the diagram or text into the SRS or SDD.

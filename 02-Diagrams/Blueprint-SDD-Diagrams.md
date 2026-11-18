@@ -54,7 +54,7 @@ canvases R-5.1a and R-5.1b. Files in `../04-SDD/`:
 | **Source flows** | `../03-SRS/R5-Steps-For-Aurora.md` sections R-5.1a and R-5.1b. Their connector tables are the definitive arrow lists |
 
 **Style.** The lane structure and node styles follow the class sample
-`../02-Diagrams/Grp4_UseCase-Notes _ Swimlane.drawio.png`: pale yellow actions, yellow
+`../02-Diagrams/SDD/reference/Grp4_UseCase-Notes _ Swimlane.drawio.png`: pale yellow actions, yellow
 decisions, red orthogonal connectors, a black start, and a ringed end state.
 
 ### 2.2 Swimlane, Manage Services

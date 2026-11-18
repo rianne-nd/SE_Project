@@ -5,7 +5,7 @@ with M and L, and text, so a full SVG engine is not needed. Marker arrowheads ar
 as triangles at the end of each stroked path.
 
 Usage: python 02-Diagrams/tools/svg_to_png.py [name ...]
-With no arguments it converts every svg in 02-Diagrams/svg.
+With no arguments it converts every svg in 02-Diagrams/SRS/svg.
 """
 
 import os
@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SVG_DIR = os.path.normpath(os.path.join(HERE, "..", "svg"))
+SVG_DIR = os.path.normpath(os.path.join(HERE, "..", "SRS", "svg"))
 NS = "http://www.w3.org/2000/svg"
 FONT_CANDIDATES = [
     "C:/Windows/Fonts/arial.ttf",

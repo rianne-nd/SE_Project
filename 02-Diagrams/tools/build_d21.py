@@ -21,9 +21,9 @@ NL = chr(10)
 BT = chr(96)
 FENCE = BT * 3
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT_DRAWIO = os.path.normpath(os.path.join(HERE, "..", "drawio"))
-OUT_SVG = os.path.normpath(os.path.join(HERE, "..", "svg"))
-OUT_MD = os.path.normpath(os.path.join(HERE, "..", "D2.1-DetailedUseCaseDiagram.md"))
+OUT_DRAWIO = os.path.normpath(os.path.join(HERE, "..", "SDD", "drawio"))
+OUT_SVG = os.path.normpath(os.path.join(HERE, "..", "SDD", "svg"))
+OUT_MD = os.path.normpath(os.path.join(HERE, "..", "SDD", "mermaid", "D2.1-DetailedUseCaseDiagram.md"))
 
 FILL = "#ffffff"
 STROKE = "#000000"
