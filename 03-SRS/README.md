@@ -21,7 +21,7 @@ Design figures belong in `../04-SDD`. Raw interview and board evidence stays in 
 | An AI agent | [`AGENTS.md`](AGENTS.md) |
 | A human reviewer | [`SRS.md`](SRS.md) |
 | Preparing a defense | [`SRS-Reasoning-and-Guide.md`](SRS-Reasoning-and-Guide.md) |
-| Drawing or checking R-5 | [`R5-Steps-For-Aurora.md`](R5-Steps-For-Aurora.md) |
+| Drawing or checking R-5 | [`R5-Steps-For-Aurora.md`](R5-Steps-For-Aurora.md) for the flows, [`R5-FEATURE-CHECKLIST.md`](R5-FEATURE-CHECKLIST.md) for what each canvas must show |
 | Looking for one requirement | [`REQUIREMENTS-INDEX.md`](REQUIREMENTS-INDEX.md) |
 | Looking for the evidence behind a requirement | [`TRACEABILITY-MAP.md`](TRACEABILITY-MAP.md) and [`SOURCES.md`](SOURCES.md) |
 | Looking for a term, actor, or status value | [`GLOSSARY.md`](GLOSSARY.md) |

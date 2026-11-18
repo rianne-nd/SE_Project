@@ -162,6 +162,7 @@ python 02-Diagrams/tools/build_d21.py
 | `SRS-Reasoning-and-Guide.md` | **How the SRS was built and why.** The lesson review, the derivation rule, every judgement call, the seven open decisions, and the defence questions |
 | `Ed-R5-Activity-Diagram-Brief.md` | **The original Figure R-5 brief.** Narrative format, symbol rules, and drawing steps. Superseded for the flows by `R5-Steps-For-Aurora.md` |
 | `R5-Steps-For-Aurora.md` | **The reviewed R-5 blueprint.** Six functions and twelve canvases, with Mermaid source, pre and post conditions, requirement traces, and the fixes to the two existing PNGs. Ready to send to Aurora |
+| `R5-FEATURE-CHECKLIST.md` | **The per-canvas content checklist.** Every functional requirement each canvas must show, with tick boxes, the four requirements with no canvas by design, and the guard rails |
 | `tools/build_srs_index.py` | Generator for `SRS-MAP.md`, `REQUIREMENTS-INDEX.md`, `TRACEABILITY-MAP.md`, and `GLOSSARY.md` |
 | `tools/validate_docs.py` | Validator for punctuation, local links, Mermaid blocks, and requirement counts |
 | `README.md` | Human and AI entry point, requirement scheme, current state, and the traceability rule |
@@ -228,6 +229,7 @@ Use this when you need a fact and are not sure which file holds it.
 | What the survey responses showed | `PROJECT-MEMORY.md`, section 6b |
 | **The current problems, solutions, and assumptions** | `Validation-Board/ValidationBoard_Final_LeftSide.md`, transcribed in `Validation-Board/validation_board_current_state.md` |
 | **Which experiment tests what, and its result** | `Validation-Board/ValidationBoard-Transcription.md` section 3, the working record. The submitted slides display Experiments 1 to 5 |
+| **Which requirement must appear in which activity canvas** | `03-SRS/R5-FEATURE-CHECKLIST.md` |
 | **What to say in the recording, and in what order** | `Validation-Board/Flow of Script.md` |
 | **What the board drafts still need fixed** | `Validation-Board/ValidationBoard.md`, "Remaining issues in the final drafts" |
 | The Methods branch causes and their evidence | `Validation-Board/Fishbone-Methods-Branch.md` |

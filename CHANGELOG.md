@@ -6,6 +6,13 @@
 
 ---
 
+## 2026-11-18, the per-canvas feature checklist
+
+- New `03-SRS/R5-FEATURE-CHECKLIST.md`. It groups the functional requirements by activity diagram. Each of the twelve canvases lists every FR the SRS traces to it, phrased as what the drawn PNG must show, with tick boxes and the Must, Should, or Could priority. It also lists the four requirements with no canvas by design, the two canvases that carry no numbered requirements yet, and the excluded and deferred solutions that may not be drawn.
+- The mapping mirrors `TRACEABILITY-MAP.md` section 5, so the two stay consistent. `R5-Steps-For-Aurora.md` section 14 now points here for content, keeping that section as the drawing style check.
+
+---
+
 ## 2026-11-18, the diagram split into SRS and SDD folders
 
 ### What moved

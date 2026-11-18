@@ -664,6 +664,8 @@ Keep the rest of both files. They already have the correct start, end, precondit
 
 ## 14. Checklist per diagram
 
+This section checks the drawing style. The content checklist, which requirement each canvas must show, is [`R5-FEATURE-CHECKLIST.md`](R5-FEATURE-CHECKLIST.md).
+
 - [ ] Precondition written on the canvas
 - [ ] Postcondition written on the canvas
 - [ ] One start circle, and every end circle has its postcondition
