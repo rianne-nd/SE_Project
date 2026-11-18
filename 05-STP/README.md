@@ -38,7 +38,7 @@ The structure, from the manual.
 | Traceability seed | Problem, to assumption, to experiment, to requirement | SRS section 7 |
 | Excluded or deferred | S5.1, S4.2, and S13.2 are excluded. S9.5 is deferred. None become test cases until resolved | SRS section 7.2 |
 | SDD models | Use case, swimlane, sequence, ERD, class, mockups as they are drawn | `../04-SDD/` |
-| The board | 13 problems and 12 experiments, for the criteria history | `../Validation-Board/` |
+| The board | 13 problems. The submitted board slides display five experiments, and the working chain records twelve, for the criteria history | `../Validation-Board/` |
 
 ## How we will fill it, in order
 

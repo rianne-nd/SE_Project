@@ -5,6 +5,8 @@
 **Team:** ABUDA | AQUINO | CIAR | MUÑOZ | NUESTRO | PUNO | REYES | SANTOS. Group 4, Software Engineering, 3ITE.
 
 > **Warning: the business name "Boracay Jade" appears in the Methods branch of the diagram.** All other submission material anonymizes the client as **Client A**. Replace it before the diagram goes into the SRS or SDD. See the issue at the end.
+>
+> **Supersession note, November 18, 2026.** `fishbone_diagram_root_cause_analysis.md` in this folder is the authoritative transcription of the submitted fishbone image (`figure-1.png` in `../03-SRS/BA-Working/figures/`). Cross-checking against the image caught three structural misgroupings in this file, on the Machines parent-child order, the Measurements nesting, and the Man sub-cause grouping. Where this file and that transcription disagree, the transcription wins.
 
 ---
 

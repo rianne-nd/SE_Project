@@ -9,6 +9,8 @@ and the results table in `ValidationBoard.md`. The rendered images are
 `ValidationBoard-Final-Board.png` for the whole board and `ValidationBoard_Final_RightSide_1.png`
 and `_2.png` for the right side alone.
 
+**Artefact note, November 18, 2026.** The submitted board slides display **Experiments 1 to 5**, with extended learning stickies for Experiments 2 and 5. `validation_board_current_state.md` in this folder is the authoritative transcription of those slides. The twelve experiments in section 3 are the working experiment record that the delivered deck presented and that the SRS evidence chain (`../03-SRS/SRS.md` section 7.1) is built on. Experiments 6 to 12 are not on the submitted board slides.
+
 **How to read the board.** Start at the left. Brainstorm with stickies. Pull a column to the
 right to start an experiment. The left side records what the team believes. The right side
 records what the team tested and what it learned.
@@ -159,6 +161,8 @@ capacity.
 ---
 
 ## 3. The right side, the twelve experiments
+
+> The submitted board's right side carries Experiments 1 to 5. This section records the working twelve, kept for the SRS evidence chain. See the artefact note at the top.
 
 **Tested so far:** A5.1, A2.1, A7.1, A4.2, A3.1, A10.2, A6.1, and A10.3.
 

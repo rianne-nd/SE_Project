@@ -10,6 +10,8 @@
 
 | File | What it holds | Authority |
 |---|---|---|
+| `validation_board_current_state.md` | **THE SUBMITTED BOARD, TRANSCRIBED.** The authoritative transcription of the four final board slides, added November 18, 2026 | **Authoritative** |
+| `ValidationBoard_Final_Slide1.png` to `_Slide4.png` | **The four submitted board slides**, board-named copies of the recovered figures `figure-2.png` to `figure-5.png`, canonical in `../03-SRS/BA-Working/figures/` | **Authoritative** |
 | `ValidationBoard_Final_LeftSide.md` | **FINAL LEFT SIDE, as submitted.** Problems, solutions, and assumptions for Owner, Staff, and Customer | **Authoritative** |
 | `ValidationBoard_Final_RightSide_1.png` and `_2.png` | **FINAL RIGHT SIDE, rendered images.** Experiments 1 to 5 with results and the learning column | **Authoritative** |
 | `ValidationBoard-Final-Board.png` | **The whole board, rendered.** Both sides on one image | **Authoritative** |
@@ -55,6 +57,8 @@
 ---
 
 ## The twelve experiments
+
+> **Artefact note, November 18, 2026.** The submitted board slides display **Experiments 1 to 5**, with extended learning stickies for Experiments 2 and 5. The twelve experiments tabled here are the working experiment record. The delivered deck presented all twelve, slide 15 lists four pivots, five perseveres, and three pending, and the SRS evidence chain in `../03-SRS/SRS.md` section 7.1 is built on them. Experiments 6 to 12 are not on the submitted board slides.
 
 | # | Role | Problem | Assumption | Result |
 |---|---|---|---|---|

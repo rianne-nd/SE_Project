@@ -72,6 +72,7 @@ Tick each row after you have walked it end to end. Canvas and SDD columns name t
 | 4 | The Customer riskiest assumption cell on the board is empty | Known gap, recorded in the transcription section 5 | Team fills it or records why it stays empty |
 | 5 | Experiments 5, 6, and 7 have no result and no learning | Known gap. Three requirements hang on them, see trace map section 3 for what is dropped if each fails | Team runs them or formally retires them |
 | 6 | A13.1 is worded two ways on the board, difficult versus possible | Already recorded in `../03-SRS/SRS.md` section 8.1 | FR-CX-02 assumes difficult, which is the only version that justifies a requirement |
+| 7 | **The submitted board slides display five experiments**, while the working chain and the delivered deck present twelve. Deck slide 15 was verified on November 18, 2026: four pivots, five perseveres, three pending | **Recorded, November 18, 2026** in `ValidationBoard.md`, `ValidationBoard-Transcription.md`, and `../03-SRS/SRS.md` section 8.1 | Team confirms whether the SRS header Basis row should name the deck rather than the board |
 
 ---
 
