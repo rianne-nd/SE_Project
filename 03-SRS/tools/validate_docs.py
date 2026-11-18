@@ -37,6 +37,14 @@ MERMAID_FILES = [
     BASE / "02-Diagrams" / "Blueprint-SRS-Diagrams.md",
 ]
 
+# Verbatim transcriptions of submitted images. They record the punctuation of
+# the artefacts they transcribe, so the deliverable-prose punctuation rule
+# does not apply. The link check still covers them.
+PUNCTUATION_EXEMPT = [
+    BASE / "02-Diagrams" / "fishbone_diagram_root_cause_analysis.md",
+    BASE / "02-Diagrams" / "use_case_diagram_system_functional_overview.md",
+]
+
 
 def deliverable_files() -> list[Path]:
     files: list[Path] = []
@@ -170,7 +178,7 @@ def count_requirements() -> dict[str, int]:
 
 def main() -> int:
     files = deliverable_files()
-    punctuation = check_punctuation(files)
+    punctuation = check_punctuation([f for f in files if f not in PUNCTUATION_EXEMPT])
     links = check_links(files)
     mermaid_count, mermaid = check_mermaid()
     counts = count_requirements()

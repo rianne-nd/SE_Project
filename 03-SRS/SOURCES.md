@@ -14,7 +14,7 @@ When two sources disagree, use this order and report the conflict.
 
 1. `SRS.md` is canonical for requirement text, priority, scope, and models.
 2. `Validation-Board/ValidationBoard_Final_LeftSide.md` is authoritative for problem, assumption, and solution IDs and their original wording.
-3. The delivered Validation Board deck and the final right-side images are authoritative for experiment results.
+3. The delivered Validation Board deck and the final right-side images are authoritative for experiment results. The deck presents the twelve working experiments. The submitted board slides display Experiments 1 to 5.
 4. `01-Interview/InterviewTranscript.md` and `01-Interview/FollowUpQuestions_AndAnswers.md` are the primary client evidence.
 5. `03-SRS/R5-Steps-For-Aurora.md` is authoritative for activity flows.
 6. Course lessons, the manual, and weekly notes govern format and method, not client facts.

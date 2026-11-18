@@ -43,8 +43,8 @@ Edit `SRS.md`, then run `python 03-SRS/tools/build_srs_index.py`.
 | [5. System Models](SRS.md#5-system-models) | 376-637 | Use case diagram, six functions, ten UC descriptions, twelve activity canvases |
 | [6. Data Requirements](SRS.md#6-data-requirements) | 638-777 | 17 entities, first-cut data dictionary, data rules |
 | [7. Traceability](SRS.md#7-traceability) | 778-862 | Problem to requirement, exclusions, pending experiments, requirement to UC |
-| [8. Requirements Validation](SRS.md#8-requirements-validation) | 863-907 | Lesson checklist, known conflicts, test method per requirement class |
-| [9. Open decisions for the team](SRS.md#9-open-decisions-for-the-team) | 908-922 | 7 decisions that block requirements or test cases |
+| [8. Requirements Validation](SRS.md#8-requirements-validation) | 863-908 | Lesson checklist, known conflicts, test method per requirement class |
+| [9. Open decisions for the team](SRS.md#9-open-decisions-for-the-team) | 909-923 | 7 decisions that block requirements or test cases |
 
 ### Subsections
 
@@ -90,8 +90,8 @@ Edit `SRS.md`, then run `python 03-SRS/tools/build_srs_index.py`.
 | [7.2 What was excluded, and why](SRS.md#72-what-was-excluded-and-why) | 823-835 | Four pivots, including the deferred S9.5 |
 | [7.3 Pending experiments and what they affect](SRS.md#73-pending-experiments-and-what-they-affect) | 836-845 | Experiments 5, 6, and 7 |
 | [7.4 Requirement to use case](SRS.md#74-requirement-to-use-case) | 846-862 | UC to FR mapping |
-| [8.1 Known conflicts to resolve](SRS.md#81-known-conflicts-to-resolve) | 880-891 | Five contradictions to settle |
-| [8.2 Test method per requirement](SRS.md#82-test-method-per-requirement) | 892-907 | Acceptance approach by requirement class |
+| [8.1 Known conflicts to resolve](SRS.md#81-known-conflicts-to-resolve) | 880-892 | Five contradictions to settle |
+| [8.2 Test method per requirement](SRS.md#82-test-method-per-requirement) | 893-908 | Acceptance approach by requirement class |
 
 ## 4. Use case index
 

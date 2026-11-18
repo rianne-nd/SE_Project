@@ -6,6 +6,15 @@
 
 ---
 
+## 2026-11-18, thirteenth entry. The stale use case reference fixed, and the board versus deck experiment count recorded
+
+- **`UseCase_Activity.png` removed.** The stale reference image was deleted from `../02-Diagrams`. Section 5.1 now says the older reference was removed and names the current model, `Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png`.
+- **Section 8.1 records the board versus deck experiment count.** The submitted board slides display Experiments 1 to 5. The delivered deck presents the twelve working experiments, verified against deck slide 15 on November 18, 2026. The evidence chain in section 7.1 is unchanged. The header Basis row is left for the team to confirm.
+- **`SOURCES.md` updated.** The precedence note names the distinction, the submitted-board transcription and the four board slides are added as primary sources, the removed deck-copy folder is marked removed, and the two diagram transcriptions are listed with their authority.
+- **The three authoritative transcriptions moved into their subject folders.** `validation_board_current_state.md` to `../Validation-Board/`, the fishbone and use case transcriptions to `../02-Diagrams/`. The recovered figures stay in `BA-Working/figures/`, updated to the finalized high-resolution set.
+- Regenerated the four index files and validated.
+
+---
 ## 2026-11-17, twelfth entry. Manage Login redrawn and approved as R-5.1a and R-5.1b
 
 - **The generated R-5.1 canvas is retired.** The group drew and approved two per-actor canvases, R-5.1a Authenticate Access, Customer, and R-5.1b Authenticate Access, Owner and Staff. The canvas set is twelve. The old generated files moved to `../02-Diagrams/archive/`.
