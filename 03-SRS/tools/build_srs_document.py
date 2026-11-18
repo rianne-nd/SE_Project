@@ -17,7 +17,7 @@ SRC_INDEX = os.path.normpath(os.path.join(HERE, "..", "REQUIREMENTS-INDEX.md"))
 OUT = os.path.normpath(os.path.join(HERE, "..", "SRS-Document.md"))
 DOC_DIR = os.path.normpath(os.path.join(HERE, ".."))
 ROOT_DIR = os.path.normpath(os.path.join(HERE, "..", ".."))
-SVG_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "02-Diagrams", "svg"))
+SVG_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "02-Diagrams", "SRS", "svg"))
 
 
 def code(t):
@@ -34,14 +34,14 @@ def figure(caption, rel_web, rel_local):
 def activity_figures():
     import glob
     out = []
-    out.append("![R-5.1a-AuthenticateAccess-Customer](../02-Diagrams/svg/R-5.1a-AuthenticateAccess-Customer.png)")
-    out.append("![R-5.1b-AuthenticateAccess-OwnerStaff](../02-Diagrams/svg/R-5.1b-AuthenticateAccess-OwnerStaff.png)")
+    out.append("![R-5.1a-AuthenticateAccess-Customer](../02-Diagrams/SRS/svg/R-5.1a-AuthenticateAccess-Customer.png)")
+    out.append("![R-5.1b-AuthenticateAccess-OwnerStaff](../02-Diagrams/SRS/svg/R-5.1b-AuthenticateAccess-OwnerStaff.png)")
     files = sorted(glob.glob(os.path.join(SVG_DIR, "R-5*.svg")))
     for path in files:
         name = os.path.basename(path)
         png = os.path.join(SVG_DIR, name[:-4] + ".png")
         web = name if not os.path.exists(png) else name[:-4] + ".png"
-        out.append("![" + name[:-4] + "](../02-Diagrams/svg/" + web + ")")
+        out.append("![" + name[:-4] + "](../02-Diagrams/SRS/svg/" + web + ")")
     return out
 
 
@@ -146,7 +146,7 @@ def build():
       "findings are summarized in Appendix 6.1, and the full material is held in the project's "
       "interview records.")
     A("")
-    A(figure("Figure R-1. Fishbone diagram", "../02-Diagrams/Fishbone-Diagram-Final-Full.png", "02-Diagrams/Fishbone-Diagram-Final-Full.png"))
+    A(figure("Figure R-1. Fishbone diagram", "../02-Diagrams/SRS/Fishbone-Diagram-Final-Full.png", "02-Diagrams/SRS/Fishbone-Diagram-Final-Full.png"))
     A("")
 
     A("### 1.2 Project Scope")
@@ -206,7 +206,7 @@ def build():
     A("| 5 | Manage Account | A user's own account, and staff accounts for the owner |")
     A("| 6 | Manage Logs | The staff activity log, for the owner |")
     A("")
-    A(figure("Figure R-3. Use case diagram", "../02-Diagrams/Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png", "02-Diagrams/Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png"))
+    A(figure("Figure R-3. Use case diagram", "../02-Diagrams/SRS/svg/Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png", "02-Diagrams/SRS/svg/Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png"))
     A("")
 
     A("### 2.2 User accounts and characteristics")

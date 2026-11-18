@@ -34,7 +34,7 @@ A fishbone analysis was used to trace the causes. Under **Methods**, the agency 
 
 **Interviews.** The team interviewed the owner and the staff, and surveyed customers. The findings are summarized in Appendix 6.1, and the full material is held in the project's interview records.
 
-![Figure R-1. Fishbone diagram](../02-Diagrams/Fishbone-Diagram-Final-Full.png)
+![Figure R-1. Fishbone diagram](../02-Diagrams/SRS/Fishbone-Diagram-Final-Full.png)
 
 ### 1.2 Project Scope
 
@@ -75,7 +75,7 @@ Every account signs in through one entry point, **Authenticate Access**. Login i
 | 5 | Manage Account | A user's own account, and staff accounts for the owner |
 | 6 | Manage Logs | The staff activity log, for the owner |
 
-![Figure R-3. Use case diagram](../02-Diagrams/Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png)
+![Figure R-3. Use case diagram](../02-Diagrams/SRS/svg/Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png)
 
 ### 2.2 User accounts and characteristics
 
@@ -114,29 +114,29 @@ Each canvas carries a precondition, a postcondition, and a trace to the requirem
 
 **Figure R-5. Activity diagrams, twelve canvases.**
 
-![R-5.1a-AuthenticateAccess-Customer](../02-Diagrams/svg/R-5.1a-AuthenticateAccess-Customer.png)
+![R-5.1a-AuthenticateAccess-Customer](../02-Diagrams/SRS/svg/R-5.1a-AuthenticateAccess-Customer.png)
 
-![R-5.1b-AuthenticateAccess-OwnerStaff](../02-Diagrams/svg/R-5.1b-AuthenticateAccess-OwnerStaff.png)
+![R-5.1b-AuthenticateAccess-OwnerStaff](../02-Diagrams/SRS/svg/R-5.1b-AuthenticateAccess-OwnerStaff.png)
 
-![R-5.2a-ManageServicesCustomerSide](../02-Diagrams/svg/R-5.2a-ManageServicesCustomerSide.png)
+![R-5.2a-ManageServicesCustomerSide](../02-Diagrams/SRS/svg/R-5.2a-ManageServicesCustomerSide.png)
 
-![R-5.2b-ManageServicesOwnerAndStaffSide](../02-Diagrams/svg/R-5.2b-ManageServicesOwnerAndStaffSide.png)
+![R-5.2b-ManageServicesOwnerAndStaffSide](../02-Diagrams/SRS/svg/R-5.2b-ManageServicesOwnerAndStaffSide.png)
 
-![R-5.3a-ManageBookingCustomerSide](../02-Diagrams/svg/R-5.3a-ManageBookingCustomerSide.png)
+![R-5.3a-ManageBookingCustomerSide](../02-Diagrams/SRS/svg/R-5.3a-ManageBookingCustomerSide.png)
 
-![R-5.3b-ManageBookingOwnerAndStaffSide](../02-Diagrams/svg/R-5.3b-ManageBookingOwnerAndStaffSide.png)
+![R-5.3b-ManageBookingOwnerAndStaffSide](../02-Diagrams/SRS/svg/R-5.3b-ManageBookingOwnerAndStaffSide.png)
 
-![R-5.3c-ManageBookingBatchChangeAndAdvisor](../02-Diagrams/svg/R-5.3c-ManageBookingBatchChangeAndAdvisor.png)
+![R-5.3c-ManageBookingBatchChangeAndAdvisor](../02-Diagrams/SRS/svg/R-5.3c-ManageBookingBatchChangeAndAdvisor.png)
 
-![R-5.4a-ManageInquiriesCustomerSide](../02-Diagrams/svg/R-5.4a-ManageInquiriesCustomerSide.png)
+![R-5.4a-ManageInquiriesCustomerSide](../02-Diagrams/SRS/svg/R-5.4a-ManageInquiriesCustomerSide.png)
 
-![R-5.4b-ManageInquiriesOwnerAndStaffSide](../02-Diagrams/svg/R-5.4b-ManageInquiriesOwnerAndStaffSide.png)
+![R-5.4b-ManageInquiriesOwnerAndStaffSide](../02-Diagrams/SRS/svg/R-5.4b-ManageInquiriesOwnerAndStaffSide.png)
 
-![R-5.5a-ManageAccountCustomerSide](../02-Diagrams/svg/R-5.5a-ManageAccountCustomerSide.png)
+![R-5.5a-ManageAccountCustomerSide](../02-Diagrams/SRS/svg/R-5.5a-ManageAccountCustomerSide.png)
 
-![R-5.5b-ManageAccountOwnerAndStaffSide](../02-Diagrams/svg/R-5.5b-ManageAccountOwnerAndStaffSide.png)
+![R-5.5b-ManageAccountOwnerAndStaffSide](../02-Diagrams/SRS/svg/R-5.5b-ManageAccountOwnerAndStaffSide.png)
 
-![R-5.6-ManageLogsOwner](../02-Diagrams/svg/R-5.6-ManageLogsOwner.png)
+![R-5.6-ManageLogsOwner](../02-Diagrams/SRS/svg/R-5.6-ManageLogsOwner.png)
 
 
 ### 2.4 Operating environment

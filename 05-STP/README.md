@@ -31,7 +31,7 @@ The structure, from the manual.
 
 | Input | Detail | Where |
 |---|---|---|
-| The main functions | New model: Authenticate Access, Manage Services, Manage Booking, Manage Inquiries, Manage Account, Manage Logs. Login is a subfunction. The SRS still lists five, with Manage Payments | `../03-SRS/SRS.md` section 5.1 and `../02-Diagrams/D2.1-DetailedUseCaseDiagram.md` |
+| The main functions | New model: Authenticate Access, Manage Services, Manage Booking, Manage Inquiries, Manage Account, Manage Logs. Login is a subfunction. The SRS still lists five, with Manage Payments | `../03-SRS/SRS.md` section 5.1 and `../02-Diagrams/SDD/mermaid/D2.1-DetailedUseCaseDiagram.md` |
 | Functional requirements | 45, across 8 modules: AC, SC, BK, UP, CX, PY, IQ, DB | SRS section 3 |
 | Non-functional requirements | 30, each with a stated reason | SRS section 4 |
 | Use cases | 10, with main flows and extensions | SRS section 5.2 |

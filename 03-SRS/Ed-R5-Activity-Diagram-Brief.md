@@ -100,8 +100,8 @@ The incomplete follow-up is a decision branch in **R-5.3b**. The batch and advis
 
 | Diagram | File | Covers |
 |---|---|---|
-| Manage Booking, customer side | `../02-Diagrams/Activitydiagram_Grp4 - 3ITE-Booking.drawio.png` | Create request, details, choose activity, choose timeslot, capacity decision, add to itinerary, repeat, review, submit, fork to email and staff records |
-| Login and password recovery | `../02-Diagrams/Activitydiagram_Grp4 - 3ITE-Login.drawio.png` | Login, invalid credentials, recover password, OTP, new password |
+| Manage Booking, customer side | `../02-Diagrams/SRS/svg/Activitydiagram_Grp4 - 3ITE-Booking.drawio.png` | Create request, details, choose activity, choose timeslot, capacity decision, add to itinerary, repeat, review, submit, fork to email and staff records |
+| Login and password recovery | `../02-Diagrams/SRS/svg/Activitydiagram_Grp4 - 3ITE-Login.drawio.png` | Login, invalid credentials, recover password, OTP, new password |
 | Manage Booking, swimlane | `../04-SDD/SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png` | Customer, System, API, and Admin lanes, approve or reject. Admin is correct for now. **This is an SDD diagram, not R-5**, but it is the source for your staff-side flow |
 
 ## 4. What the narrative must say

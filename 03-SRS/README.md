@@ -142,7 +142,7 @@ The short list is below. The full source map, including what is superseded, is i
 
 - [`../Validation-Board/ValidationBoard_Final_LeftSide.md`](../Validation-Board/ValidationBoard_Final_LeftSide.md), the 13 problems and their solutions.
 - The delivered Validation Board deck, for the 12 experiment results.
-- [`../02-Diagrams/Fishbone-Final.md`](../02-Diagrams/Fishbone-Final.md), for the causes the requirements address.
+- [`../02-Diagrams/SRS/Fishbone-Final.md`](../02-Diagrams/SRS/Fishbone-Final.md), for the causes the requirements address.
 - [`../00-Lessons/SRS-Lessons/`](../00-Lessons/SRS-Lessons/), for the use case format and the validation checklist.
 - [`../01-Interview/`](../01-Interview/), for client statements.
 - [`../Validation-Board/Experiment_Booking Verification and Schedule Updates_Response.md`](../Validation-Board/Experiment_Booking%20Verification%20and%20Schedule%20Updates_Response.md), for the owner and staff survey.

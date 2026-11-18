@@ -112,7 +112,7 @@ its files moved to `../02-Diagrams/archive/`.
 **Postcondition:** The customer can access the homepage and can create a booking request. Creating an account and recovering a password return to the login page.
 
 **Source.** Drawn by the group and approved on November 17, 2026. The drawing is
-`../02-Diagrams/svg/Activity Diagram-Manage Login for Customer.drawio.png`. This section
+`../02-Diagrams/SRS/svg/Activity Diagram-Manage Login for Customer.drawio.png`. This section
 is the written flow record for it.
 
 **What the group added, recorded so the model and the diagram agree.** Login now sends a
@@ -200,7 +200,7 @@ flowchart TD
 **Postcondition:** The Owner or the staff member can access their respective dashboards.
 
 **Source.** Drawn by the group and approved on November 17, 2026. The drawing is
-`../02-Diagrams/svg/Activity Diagram-Manage Login for Staff_Owner.drawio.png`. The
+`../02-Diagrams/SRS/svg/Activity Diagram-Manage Login for Staff_Owner.drawio.png`. The
 recovery flow is the same as the customer canvas. There is no registration branch,
 because the Owner registers staff accounts under Manage Account.
 

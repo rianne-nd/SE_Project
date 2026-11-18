@@ -10,7 +10,7 @@
 | Document | Software Requirements Specification, version 1.0 |
 | Status | Draft for team review |
 | Basis | The finalized Validation Board, its twelve experiments, the client interview and follow-up, and six owner and staff survey responses |
-| Companion documents | `../02-Diagrams/Fishbone-Final.md`, `../Validation-Board/ValidationBoard_Final_LeftSide.md`, the delivered Validation Board deck |
+| Companion documents | `../02-Diagrams/SRS/Fishbone-Final.md`, `../Validation-Board/ValidationBoard_Final_LeftSide.md`, the delivered Validation Board deck |
 
 ---
 
@@ -81,7 +81,7 @@ Client A is a booking intermediary. Guests reach the business through Facebook, 
 | `../01-Interview/FollowUpQuestions_AndAnswers.md` | Written follow-up answers, including AI consent |
 | `../Validation-Board/Experiment_Booking Verification and Schedule Updates_Response.md` | Six owner and staff survey responses |
 | `../Validation-Board/Experiment_Travel Booking Inquiry Experience Survey_Response.md` | Seven customer survey responses |
-| `../02-Diagrams/Fishbone-Final.md` | The finalized cause and effect analysis |
+| `../02-Diagrams/SRS/Fishbone-Final.md` | The finalized cause and effect analysis |
 | `../00-Lessons/SRS-Lessons/` | The requirements, use case, and activity diagram lessons |
 | `../04-SDD/reference/AppendixC_Software design document.pdf` | The SDD structure this document feeds |
 
@@ -391,7 +391,7 @@ The lessons treat the models as part of the requirements, not as an afterthought
 | **What is not a function** | A webpage is not a function. "FAQ Page" is content |
 | **Tool** | draw.io, using Actor and Use Case with the association arrow, or DIA offline |
 
-**The older reference diagram** was `../02-Diagrams/UseCase_Activity.png`, removed from the repository on November 18, 2026. It was stale: two actors, the Owner or Staff and Customer, and four use cases. The current model is `../02-Diagrams/Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png`.
+**The older reference diagram** was `../02-Diagrams/UseCase_Activity.png`, removed from the repository on November 18, 2026. It was stale: two actors, the Owner or Staff and Customer, and four use cases. The current model is `../02-Diagrams/SRS/svg/Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png`.
 
 **Three changes this SRS makes.**
 

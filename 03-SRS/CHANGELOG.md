@@ -6,6 +6,15 @@
 
 ---
 
+## 2026-11-18, fourteenth entry. The SRS figure paths follow the diagram split
+
+- `02-Diagrams` was split into `SRS/` and `SDD/` figure sets, each with mermaid, svg, and drawio subfolders. The SRS exports, the fishbone set, the group-drawn use case and activity PNGs, and the retired R-5.1 canvas now live in `02-Diagrams/SRS/`.
+- `SRS.md` companion documents and the section 1.4 reference name `../02-Diagrams/SRS/Fishbone-Final.md`, and section 5.1 names the current model inside `../02-Diagrams/SRS/svg/`.
+- `SOURCES.md` diagram rows point at the new SRS paths. `R5-Steps-For-Aurora.md` and `Ed-R5-Activity-Diagram-Brief.md` name the moved login and baseline PNGs.
+- `tools/build_srs_document.py` reads the canvas exports from `02-Diagrams/SRS/svg/` and the fishbone and use case images from their new homes. `SRS-Document.md` was regenerated with the updated image paths, and the four index files were rebuilt. Validator: PASS.
+
+---
+
 ## 2026-11-18, thirteenth entry. The stale use case reference fixed, and the board versus deck experiment count recorded
 
 - **`UseCase_Activity.png` removed.** The stale reference image was deleted from `../02-Diagrams`. Section 5.1 now says the older reference was removed and names the current model, `Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png`.
