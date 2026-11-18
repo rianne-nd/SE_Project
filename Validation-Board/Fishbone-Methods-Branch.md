@@ -1,4 +1,4 @@
-> **SUPERSEDED.** This was the working draft for the Methods branch, written before the group finalized the diagram. The final version is `02-Diagrams/Fishbone-Final.md`, transcribed from `Fishbone-Diagram-Final-Full.png`. Keep this file only for the evidence labelling and the 5 Whys chains, which the final diagram does not include.
+> **SUPERSEDED.** This was the working draft for the Methods branch, written before the group finalized the diagram. The final version is `02-Diagrams/SRS/Fishbone-Final.md`, transcribed from `Fishbone-Diagram-Final-Full.png`. Keep this file only for the evidence labelling and the 5 Whys chains, which the final diagram does not include.
 
 ---
 

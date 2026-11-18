@@ -6,6 +6,23 @@
 
 ---
 
+## 2026-11-18, the diagram split into SRS and SDD folders
+
+### What moved
+
+- `02-Diagrams` now has one folder per document. `SRS/` holds the fishbone with its two transcriptions, the use case transcription, and the R-3 and R-5 canvases. `SDD/` holds D2.1 and the three SDD1 figures. Each has `mermaid/`, `svg/`, and `drawio/` subfolders.
+- The three drawn SDD1 figures and the superseded Admin-era pair moved out of `04-SDD` into `02-Diagrams/SDD/`. `04-SDD` keeps the lessons guide, the course readings, and the AppendixC reference.
+- The fishbone set, the group-drawn use case and activity PNGs, and the retired R-5.1 canvas moved into `02-Diagrams/SRS/`. The blueprints and the Mermaid index stay at the folder root.
+- The generators were re-pointed. `build_diagrams.py`, `svg_to_png.py`, and `build_mermaid_index.py` write into `SRS/`, `build_d21.py` writes into `SDD/`, and `build_srs_document.py` reads the SRS exports from their new home. `build_mermaid_index.py` was rerun, which refreshed the per-canvas Mermaid files and the index in place.
+- The stale `SRS/mermaid/README.md` table was rewritten for the current thirteen canvases.
+
+### References updated
+
+- `SRS.md`, `SOURCES.md`, `R5-Steps-For-Aurora.md`, `Ed-R5-Activity-Diagram-Brief.md`, the SRS document generator, `05-STP/README.md`, the board traceability checklist, the fishbone methods pointer, the root README, `PROJECT-INDEX.md`, `PROJECT-CHECKLIST.md`, `PROJECT-MEMORY.md`, the handoff, and the timeline all name the new folders.
+- The four generated SRS index files and `SRS-Document.md` were regenerated and validated. Validator: PASS.
+
+---
+
 ## 2026-11-18, the structure and transcription sync
 
 ### What moved

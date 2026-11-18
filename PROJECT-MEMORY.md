@@ -554,7 +554,7 @@ Whichever is chosen, add a **"Not applicable to my role"** option to role-specif
 
 ## 8c. Fishbone diagram - FINAL
 
-**Status: finished.** The group finalized a four-branch diagram. It is transcribed in `02-Diagrams/Fishbone-Final.md`, with the image beside it.
+**Status: finished.** The group finalized a four-branch diagram. It is transcribed in `02-Diagrams/SRS/Fishbone-Final.md`, with the image beside it.
 
 ### The head, meaning the effect being analysed
 
@@ -1145,10 +1145,11 @@ The team decided the owner and the staff remain **one back-office actor, named A
 | Path | Contents |
 |---|---|
 | `02-Diagrams/MERMAID-DIAGRAMS.md` | **All twelve diagrams as Mermaid in one file.** Renders in Obsidian. The entry point |
-| `02-Diagrams/mermaid/` | One file per diagram, each with a table of every connector and its guard |
-| `02-Diagrams/mermaid/mmd/` | Raw `.mmd`, for mermaid.live |
-| `02-Diagrams/drawio/` | Editable source, the submission format |
-| `02-Diagrams/svg/` | Preview exports |
+| `02-Diagrams/SRS/mermaid/` | One file per SRS canvas, each with a table of every connector and its guard |
+| `02-Diagrams/SRS/mermaid/mmd/` | Raw `.mmd`, for mermaid.live |
+| `02-Diagrams/SRS/drawio/` | Editable SRS source, the submission format |
+| `02-Diagrams/SRS/svg/` | Preview exports |
+| `02-Diagrams/SDD/` | The SDD figures with the same three format folders, moved from `04-SDD` on November 18, 2026 |
 | `02-Diagrams/tools/` | The generators. `build_r5.py` and `build_r3.py` |
 
 **The Mermaid is the source.** The drawio and svg are output. If a diagram is wrong, fix the Mermaid in `R5-Steps-For-Aurora.md` and rerun the generator. Do not hand-edit the generated files, because the next regeneration overwrites them.
@@ -1178,7 +1179,7 @@ The team decided the owner and the staff remain **one back-office actor, named A
 3. Activity diagrams, started only after the detailed use case. Two deadlines.
 4. Swimlane diagrams, after the activity diagrams.
 
-**The detailed use case D2.1 is APPROVED, November 16, 2026.** The approved artifacts are three per-actor PNGs in `02-Diagrams`, Customer, Owner, and Staff. `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` regenerates them as **four pages: Combined, Customer, Owner, and Staff**, with the transcription `02-Diagrams/D2.1-DetailedUseCaseDiagram.md`. Regenerate with `python 02-Diagrams/tools/build_d21.py`. A main function includes a View first and the other subfunctions extend that View, so the pages run several levels deep.
+**The detailed use case D2.1 is APPROVED, November 16, 2026.** The approved artifacts are three per-actor PNGs in `02-Diagrams/SDD/svg/`, Customer, Owner, and Staff. `02-Diagrams/SDD/drawio/D2.1-DetailedUseCaseDiagram.drawio` regenerates them as **four pages: Combined, Customer, Owner, and Staff**, with the transcription `02-Diagrams/SDD/mermaid/D2.1-DetailedUseCaseDiagram.md`. Regenerate with `python 02-Diagrams/tools/build_d21.py`. A main function includes a View first and the other subfunctions extend that View, so the pages run several levels deep.
 
 **Naming, November 16, 2026.** Use Update Booking, not Edit Booking. Use Verify Email, not Authenticate User or Validate Credentials. Use Forgot Password across all three actors. A Customer creates a Booking Request and Staff confirm it into a Booking, with Pending before Confirmed.
 
@@ -1202,10 +1203,10 @@ The team decided the owner and the staff remain **one back-office actor, named A
 | `Validation-Board/ValidationBoard_Final_Slide1.png` to `_Slide4.png` | The four submitted board slides, copies of the recovered figures |
 | `Validation-Board/ValidationBoard_Final_RightSide_1.png` | **FINAL RIGHT SIDE, rendered.** Experiments 1 to 5 in the board layout |
 | `Validation-Board/ValidationBoard_Final_RightSide_2.png` | **FINAL RIGHT SIDE, rendered detail.** Shows the Learning column for Experiments 2 and 5 |
-| `02-Diagrams/Fishbone-Final.md` | **FINAL FISHBONE, transcribed.** Effect, four branches, every sub-cause, the gap analysis, and the anonymization issue |
-| `02-Diagrams/` | Diagram working area: the fishbone plus activity and use case exports, with a README describing the rules |
+| `02-Diagrams/SRS/Fishbone-Final.md` | **FINAL FISHBONE, transcribed.** Effect, four branches, every sub-cause, the gap analysis, and the anonymization issue |
+| `02-Diagrams/` | Diagram working area, split into `SRS/` and `SDD/` figure sets on November 18, 2026, each with mermaid, svg, and drawio folders |
 | `03-SRS/` | The SRS, version 1.0, its reasoning guide, and the R-5 activity diagram handoff files |
-| `04-SDD/` | SDD working area: the detailed use case and swimlane exports, the AppendixC template, plus a README |
+| `04-SDD/` | SDD working area: the lessons guide, course readings, and the AppendixC template. The figures moved to `02-Diagrams/SDD/` |
 | `05-STP/` | STP working area. The Appendix D structure mapped to our project. The document is not started |
 | `Validation-Board/ActualValidationBoard.md` | **Work in progress, behind the drafts.** Transcription of the canvas mid assembly. 13 problems, 30 assumptions, 5 experiments. Do not treat as content |
 | `Validation-Board/VB_ProfFeedback.md` | The professor's feedback on the **previous** submission, plus the recording logistics. Use as a checklist, since the drafts already address most of it |

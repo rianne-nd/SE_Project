@@ -4,7 +4,7 @@
 
 **Last updated:** November 18, 2026, after the diagram and board assets were reorganized into one home each and the authoritative transcriptions were placed. Every path below is current.
 
-**New in this pass, latest first.** The three authoritative transcriptions of the submitted board, fishbone, and use case images were moved beside their subjects, the four submitted board slides were copied into `Validation-Board/` as `ValidationBoard_Final_Slide1.png` to `_Slide4.png`, the duplicate `Group4-3ITE.pptx/` folder and the duplicate root question, workbook, and script files were removed, and SRS section 8.1 now records that the submitted board slides display Experiments 1 to 5 while the delivered deck presents the twelve. The group-drawn Manage Login activity diagrams were approved and replaced the generated R-5.1 canvas as R-5.1a and R-5.1b, twelve canvases now. Two Authenticate Access swimlanes were generated for the SDD. The SRS is revised to **Owner and Staff**, the twelve R-5 activity canvases are regenerated as drawio, svg, and **png**, and `03-SRS/SRS-Document.docx` is exported. `03-SRS/SRS-Document.md` is the submittable SRS. `03-SRS/BA-Working/` holds the BA's draft, the professor's template, the corrections note, and the recovered figures. `03-SRS/archive/` holds the original PDFs. `Validation-Board/ValidationBoard-Transcription.md` is the board as searchable markdown. `Validation-Board/archive/` holds the superseded board material.
+**New in this pass, latest first.** The diagram set was split into `02-Diagrams/SRS/` and `02-Diagrams/SDD/`, each with `mermaid/`, `svg/`, and `drawio/` subfolders, and the SDD figures moved out of `04-SDD`. The three authoritative transcriptions of the submitted board, fishbone, and use case images were moved beside their subjects, the four submitted board slides were copied into `Validation-Board/` as `ValidationBoard_Final_Slide1.png` to `_Slide4.png`, the duplicate `Group4-3ITE.pptx/` folder and the duplicate root question, workbook, and script files were removed, and SRS section 8.1 now records that the submitted board slides display Experiments 1 to 5 while the delivered deck presents the twelve. The group-drawn Manage Login activity diagrams were approved and replaced the generated R-5.1 canvas as R-5.1a and R-5.1b, twelve canvases now. Two Authenticate Access swimlanes were generated for the SDD. The SRS is revised to **Owner and Staff**, the twelve R-5 activity canvases are regenerated as drawio, svg, and **png**, and `03-SRS/SRS-Document.docx` is exported. `03-SRS/SRS-Document.md` is the submittable SRS. `03-SRS/BA-Working/` holds the BA's draft, the professor's template, the corrections note, and the recovered figures. `03-SRS/archive/` holds the original PDFs. `Validation-Board/ValidationBoard-Transcription.md` is the board as searchable markdown. `Validation-Board/archive/` holds the superseded board material.
 
 > **Scope change, November 15, 2026, pending SRS revision.** Actors are Customer, Owner, and Staff. The six main functions are Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. `03-SRS/SRS.md` and its generated indexes are unchanged until the detailed use case is approved.
 
@@ -90,7 +90,7 @@
 | `Experiment-3-Intake-Format.md` | The intake-format experiment and the booking-button findings |
 | `Experiment_Booking Verification and Schedule Updates_Response.md` | Full survey responses for the owner and staff booking verification form |
 | `Experiment_Travel Booking Inquiry Experience Survey_Response.md` | Full survey responses for the customer inquiry form |
-| `Fishbone-Methods-Branch.md` | **SUPERSEDED.** The earlier Methods branch draft, with evidence labelling and 5 Whys chains. The final diagram is `../02-Diagrams/Fishbone-Final.md` |
+| `Fishbone-Methods-Branch.md` | **SUPERSEDED.** The earlier Methods branch draft, with evidence labelling and 5 Whys chains. The final diagram is `../02-Diagrams/SRS/Fishbone-Final.md` |
 
 ### 02-Diagrams
 
@@ -121,14 +121,16 @@
 | Path | What it is |
 |---|---|
 | `02-Diagrams/MERMAID-DIAGRAMS.md` | **All twelve diagrams in one file, as Mermaid.** Open in Obsidian and each block renders. The fastest way to read or check a diagram without draw.io |
-| `02-Diagrams/mermaid/mmd/` | Raw `.mmd` source per diagram. Paste into mermaid.live |
-| `02-Diagrams/drawio/` | **Thirteen editable diagrams.** Figure R-3, the ten R-5 canvases, D2.1, and the D2.1 proposal. Open in draw.io, adjust, export PNG |
-| `02-Diagrams/svg/` | The same twelve as SVG previews. Open in a browser |
-| `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` | **The detailed use case diagram, D2.1.** Four pages, Combined, Customer, Owner, and Staff. Six main functions led by Authenticate Access. Approved model |
-| `02-Diagrams/svg/D2.1-DetailedUseCaseDiagram-Combined.svg` | SVG preview, combined page |
-| `02-Diagrams/svg/D2.1-DetailedUseCaseDiagram-Customer.svg` | SVG preview, Customer page |
-| `02-Diagrams/svg/D2.1-DetailedUseCaseDiagram-Owner.svg` | SVG preview, Owner page |
-| `02-Diagrams/svg/D2.1-DetailedUseCaseDiagram-Staff.svg` | SVG preview, Staff page |
+| `02-Diagrams/SRS/` | **The SRS figure set**, split out on November 18, 2026. Fishbone, R-3, and the R-5 canvases, with `mermaid/`, `svg/`, and `drawio/` subfolders plus `archive/` |
+| `02-Diagrams/SRS/mermaid/mmd/` | Raw `.mmd` source per SRS canvas. Paste into mermaid.live |
+| `02-Diagrams/SRS/drawio/` | **Eleven editable diagrams.** Figure R-3 and the ten R-5 canvases. Open in draw.io, adjust, export PNG |
+| `02-Diagrams/SRS/svg/` | SVG and PNG previews of the SRS diagrams. Open in a browser |
+| `02-Diagrams/SDD/` | **The SDD figure set**, moved from `04-SDD` on November 18, 2026. `mermaid/`, `svg/`, and `drawio/` subfolders, plus `reference/` and `archive/` |
+| `02-Diagrams/SDD/drawio/D2.1-DetailedUseCaseDiagram.drawio` | **The detailed use case diagram, D2.1.** Four pages, Combined, Customer, Owner, and Staff. Six main functions led by Authenticate Access. Approved model |
+| `02-Diagrams/SDD/svg/D2.1-DetailedUseCaseDiagram-Combined.svg` | SVG preview, combined page |
+| `02-Diagrams/SDD/svg/D2.1-DetailedUseCaseDiagram-Customer.svg` | SVG preview, Customer page |
+| `02-Diagrams/SDD/svg/D2.1-DetailedUseCaseDiagram-Owner.svg` | SVG preview, Owner page |
+| `02-Diagrams/SDD/svg/D2.1-DetailedUseCaseDiagram-Staff.svg` | SVG preview, Staff page |
 | `02-Diagrams/tools/build_r5.py` | Generates the ten R-5 canvases from the Mermaid in `03-SRS/R5-Steps-For-Aurora.md` |
 | `02-Diagrams/tools/build_r3.py` | Generates Figure R-3, the use case diagram |
 | `02-Diagrams/tools/build_d21.py` | Generates the D2.1 detailed use case diagram, its SVG preview, and its transcription. Self-checks overlaps and counts |
@@ -168,13 +170,9 @@ python 02-Diagrams/tools/build_d21.py
 
 | File | What it is |
 |---|---|
-| `SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png` | Older detailed use case diagram. Manage Services only, five-function model, Admin actor. Superseded by the new D2.1 draft |
-| `SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png` | Swimlane diagram |
-| `SDD1 Grp4 - 3ITE-Swimlane-Login-Customer.drawio` with `.svg` and `.png` | Swimlane, Authenticate Access, Customer, November 17, 2026 |
-| `SDD1 Grp4 - 3ITE-Swimlane-Login-StaffOwner.drawio` with `.svg` and `.png` | Swimlane, Authenticate Access, Staff/Owner, November 17, 2026 |
-| `SDD1 Grp4 - 3ITE-SystemSequence-Login.drawio` with `.svg` and `.png` | System sequence diagram, Login, November 17, 2026 |
+| `../02-Diagrams/SDD/` | **The SDD figures moved here on November 18, 2026.** The three SDD1 figures and D2.1, with the superseded Admin-era pair in `02-Diagrams/SDD/archive/` |
 | `SDD-LESSONS-GUIDE.md` | The distilled rules from every SDD lesson PDF |
-| `reference/` and `archive/` | Class samples and the manual template in reference, superseded Admin-era outputs in archive |
+| `reference/` | Class samples and the manual template. The superseded Admin-era figures moved to `../02-Diagrams/SDD/archive/` |
 | `SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
 | `README.md` | What belongs here, the figure status per SRS section 5.4, and what the STP takes from the SDD |
 
@@ -276,7 +274,7 @@ Compact reference so you do not have to reread the transcripts.
 - Follow-up questions answered in writing by the client
 - Survey sent and answered. **Six owner and staff responses, seven customer responses**
 - **Validation Board finalized.** The left side and the rendered right side are both in the folder
-- **Fishbone diagram finalized with four branches**, transcribed into `02-Diagrams/Fishbone-Final.md`
+- **Fishbone diagram finalized with four branches**, transcribed into `02-Diagrams/SRS/Fishbone-Final.md`
 - **Recording script drafted with parts assigned across the team**, and the recording delivered
 - **DEV1 brief written**, covering P13 and P3
 - Three live Google Forms built with success criteria set before collection
@@ -327,7 +325,7 @@ Compact reference so you do not have to reread the transcripts.
 
 The activity requires client information to be anonymized. Most files use Client A. **Three exceptions to fix before anything is submitted:**
 
-- **`02-Diagrams/Fishbone-Branch-Methods.png` and the full fishbone diagram name the client's business directly.** The Methods branch reads "between Boracay Jade and their partner service providers". This is the most serious one, because it is an image that would go into the SRS or SDD.
+- **`02-Diagrams/SRS/Fishbone-Branch-Methods.png` and the full fishbone diagram name the client's business directly.** The Methods branch reads "between Boracay Jade and their partner service providers". This is the most serious one, because it is an image that would go into the SRS or SDD.
 - `FollowUpQuestions_AndAnswers.md` carries the real business name in its title and first section.
 - The client's written answers in that file contain personal details, including a family reference and an owner identifier.
 
@@ -401,18 +399,25 @@ SE/
       ValidationBoard-Snapshot-1 to 3.png
   02-Diagrams/
     README.md
-    Fishbone-Final.md
-    Fishbone-Diagram-Final-Full.png
-    Fishbone-Branch-Methods.png
-    Fishbone-Branch-Machines.png
-    Fishbone-Branch-Man.png
-    Fishbone-Branch-Measurements.png
-    Activitydiagram_Grp4 - 3ITE-Booking.drawio.png
-    Activitydiagram_Grp4 - 3ITE-Login.drawio.png
-    fishbone_diagram_root_cause_analysis.md
-    use_case_diagram_system_functional_overview.md
+    MERMAID-DIAGRAMS.md
     Blueprint-SRS-Diagrams.md
     Blueprint-SDD-Diagrams.md
+    SRS/
+      Fishbone-Final.md
+      fishbone_diagram_root_cause_analysis.md
+      use_case_diagram_system_functional_overview.md
+      Fishbone-Diagram-Final-Full.png with the four branch crops
+      mermaid/ with mmd/
+      svg/
+      drawio/
+      archive/
+    SDD/
+      mermaid/ with the D2.1 transcription
+      svg/
+      drawio/
+      reference/
+      archive/
+    tools/
   03-SRS/
     README.md
     AGENTS.md
@@ -431,14 +436,9 @@ SE/
   04-SDD/
     README.md
     SDD-LESSONS-GUIDE.md
-    SDD1 Grp4 - 3ITE-Swimlane-Login-Customer.drawio with svg and png
-    SDD1 Grp4 - 3ITE-Swimlane-Login-StaffOwner.drawio with svg and png
-    SDD1 Grp4 - 3ITE-SystemSequence-Login.drawio with svg and png
-    reference/SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png
-    reference/AppendixC_Software design document.pdf
-    archive/
-      SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png
-      SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png
+    Readings for sequence diagram/
+    Resources for creaating UML class diagrams and Entity relationship diagrams/
+    reference/ with the AppendixC template and class samples
   05-STP/
     README.md
   tools/

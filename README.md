@@ -51,11 +51,13 @@ Commit history is the line-by-line record. [`CHANGELOG.md`](CHANGELOG.md) is the
 | Path | What it holds |
 |---|---|
 | `02-Diagrams/MERMAID-DIAGRAMS.md` | **All twelve diagrams in one file**, with an index and every precondition and postcondition |
-| `02-Diagrams/mermaid/` | One file per diagram, each with a table of every connector |
-| `02-Diagrams/mermaid/mmd/` | The raw `.mmd` source. Paste into mermaid.live to render online |
-| `02-Diagrams/drawio/` | The editable `.drawio` files, which are the submission |
-| `02-Diagrams/svg/` | SVG previews of the same diagrams |
-| `02-Diagrams` transcriptions | `fishbone_diagram_root_cause_analysis.md` and `use_case_diagram_system_functional_overview.md`, the authoritative transcriptions of the submitted images |
+| `02-Diagrams/SRS/` | **The SRS figure set.** Fishbone, use case, and the twelve activity canvases, each side with `mermaid/`, `svg/`, and `drawio/` subfolders |
+| `02-Diagrams/SRS/mermaid/` | One file per SRS canvas, each with a table of every connector, plus `mmd/` |
+| `02-Diagrams/SRS/drawio/` | The editable SRS `.drawio` files, which are the submission |
+| `02-Diagrams/SRS/svg/` | SVG and PNG previews of the SRS diagrams |
+| `02-Diagrams/SDD/` | **The SDD figure set.** D2.1 and the SDD1 figures, with the same three format subfolders |
+| `02-Diagrams/SDD/mermaid/` | The D2.1 transcription with its Mermaid and connector tables |
+| `02-Diagrams` transcriptions | `SRS/fishbone_diagram_root_cause_analysis.md` and `SRS/use_case_diagram_system_functional_overview.md`, the authoritative transcriptions of the submitted images |
 
 ## Folders
 
@@ -88,7 +90,7 @@ The detailed to-do list is in `PROJECT-CHECKLIST.md`. The full open items list i
 
 The team adopted a new use case model on November 15, 2026. **Actors are Customer, Owner, and Staff.** `Admin` is retired. The **six main functions** are Login, Manage Services, Manage Booking, Manage Inquiries, Manage Account, and Manage Logs. Manage Payments leaves the use case model and Register Account is added for the Customer.
 
-**`03-SRS/SRS.md` and its generated indexes are deliberately unchanged.** They still describe the earlier five-function, Customer-and-Admin model, and they wait on approval of the detailed use case. The draft is at [`02-Diagrams/D2.1-DetailedUseCaseDiagram.md`](02-Diagrams/D2.1-DetailedUseCaseDiagram.md).
+**`03-SRS/SRS.md` and its generated indexes are deliberately unchanged.** They still describe the earlier five-function, Customer-and-Admin model, and they wait on approval of the detailed use case. The draft is at [`02-Diagrams/SDD/mermaid/D2.1-DetailedUseCaseDiagram.md`](02-Diagrams/SDD/mermaid/D2.1-DetailedUseCaseDiagram.md).
 
 **The strict diagram order.** Each diagram depends on the one before it, so work follows this sequence.
 

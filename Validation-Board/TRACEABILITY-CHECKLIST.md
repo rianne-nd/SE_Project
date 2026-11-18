@@ -11,7 +11,7 @@
 | Excluded and deferred solutions | `../03-SRS/TRACEABILITY-MAP.md` section 2. **S5.1, S4.2, and S13.2 must never become features or test cases. S9.5 is deferred** |
 | Requirement to use case | `../03-SRS/TRACEABILITY-MAP.md` section 4 |
 | Requirement to R-5 activity canvas | `../03-SRS/TRACEABILITY-MAP.md` section 5 |
-| The canvas itself | `../02-Diagrams/svg/` PNGs, with Mermaid transcriptions and connector tables in `../02-Diagrams/mermaid/` |
+| The canvas itself | `../02-Diagrams/SRS/svg/` PNGs, with Mermaid transcriptions and connector tables in `../02-Diagrams/SRS/mermaid/` |
 | SDD figures | `../04-SDD/`, D2.1 detailed use case, D2.2 swimlanes, D2.3 system sequence diagram |
 
 **How to check one feature by hand.**

@@ -223,7 +223,7 @@ A requirement whose experiment pivoted does not exist. That is why three solutio
 
 **Why.** The whole group reviewed the login flow and added a 2FA code at every login and a cooldown after three failed attempts. The drawn diagrams are clearer than the generated canvas and carry the failed-attempt counter the old canvas lacked.
 
-**Where it is now.** The approved PNGs are in `02-Diagrams/svg/`, the written flows are in `03-SRS/R5-Steps-For-Aurora.md` sections R-5.1a and R-5.1b, and the swimlanes are in `04-SDD/`. The old generated canvas is in `02-Diagrams/archive/`.
+**Where it is now.** The approved PNGs are in `02-Diagrams/SRS/svg/`, the written flows are in `03-SRS/R5-Steps-For-Aurora.md` sections R-5.1a and R-5.1b, and the swimlanes are in `02-Diagrams/SDD/`. The old generated canvas is in `02-Diagrams/SRS/archive/`. On November 18, 2026 the diagram set was split into the SRS and SDD folders, each with mermaid, svg, and drawio subfolders.
 
 ---
 

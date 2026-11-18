@@ -95,7 +95,7 @@ Actors are now **Customer, Owner, and Staff**, and `Admin` is retired. The **six
 |---|---|---|---|
 | R-1 | Fishbone diagram | Team | Done. Fix the real business name in the image first, see 2.5 |
 | R-2 | Validation Board | Team | Done. Use the final left side and the rendered right side |
-| R-3 | Main use case diagram | Nae and Rick | **Generated.** `02-Diagrams/drawio/R-3-UseCaseDiagram.drawio` and `.svg`. Needs the PNG export |
+| R-3 | Main use case diagram | Nae and Rick | **Generated.** `02-Diagrams/SRS/drawio/R-3-UseCaseDiagram.drawio` and `.svg`. Needs the PNG export |
 | R-4 | Not yet defined in any file | Confirm with the PM | Confirm whether it is required |
 | R-5 | Activity diagrams, six functions and twelve canvases | Ed and Aurora | **Generated, and the Authenticate Access pair is drawn and approved, November 17, 2026.** Ten `.drawio`, ten `.svg`, and the Mermaid in `MERMAID-DIAGRAMS.md`. Needs the PNG exports |
 
@@ -117,9 +117,9 @@ Source of truth is `03-SRS/SRS.md` section 5.4. The manual's Appendix C is the t
 
 | Figure | What | State |
 |---|---|---|
-| D2.1 | Detailed use case, all main functions plus subfunctions, one combined diagram | **Drafted, pending approval.** `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` is **approved, November 16, 2026**. The three approved PNGs are in `02-Diagrams`. The generated source is four pages, Combined, Customer, Owner, and Staff. Six main functions led by Authenticate Access |
+| D2.1 | Detailed use case, all main functions plus subfunctions, one combined diagram | **Drafted, pending approval.** `02-Diagrams/SDD/drawio/D2.1-DetailedUseCaseDiagram.drawio` is **approved, November 16, 2026**. The three approved PNGs are in `02-Diagrams/SDD/svg/`. The generated source is four pages, Combined, Customer, Owner, and Staff. Six main functions led by Authenticate Access |
 | D2.2 | Swimlane diagram, one per main function, six total | One exists, Manage Booking. It still uses Admin and needs the Owner, Staff, and Customer split. Blocked on the detailed use case |
-| D2.3 | System sequence diagram, one, actor to system | **Started, November 17, 2026.** The Login SSD exists in `04-SDD/`, drawn from the approved R-5.1a and R-5.1b canvases and UC-01 |
+| D2.3 | System sequence diagram, one, actor to system | **Started, November 17, 2026.** The Login SSD exists in `02-Diagrams/SDD/`, drawn from the approved R-5.1a and R-5.1b canvases and UC-01 |
 | D2.4.x | Subsystem sequence diagrams | **SE2 only** per the manual |
 | D3 | E-R diagram, crow's foot, primary key underlined | Missing |
 | Table 3 | Data dictionary | Started, in SRS section 6.2 |

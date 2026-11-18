@@ -47,7 +47,7 @@ Preserve these rules:
 
 Order of work, strict, because each diagram depends on the one before it:
 1. **Use case diagram.** The foundation. A revised version exists as a PNG in 02-Diagrams. The SRS figure R-3 is not redrawn yet.
-2. **Detailed use case.** D2.1 is drafted at 02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio. It needs team approval before the SRS follows.
+2. **Detailed use case.** D2.1 is drafted at 02-Diagrams/SDD/drawio/D2.1-DetailedUseCaseDiagram.drawio. It needs team approval before the SRS follows.
 3. **Activity diagrams.** Start only after the detailed use case is approved. Two deadlines.
 4. **Swimlane diagrams.** Require the finished activity diagrams.
 5. Then D2.3, mockups, and the STP. D3, Table 3, and D4 can run in parallel because they depend on the entities, not the figures.
@@ -147,7 +147,7 @@ The earlier SRS model, still in `03-SRS/SRS.md` until approval.
 
 ### 4.2 R-5 activity canvases
 
-**All ten are generated.** Each has an editable `.drawio` in `02-Diagrams/drawio/` and an SVG preview in `02-Diagrams/svg/`. Title, precondition, and postcondition are on the canvas. Nodes and edges come from the Mermaid in `R5-Steps-For-Aurora.md`.
+**All ten are generated.** Each has an editable `.drawio` in `02-Diagrams/SRS/drawio/` and an SVG preview in `02-Diagrams/SRS/svg/`. Title, precondition, and postcondition are on the canvas. Nodes and edges come from the Mermaid in `R5-Steps-For-Aurora.md`.
 
 **Still missing.** The PNG exports. draw.io has no offline exporter here. Open each `.drawio`, export a PNG, save it beside the source.
 
@@ -165,9 +165,9 @@ The earlier SRS model, still in `03-SRS/SRS.md` until approval.
 | R-5.5a | Manage Payments, customer side | `.drawio` and `.svg` generated |
 | R-5.5b | Manage Payments, admin side | `.drawio` and `.svg` generated |
 
-**Figure R-3** is also generated, at `02-Diagrams/drawio/R-3-UseCaseDiagram.drawio`. Two actors, Customer and Admin, five main functions, no subfunctions, no include or extend arrows. **This still matches `03-SRS/SRS.md` and is unchanged.**
+**Figure R-3** is also generated, at `02-Diagrams/SRS/drawio/R-3-UseCaseDiagram.drawio`. Two actors, Customer and Admin, five main functions, no subfunctions, no include or extend arrows. **This still matches `03-SRS/SRS.md` and is unchanged.**
 
-**A revised use case diagram exists separately**, uploaded November 15, 2026 as `02-Diagrams/Grp4_UseCase-[UPDATED] Use-Case.drawio.png`. It shows the new three actors and six functions. `R-3` is not regenerated from it yet, pending approval of the detailed use case.
+**A revised use case diagram exists separately**, uploaded November 15, 2026 as `02-Diagrams/SRS/svg/Grp4_UseCase-[UPDATED] Use-Case.drawio.png`. It shows the new three actors and six functions. `R-3` is not regenerated from it yet, pending approval of the detailed use case.
 
 **Regenerate after any Mermaid edit.**
 
@@ -311,11 +311,12 @@ Updated for the five-function SDD status.
 |---|---|
 | `Blueprint-SRS-Diagrams.md` | Figure R-3 use case blueprint, drawing convention, ten-canvas map |
 | `Blueprint-SDD-Diagrams.md` | Five swimlanes and one combined detailed use case |
-| `Fishbone-Final.md` | Final fishbone transcription |
-| `Fishbone-Diagram-Final-Full.png` | Final fishbone image. Still contains the real business name |
-| `fishbone_diagram_root_cause_analysis.md` and `use_case_diagram_system_functional_overview.md` | The authoritative transcriptions of the submitted fishbone and use case images. The older `UseCase_Activity.png` reference was removed on November 18, 2026 |
-| `Activitydiagram_Grp4 - 3ITE-Login.drawio.png` | Existing Login activity PNG |
-| `Activitydiagram_Grp4 - 3ITE-Booking.drawio.png` | Existing Booking customer activity PNG |
+| `SRS/` and `SDD/` | **The figure sets, split November 18, 2026.** SRS holds the fishbone, Figure R-3, and the R-5 canvases, SDD holds D2.1 and the SDD1 figures. Each has `mermaid/`, `svg/`, and `drawio/` |
+| `SRS/Fishbone-Final.md` | Final fishbone transcription |
+| `SRS/Fishbone-Diagram-Final-Full.png` | Final fishbone image. Still contains the real business name |
+| `SRS/fishbone_diagram_root_cause_analysis.md` and `SRS/use_case_diagram_system_functional_overview.md` | The authoritative transcriptions of the submitted fishbone and use case images. The older `UseCase_Activity.png` reference was removed on November 18, 2026 |
+| `SRS/svg/Activitydiagram_Grp4 - 3ITE-Login.drawio.png` | Existing Login activity PNG |
+| `SRS/svg/Activitydiagram_Grp4 - 3ITE-Booking.drawio.png` | Existing Booking customer activity PNG |
 | `README.md` | What belongs here and the figure status |
 
 ### 04-SDD
@@ -325,8 +326,7 @@ Updated for the five-function SDD status.
 | `README.md` | Figure status and requirements |
 | `reference/AppendixC_Software design document.pdf` | The manual template |
 | `Readings for sequence diagram/Creating SDD diagrams.pdf` | Course reading. The duplicate copy at the folder root was removed on November 18, 2026 |
-| `archive/SDD1 Grp4 - 3ITE-Detailed Use-Case Diagram.drawio.png` | Existing detailed use case. Manage Services only, uses Admin. Superseded, in archive |
-| `archive/SDD1 Grp4 - 3ITE-Swimlane Diagram.drawio.png` | Existing swimlane. Manage Booking only, uses Admin. Superseded, in archive |
+| `../02-Diagrams/SDD/` | **The SDD figures moved here on November 18, 2026.** The three drawn SDD1 figures in `drawio/` and `svg/`, D2.1, and the superseded Admin-era pair in `archive/` |
 | `reference/SAMPLE_SDD diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
 | `reference/SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
 
@@ -404,7 +404,7 @@ All eight exist now as `.drawio` and `.svg`. **What remains is the PNG export an
 
 ### 7.4 SDD figures
 
-**D2.1 Detailed use case. APPROVED, November 16, 2026.** The approved artifacts are three per-actor PNGs in `02-Diagrams`, Customer, Owner, and Staff. Built by `02-Diagrams/tools/build_d21.py` into `02-Diagrams/drawio/D2.1-DetailedUseCaseDiagram.drawio` as **four pages: Combined, Customer, Owner, and Staff**, with the transcription `02-Diagrams/D2.1-DetailedUseCaseDiagram.md`. **A main function includes a View first, and the other subfunctions extend that View.** Owner reaches all six functions. Customer and Staff reach five, all but Manage Logs. The superseded single-page and proposal files were retired.
+**D2.1 Detailed use case. APPROVED, November 16, 2026.** The approved artifacts are three per-actor PNGs in `02-Diagrams/SDD/svg/`, Customer, Owner, and Staff. Built by `02-Diagrams/tools/build_d21.py` into `02-Diagrams/SDD/drawio/D2.1-DetailedUseCaseDiagram.drawio` as **four pages: Combined, Customer, Owner, and Staff**, with the transcription `02-Diagrams/SDD/mermaid/D2.1-DetailedUseCaseDiagram.md`. **A main function includes a View first, and the other subfunctions extend that View.** Owner reaches all six functions. Customer and Staff reach five, all but Manage Logs. The superseded single-page and proposal files were retired.
 
 **The SRS document.** `03-SRS/SRS-Document.md` is the submittable SRS, sections 1 to 6, built by `03-SRS/tools/build_srs_document.py` from `SRS.md` as the fact hub. It is a first complete pass. It still needs the figure placeholders filled with the real figures, then a DOCX and PDF export.
 
