@@ -391,7 +391,7 @@ The lessons treat the models as part of the requirements, not as an afterthought
 | **What is not a function** | A webpage is not a function. "FAQ Page" is content |
 | **Tool** | draw.io, using Actor and Use Case with the association arrow, or DIA offline |
 
-**The existing diagram** is `../02-Diagrams/UseCase_Activity.png`. It is stale. It shows two actors, the Owner or Staff and Customer, and four use cases. The current model is `../02-Diagrams/Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png`.
+**The older reference diagram** was `../02-Diagrams/UseCase_Activity.png`, removed from the repository on November 18, 2026. It was stale: two actors, the Owner or Staff and Customer, and four use cases. The current model is `../02-Diagrams/Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png`.
 
 **Three changes this SRS makes.**
 

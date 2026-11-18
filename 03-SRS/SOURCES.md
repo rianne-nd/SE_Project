@@ -33,6 +33,8 @@ These files contain what the client said or what the experiments measured.
 | [`Validation Board Presentation - Group 4.pptx`](../Validation-Board/Validation%20Board%20Presentation%20-%20Group%204.pptx) | The delivered deck. Slide 15 records four pivots, five perseveres, and three pending experiments | Experiment results in sections 7.1, 7.2, and 7.3 | **Primary** for results |
 | [`ValidationBoard_Final_RightSide_1.png`](../Validation-Board/ValidationBoard_Final_RightSide_1.png) | Final right side, experiments and results, image 1 | Visual check of the experiment record | **Primary** |
 | [`ValidationBoard_Final_RightSide_2.png`](../Validation-Board/ValidationBoard_Final_RightSide_2.png) | Final right side, experiments and results, image 2 | Visual check of the experiment record | **Primary** |
+| [`validation_board_current_state.md`](../Validation-Board/validation_board_current_state.md) | The submitted board, transcribed from the four final board slides. Left side by role, Experiments 1 to 5 with results and learning | Board content as submitted. Cross-check for sections 2.1, 7.1, 7.2 | **Primary** |
+| [`ValidationBoard_Final_Slide1.png`](../Validation-Board/ValidationBoard_Final_Slide1.png) to `_Slide4.png` | The four submitted board slides, board-named copies of the recovered figures `figure-2.png` to `figure-5.png` in `BA-Working/figures/` | Visual check of the submitted board | **Primary** |
 | [`InterviewTranscript.md`](../01-Interview/InterviewTranscript.md) | The initial client interview in the client's own words. Process, volume, payment rules, tools, and pain points | Sections 1.2, 2.1, 2.5, 3, and 6 | **Primary** |
 | [`FollowUpQuestions_AndAnswers.md`](../01-Interview/FollowUpQuestions_AndAnswers.md) | Written follow-up answers, including consent and privacy conditions | Sections 2.4, 2.5, 4.4, and requirement source notes | **Primary** |
 | [`Experiment_Booking Verification and Schedule Updates_Response.md`](../Validation-Board/Experiment_Booking%20Verification%20and%20Schedule%20Updates_Response.md) | Six owner and staff survey responses on verification time, schedule changes, and tools | FR-BK, FR-UP, FR-SC, and the performance NFRs | **Primary** |
@@ -62,8 +64,7 @@ These support specific experiments. Cite one only when the experiment itself is 
 
 | Source | Status | Rule |
 |---|---|---|
-| [`Group4-3ITE.pptx/ValidationBoard_LeftSide.md`](../Group4-3ITE.pptx/ValidationBoard_LeftSide.md) | Duplicate deck copy of the final left side | Use `ValidationBoard_Final_LeftSide.md` instead |
-| [`Group4-3ITE.pptx/ValidationBoard_RightSide.png`](../Group4-3ITE.pptx/ValidationBoard_RightSide.png) and [`ValidationBoard_RightSide2.png`](../Group4-3ITE.pptx/ValidationBoard_RightSide2.png) | Duplicate deck copies of the right side | Use the `Validation-Board` originals instead |
+| `Group4-3ITE.pptx/` deck copies | Byte-identical duplicates of the final left side and the two right-side renders. The folder was removed on November 18, 2026 | Use `ValidationBoard_Final_LeftSide.md` and `ValidationBoard_Final_RightSide_1.png` / `_2.png` |
 | [`ValidationBoard.md`](../Validation-Board/ValidationBoard.md) | Earlier board | Historical. Do not cite |
 | [`ValidationBoard_Draft (Left Side).md`](../Validation-Board/archive/ValidationBoard-Draft-LeftSide.md) | Draft left side | Historical. Do not cite |
 | [`ValidationBoard_Draft (Right Side).md`](../Validation-Board/archive/ValidationBoard-Draft-RightSide.md) | Draft right side | Historical. Do not cite |
@@ -104,10 +105,12 @@ These files govern how the document is written. They do not prove a client fact.
 | [`Ed-R5-Activity-Diagram-Brief.md`](Ed-R5-Activity-Diagram-Brief.md) | Original R-5 brief. Narrative format and symbol rules | Symbol rules only. The flows are superseded |
 | [`Blueprint-SRS-Diagrams.md`](../02-Diagrams/Blueprint-SRS-Diagrams.md) | Figure R-3 blueprint, drawing conventions, and the ten-canvas map | SRS sections 5.1 and 5.3 |
 | [`Fishbone-Final.md`](../02-Diagrams/Fishbone-Final.md) | Final cause and effect analysis | SRS sections 2.1 and 7.1 |
+| [`fishbone_diagram_root_cause_analysis.md`](../02-Diagrams/fishbone_diagram_root_cause_analysis.md) | The submitted fishbone transcribed from `figure-1.png`, with three grouping corrections against `Fishbone-Final.md` and the anonymization alerts | SRS sections 2.1 and 7.1. Authoritative over `Fishbone-Final.md` where they disagree |
 | [`Fishbone-Diagram-Final-Full.png`](../02-Diagrams/Fishbone-Diagram-Final-Full.png) | Final fishbone image | Presentation reference. The real business name may still appear |
 | [`Activitydiagram_Grp4 - 3ITE-Login.drawio.png`](../02-Diagrams/Activitydiagram_Grp4%20-%203ITE-Login.drawio.png) | Existing Login activity diagram | R-5.1 baseline. Needs the additions in R-5 section 11 |
 | [`Activitydiagram_Grp4 - 3ITE-Booking.drawio.png`](../02-Diagrams/Activitydiagram_Grp4%20-%203ITE-Booking.drawio.png) | Existing Booking activity diagram | R-5.3a baseline. Needs the additions in R-5 section 11 |
-| [`UseCase_Activity.png`](../02-Diagrams/UseCase_Activity.png) | Use case and activity reference image | Reference only. Not authoritative |
+| [`Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png`](../02-Diagrams/Grp4_UseCase-%5BUPDATED%5D%202.0%20Use-Case.drawio.png) | The revised use case diagram, three actors and six main functions. The older `UseCase_Activity.png` reference was removed on November 18, 2026 | R-3 model reference. Not authoritative |
+| [`use_case_diagram_system_functional_overview.md`](../02-Diagrams/use_case_diagram_system_functional_overview.md) | The submitted use case diagram as an actor matrix, per-actor sub-use-case lists, and an RBAC comparison | SRS section 5.1. Authoritative for the submitted model |
 | [`Blueprint-SDD-Diagrams.md`](../02-Diagrams/Blueprint-SDD-Diagrams.md) | SDD diagram blueprint | Downstream. Aligned to the five SRS functions, with five swimlanes and one combined detailed use case |
 
 ---

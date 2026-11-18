@@ -30,8 +30,8 @@ Attach these so the assistant has the real content and does not invent anything.
 
 | File | Why you need it |
 |---|---|
-| `ValidationBoard_Draft (Left Side).md` | The exact problem, assumption, and solution wording for P13 and P3 |
-| `ValidationBoard_Draft (Right Side).md` | Experiment 10 (P13, A13.2) and Experiment 5 (P3, A3.1), with criteria and results |
+| `ValidationBoard_Final_LeftSide.md` | The exact problem, assumption, and solution wording for P13 and P3 |
+| `ValidationBoard-Transcription.md` | Experiment 10 (P13, A13.2) and Experiment 5 (P3, A3.1), with criteria and results |
 | `Flow of Script.md` | The established house style. Copy its rhythm, especially "Back to problem" |
 | `01-Interview/InterviewTranscript.md` | Verbatim client quotes for the rubric criterion about citing actual examples |
 | `01-Interview/FollowUpQuestions_AndAnswers.md` | Written client answers, including the Coast Guard and provider quotes |

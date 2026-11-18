@@ -49,11 +49,12 @@ The diagrams depend on one another, so the order is enforced.
 | `Fishbone-Final.md` | Transcription of the finalized fishbone, four branches |
 | `Fishbone-Diagram-Final-Full.png` | The finalized full diagram |
 | `Fishbone-Branch-*.png` | Crop of each branch |
+| `fishbone_diagram_root_cause_analysis.md` | **Authoritative fishbone transcription, November 18, 2026.** Transcribed from the submitted image (`figure-1.png`, held in `../03-SRS/BA-Working/figures/`), with three grouping corrections against `Fishbone-Final.md` and the anonymization alerts |
 | `Activitydiagram_Grp4 - 3ITE-Booking.drawio.png` | Booking activity flow |
 | `Activitydiagram_Grp4 - 3ITE-Login.drawio.png` | Login activity flow |
-| `UseCase_Activity.png` | Older use case reference. Stale: Admin and four functions, with subfunction side notes. Redraw as R-3 |
 | `Grp4_UseCase-[UPDATED] 2.0 Use-Case.drawio.png` | **The revised use case diagram, November 16, 2026.** Customer, Owner, and Staff, six main functions led by Authenticate Access. This is the current R-3 model |
 | `Grp4_UseCase-[UPDATED] Use-Case.drawio.png` | Superseded by the 2.0 version |
+| `use_case_diagram_system_functional_overview.md` | **Authoritative use case transcription, November 18, 2026.** The submitted diagram as an actor matrix, per-actor sub-use-case lists, and an RBAC comparison table, transcribed from the submitted image (`figure-6.png`) |
 | `D2.1-DetailedUseCaseDiagram.md` | **Transcription of D2.1.** Four pages, Combined, Customer, Owner, and Staff. Every bubble, every connector, the nesting rule, the team decisions, and Mermaid |
 | `Detailed Use Case Diagram-Customer Detailed Use Case.drawio.png` | **The approved Customer detailed use case diagram, November 16, 2026** |
 | `Detailed Use Case Diagram-Owner Detailed Use Case.drawio.png` | **The approved Owner detailed use case diagram, November 16, 2026** |
