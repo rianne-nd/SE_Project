@@ -10,29 +10,29 @@
 
 ## R-5.1a Authenticate Access, Customer side
 
-**Status.** Approved and drawn, November 17, 2026
+**Status.** Completed. Approved and drawn, November 17, 2026. Flow redrawn and re-transcribed November 19, 2026, now covering registration with email verification, 2FA with its resend and cooldown loop, and password reset with the password-rules check. The drawio and PNG re-exports are pending
 
 | Tick | Requirement | Traces to | What the drawn PNG must show |
 |---|---|---|---|
-| [ ] | **FR-AC-01** Must | Use case Login. Login activity diagram | Log in with an email address or username and a password, with a clear invalid-credentials path |
-| [ ] | **FR-AC-02** Should | Login activity diagram, recovery flow | Forgot password recovery through an emailed one-time passcode |
-| [ ] | **FR-AC-03** Must | Client statement that payment and guest records must be restricted. Constraint in 2.4 | The account created or used carries the Customer role, and role decides what the account may do |
-| [ ] | **FR-AC-04** Must | Client stated privacy requirement. RA 10173 | Nothing in the customer flow exposes payment records or other guests' contact details |
+| [x] | **FR-AC-01** Must | Use case Login. Login activity diagram | Log in with an email address or username and a password, with a clear invalid-credentials path |
+| [x] | **FR-AC-02** Should | Login activity diagram, recovery flow | Forgot password recovery through an emailed one-time passcode |
+| [x] | **FR-AC-03** Must | Client statement that payment and guest records must be restricted. Constraint in 2.4 | The account created or used carries the Customer role, and role decides what the account may do |
+| [x] | **FR-AC-04** Must | Client stated privacy requirement. RA 10173 | Nothing in the customer flow exposes payment records or other guests' contact details |
 
-- [ ] (team addition, no FR yet, from UC-01 extensions, November 17, 2026) The 2FA code step at every login, and the cooldown after three failed attempts
+- [x] (team addition, no FR yet, from UC-01 extensions, November 17, 2026) The 2FA code step at every login, and the cooldown after three failed attempts
 
 ## R-5.1b Authenticate Access, Owner and Staff side
 
-**Status.** Approved and drawn, November 17, 2026
+**Status.** Completed. Approved and drawn, November 17, 2026. Flow redrawn and re-transcribed November 19, 2026, now covering failed-attempt logging, conditional email verification, 2FA with its resend and cooldown loop, and password reset with the password-rules check. The drawio and PNG re-exports are pending
 
 | Tick | Requirement | Traces to | What the drawn PNG must show |
 |---|---|---|---|
-| [ ] | **FR-AC-01** Must | Use case Login. Login activity diagram | Log in with an email address or username and a password, with a clear invalid-credentials path |
-| [ ] | **FR-AC-02** Should | Login activity diagram, recovery flow | Forgot password recovery through an emailed one-time passcode |
-| [ ] | **FR-AC-03** Must | Client statement that payment and guest records must be restricted. Constraint in 2.4 | The account carries the Owner or Staff role, and the dashboard reached matches the role |
-| [ ] | **FR-AC-04** Must | Client stated privacy requirement. RA 10173 | The post-login path leads to views that carry payment records and guest contact details only for these roles |
+| [x] | **FR-AC-01** Must | Use case Login. Login activity diagram | Log in with an email address or username and a password, with a clear invalid-credentials path |
+| [x] | **FR-AC-02** Should | Login activity diagram, recovery flow | Forgot password recovery through an emailed one-time passcode |
+| [x] | **FR-AC-03** Must | Client statement that payment and guest records must be restricted. Constraint in 2.4 | The account carries the Owner or Staff role, and the dashboard reached matches the role |
+| [x] | **FR-AC-04** Must | Client stated privacy requirement. RA 10173 | The post-login path leads to views that carry payment records and guest contact details only for these roles |
 
-- [ ] (team addition, no FR yet, from UC-01 extensions, November 17, 2026) The 2FA code step at every login, and the cooldown after three failed attempts
+- [x] (team addition, no FR yet, from UC-01 extensions, November 17, 2026) The 2FA code step at every login, the cooldown after three failed attempts, and first-login email verification
 
 ## R-5.2a Manage Services, Customer side
 
@@ -61,27 +61,29 @@
 
 ## R-5.3a Manage Booking, Customer side
 
-**Status.** Generated. The request stays Pending
+**Status.** Completed. Drawn and revised, November 18, 2026, and redrawn with the flow re-transcribed November 19, 2026, covering confirmed booking management, pending request editing and cancellation, and new booking requests with itinerary building. The request stays Pending. The drawio and PNG re-exports are pending
 
 | Tick | Requirement | Traces to | What the drawn PNG must show |
 |---|---|---|---|
-| [ ] | **FR-BK-01** Must | Problem P5, assumption A5.2, solution S5.2. Experiment 9, 3 of 5 persevere | The booking form collects the chosen service, preferred date, number of guests, and contact details |
-| [ ] | **FR-BK-02** Must | Problem P10, assumption A10.3, solution S10.3. Experiment 8, 4 of 5 persevere | The total price and the accepted payment methods appear before the customer confirms |
-| [ ] | **FR-BK-03** Must | Problem P2, assumption A2.1, solution S2.1. Experiment 2, 100 percent persevere | One booking record is created holding guest, contact, date, and service details |
-| [ ] | **FR-BK-05** Should | Problem P8, assumption A8.1, solution S8.1 | The required fields block saving until they are filled |
-| [ ] | **FR-SC-03** Should | Problem P6, assumption A6.2, solution S6.2 | The booking runs as ordered steps with a visible progress indicator |
-| [ ] | **FR-SC-04** Should | Problem P12, assumption A12.1, solution S12.1 | Slot availability is visible before the request is made |
-| [ ] | **FR-UP-06** Should | Problem P11, assumption A11.1, solution S11.1 | A reservation acknowledgment summarizing the saved details |
-| [ ] | **FR-UP-07** Should | Problem P11, assumption A11.2, solution S11.2 | The staff-side table updates automatically when the customer submits |
-| [ ] | **FR-UP-08** Should | Problem P12, assumption A12.2, solution S12.2 | A request-under-review acknowledgment with an estimated confirmation time |
-| [ ] | **FR-PY-01** Must | Problem P10, assumption A10.3, solution S10.3. Experiment 8, 4 of 5 persevere | A payment summary with the price breakdown and accepted methods before confirmation |
-| [ ] | **FR-PY-02** Should | Problem P10, assumption A10.2, solution S10.2. Experiment 6 pending | Proof-of-payment upload as an image or PDF against the booking |
-| [ ] | **FR-PY-03** Should | Problem P10, assumption A10.1, solution S10.1 | A confirmation email stating the payment methods and where to submit proof |
-| [ ] | **FR-PY-05** Must | Client statement. Constraint in 2.4. Confirmed by Experiment 10 | No card processing and no deposit for services. A hotel booking records the 50 percent deposit as a status only |
+| [x] | **FR-BK-01** Must | Problem P5, assumption A5.2, solution S5.2. Experiment 9, 3 of 5 persevere | The booking form collects the chosen service, preferred date, number of guests, and contact details |
+| [x] | **FR-BK-02** Must | Problem P10, assumption A10.3, solution S10.3. Experiment 8, 4 of 5 persevere | The total price and the accepted payment methods appear before the customer confirms |
+| [x] | **FR-BK-03** Must | Problem P2, assumption A2.1, solution S2.1. Experiment 2, 100 percent persevere | One booking record is created holding guest, contact, date, and service details |
+| [x] | **FR-BK-05** Should | Problem P8, assumption A8.1, solution S8.1 | The required fields block saving until they are filled |
+| [x] | **FR-SC-03** Should | Problem P6, assumption A6.2, solution S6.2 | The booking runs as ordered steps with a visible progress indicator |
+| [x] | **FR-SC-04** Should | Problem P12, assumption A12.1, solution S12.1 | Slot availability is visible before the request is made |
+| [x] | **FR-UP-06** Should | Problem P11, assumption A11.1, solution S11.1 | A reservation acknowledgment summarizing the saved details |
+| [x] | **FR-UP-07** Should | Problem P11, assumption A11.2, solution S11.2 | The staff-side table updates automatically when the customer submits |
+| [x] | **FR-UP-08** Should | Problem P12, assumption A12.2, solution S12.2 | A request-under-review acknowledgment with an estimated confirmation time |
+| [x] | **FR-PY-01** Must | Problem P10, assumption A10.3, solution S10.3. Experiment 8, 4 of 5 persevere | A payment summary with the price breakdown and accepted methods before confirmation |
+| [x] | **FR-PY-02** Should | Problem P10, assumption A10.2, solution S10.2. Experiment 6 pending | Proof-of-payment upload as an image or PDF against the booking |
+| [x] | **FR-PY-03** Should | Problem P10, assumption A10.1, solution S10.1 | A confirmation email stating the payment methods and where to submit proof |
+| [x] | **FR-PY-05** Must | Client statement. Constraint in 2.4. Confirmed by Experiment 10 | No card processing and no deposit for services. A hotel booking records the 50 percent deposit as a status only |
+
+- [x] (team revision, November 18, 2026) Customer booking management views for Confirmed Bookings (view, submit reschedule request as Pending, or submit cancellation request with reason and staff notification) and Pending Requests (edit details, cancel request, or upload proof of payment for hotel bookings), plus profile auto-fill with pre-catalog contact validation and returning to Review Details when filling in missing fields
 
 ## R-5.3b Manage Booking, Owner and Staff side
 
-**Status.** Generated. The request is confirmed into a Booking
+**Status.** Generated. The request is confirmed into a Booking. Flow redrawn and re-transcribed November 19, 2026, covering request approval and rejection, confirmed booking management with payment-proof verification, and bookings created on behalf of customers. The drawio and PNG re-exports are pending
 
 | Tick | Requirement | Traces to | What the drawn PNG must show |
 |---|---|---|---|
@@ -126,11 +128,11 @@
 | Tick | Requirement | Traces to | What the drawn PNG must show |
 |---|---|---|---|
 
-- No numbered FR traces to this canvas yet, per `TRACEABILITY-MAP.md` section 5. The staff-side inquiry steps currently read through R-5.4a and R-5.3b. Confirm with the team whether the staff inquiry flow needs a mapped requirement before this canvas carries features in the submission.
+- No numbered FR traces to this canvas yet, per `TRACEABILITY-MAP.md` section 5. The staff-side inquiry steps currently read through R-5.4a and R-5.3b. Confirm with the team whether the staff inquiry flow needs a mapped requirement (for example, website reply forwarded via email and auto-marked Responded) before this canvas carries features in the submission.
 
 ## R-5.5a Manage Account, Customer side
 
-**Status.** Generated
+**Status.** Generated. Flow redrawn and re-transcribed November 19, 2026, covering profile, email, and password updates with validation and email verification, and account deletion with active booking checks and log anonymization. The drawio and PNG re-exports are pending
 
 | Tick | Requirement | Traces to | What the drawn PNG must show |
 |---|---|---|---|
@@ -219,84 +221,4 @@ P5 has a second wording, recorded as P5.2, which Experiment 9 tested. Having to 
 | **A6.1** | Customer | Customers prefer to navigate the services offered by the company on their own, rather than inquiring through chat |
 | **A6.2** | Customer | Customers cannot easily identify the steps needed to book after finding a service they want |
 | **A6.3** | Customer | Customers doubt the authenticity and current quality of activities shown in static social media posts without verified customer photos or itinerary previews |
-| **A6.4** | Customer | Customers struggle to evaluate activity suitability because relevant information is scattered or omitted in social media posts |
-| **A7.1** | Owner | The time to handle a mass cancellation is driven mainly by looking up each affected booking across separate sources, rather than by contacting providers. Fewer sources means faster coordination |
-| **A7.2** | Owner | The owner must wait for service providers to confirm alternative arrangements before finalizing changes with guests |
-| **A8.1** | Staff | Information provided in the booking conversation is often incomplete, so staff must ask the customer again |
-| **A8.2** | Staff | Staff lose track of pending bookings because incomplete customer inquiries get buried under new incoming messages |
-| **A9.1** | Staff | There is no option to update all affected bookings at once |
-| **A9.2** | Staff | The time to handle a mass cancellation or reschedule scales with the number of guests affected |
-| **A9.3** | Staff | The time in a mass cancellation is spent messaging each guest, not updating the bookings |
-| **A10.1** | Customer | Booking information does not clearly explain where customers should submit proof of payment |
-| **A10.2** | Customer | Customers are willing to upload proof of payment through an automated confirmation form rather than send it through chat |
-| **A10.3** | Customer | Customers want to know the price and the payment methods before they confirm a booking |
-| **A11.1** | Customer | Customers expect their details to be reused without being asked again |
-| **A11.2** | Customer | Customers experience delays because staff transfer information between records by hand |
-| **A12.1** | Customer | Customers expect availability to be confirmable in real time |
-| **A12.2** | Customer | Customers may abandon a booking if confirmation is slow |
-| **A12.3** | Customer | Customers assume the agency can see providers' live slot capacity |
-| **A13.1** | Owner | Refund details are recorded separately, making it difficult to track whether refunds are still pending or already completed |
-| **A13.2** | Owner | Staff must check each affected booking individually for the amount paid and the refund due |
-| **A13.3** | Owner | Staff spend unnecessary time untangling package itineraries to see which activities an advisory affects |
-
-### Solutions
-
-| ID | Role | Wording | Status |
-|---|---|---|---|
-| **S1.1** | Owner | Automatic inquiry acknowledgment informing customers that their message has been received | Active |
-| **S1.2** | Owner | Dashboard showing booking confirmation status and pending follow-ups | Active |
-| **S1.3** | Owner | A simple indicator badge on the owner's view dashboard, color-coded depending on how long the booking has been pending supplier confirmation | Active |
-| **S2.1** | Owner | Searchable cloud ledger containing customer names, booking details, selected services, assigned service providers, and confirmation status | Active |
-| **S2.2** | Owner | A standardized booking form that captures selected services, travel dates, and guest counts | Active |
-| **S2.3** | Owner | An admin view filter, highlighting any incomplete fields, for example hotel name or pax count, so the owner can see gaps in a booking at a glance | Active |
-| **S3.1** | Staff | A digital booking record that can be searched or sorted by guest name, date, and pax | Active |
-| **S3.2** | Staff | A booking slot lookup. Staff select an activity with the customer's desired date, time, and group size. The lookup shows whether the slot is full, how many slots remain, and a warning when the remaining slots cannot accommodate the required pax | Active |
-| **S4.1** | Staff | A visual indicator, a red dot and a highlight, on a booking in the centralized record to notify staff that it was updated in the previous 24 hours | Active |
-| **S4.2** | Staff | Removed after the Experiment 4 pivot. The final left side carries the pivot marker in its cell | Excluded |
-| **S5.1** | Customer | Removed after the Experiment 1 pivot | Excluded |
-| **S5.2** | Customer | An online inquiry form that requires service, preferred date, guest count, and contact details before submission | Active |
-| **S5.3** | Customer | An FAQ section that answers common booking questions without waiting for a staff reply | Active |
-| **S6.1** | Customer | Online service catalog for available services and activities | Active |
-| **S6.2** | Customer | A guided booking process with clear steps and a progress indicator | Active |
-| **S6.3** | Customer | A review section for completed bookings, with ratings, photos, and dates | Active |
-| **S6.4** | Customer | Activity filters by budget, duration, and age suitability. Labeled S6.3 in duplicate on the canvas, corrected to S6.4 in the transcription | Active |
-| **S7.1** | Owner | Mass broadcast messaging. Tag bookings by date and send a single-click bulk notification to all affected guests during a Coast Guard advisory | Active |
-| **S7.2** | Owner | A reminder that alerts staff to follow up with a supplier when alternative arrangements remain unconfirmed after one business day | Active |
-| **S8.1** | Staff | An entry form when creating a booking record for a customer that contains all required guest information fields, and optional notes, before they can proceed | Active |
-| **S8.2** | Staff | A dashboard tab for incomplete bookings that shows how many days a customer has been on standby, helping staff spot and follow up on older requests first | Active |
-| **S9.1** | Staff | A dashboard feature with checkboxes that lets staff select multiple bookings at once to change their status or shift them to a new date without editing each record individually | Active |
-| **S9.2** | Staff | An option for staff to automatically inform customers with affected itineraries by entering canceled dates. Affected bookings are identified and an email is sent to inform the customer and offer replacement activities | Active |
-| **S9.3** | Staff | Batch notification via email that sends the change to all affected guests | Active |
-| **S9.5** | Staff | Interactive cancellation message with preset reply options, reschedule, refund, or alternate activity, that automatically logs the guest's choice on the booking record | Deferred |
-| **S10.1** | Customer | A confirmation email with payment instructions, stating where to submit proof of payment | Active |
-| **S10.2** | Customer | A form-based payment upload page | Active |
-| **S10.3** | Customer | A booking cost summary showing the itemized total and the accepted payment methods before confirmation | Active |
-| **S11.1** | Customer | A reservation acknowledgment that summarizes the customer's saved details | Active |
-| **S11.2** | Customer | An automatic update on the staff-side booking table when customers book, reschedule, or cancel | Active |
-| **S12.1** | Customer | Read-only live slot availability with color-coded badges in the service catalog | Active |
-| **S12.2** | Customer | An email confirming that a booking request is being reviewed, with an estimated response time | Active |
-| **S12.3** | Customer | A full-capacity toggle in the admin dashboard that updates the customer-facing catalog when a provider reports a slot full | Active |
-| **S13.1** | Owner | Refund status labels, Pending Review, Approved, Processing, and Completed | Active |
-| **S13.2** | Owner | A refund summary listing all bookings affected by a cancellation, each customer's total payments, refunds already issued, and the automatically calculated remaining refund due | Excluded in the SRS |
-| **S13.3** | Owner | An advisory management section that lets staff select the water activities and dates affected by a Coast Guard advisory. The system highlights the affected bookings at the top of the booking list | Active |
-
-### Experiments, the working twelve
-
-The submitted board displays Experiments 1 to 5. The working twelve below are the record the SRS evidence chain is built on, and the experiment results quoted in the Traces to column come from this table.
-
-| # | Role | Problem | Assumption | Result |
-|---|---|---|---|---|
-| 1 | Customer | P5 | A5.1 | 0 of 5, PIVOT |
-| 2 | Owner and Staff | P2 | A2.1 | 100 percent, PERSEVERE |
-| 3 | Owner | P7 | A7.1 | PERSEVERE, more than 6 bookings affected |
-| 4 | Staff | P4 | A4.2 | 0 of 1, PIVOT |
-| 5 | Staff | P3 | A3.1 | Blank |
-| 6 | Customer | P10 | A10.2 | Blank |
-| 7 | Customer | P6 | A6.1 | Blank |
-| 8 | Customer | P10 | A10.3 | 4 of 5, PERSEVERE |
-| 9 | Customer | P5.2 | A5.2 | 3 of 5, PERSEVERE |
-| 10 | Owner | P13 | A13.2 | 0 percent, PIVOT |
-| 11 | Staff | P8 | A8.4 | PERSEVERE |
-| 12 | Staff | P9 | A9.5 | PIVOT |
-
-Experiment 11 is the known conflict. The board says it tested A8.4, the SRS chain pairs it with A8.2 and S8.2. Recorded in `SRS.md` section 8.1 for the team.
+| **A6.4** | Customer | Customers

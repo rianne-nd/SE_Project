@@ -62,11 +62,18 @@ Actors are now **Customer, Owner, and Staff**, and `Admin` is retired. The **six
 - [x] Approve the two group-drawn Manage Login activity diagrams as R-5.1a and R-5.1b, replacing the generated R-5.1 canvas
 - [x] Record the 2FA at login and the three-attempt cooldown in UC-01 and the R-5 blueprint
 - [x] Generate the two Authenticate Access swimlanes for the SDD
-- [ ] Relabel Enter Email to Enter Email or Username on the next re-export of both PNGs
-- [ ] Add the resend branch after a wrong or expired 2FA code, required by UC-01 extension 1d
-- [ ] Add the password-rules check to the registration and recovery paths
-- [ ] Align the R-5.1b end node wording, Display Homepage, with the postcondition, respective dashboards
-- [ ] Rename the two PNG titles from Manage Login to Authenticate Access on the next re-export, and file the drawing sources in 02-Diagrams
+- [ ] Relabel Enter Email to Enter Email or Username on the next re-export of both PNGs. The redrawn Mermaid of November 19, 2026 still reads Enter Email
+- [x] Add the resend branch after a wrong or expired 2FA code, required by UC-01 extension 1d. Both redrawn Authenticate Access canvases carry the resend loop with its own cooldown, November 19, 2026. PNG re-export pending
+- [x] Add the password-rules check to the registration and recovery paths. Both paths carry it in the redrawn Mermaid, November 19, 2026. PNG re-export pending
+- [ ] Align the R-5.1b end node wording with the postcondition, respective dashboards. The redrawn Mermaid ends Display Staff Homepage. Confirm the Owner wording on the PNG export
+- [ ] Rename the two PNG titles from Manage Login to Authenticate Access on the next re-export. The Mermaid transcriptions are filed in 02-Diagrams/SRS/mermaid under the Authenticate Access names, November 19, 2026
+
+**New items from the November 19, 2026 activity diagram redraw.**
+
+- [x] Transcribe the redrawn R-5.1a, R-5.1b, R-5.3a, R-5.3b, and R-5.5a diagrams into 02-Diagrams/SRS/mermaid under the same names, archiving the generated versions
+- [x] Update the five blueprint sections in R5-Steps-For-Aurora.md to the approved flows, with the diagrams' own preconditions and postconditions
+- [ ] Re-export the five canvases to drawio and PNG from the new Mermaid
+- [ ] Receive and transcribe the remaining seven canvases, still in the approval process
 
 **New items from the November 18, 2026 structure and transcription sync.**
 

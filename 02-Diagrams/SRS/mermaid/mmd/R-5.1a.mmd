@@ -1,67 +1,139 @@
+---
+title: Activity Diagram | Authenticate Access for Customer
+---
 flowchart TD
-    S([Start]) --> W[Access the website]
-    W --> LP[Display the login page]
-    LP --> EX{Has an existing account?}
-    EX -->|no| R1[Click create account]
-    R1 --> R2[Enter the user details]
-    R2 --> R3[Register the email]
-    R3 --> R4[Enter a password]
-    R4 --> R5[Confirm the password]
-    R5 --> RM{Do the passwords match?}
-    RM -->|no| RE[Display an error message]
-    RE --> R5
-    RM -->|yes| R6[Submit the registration]
-    R6 --> R7[Send the email verification code]
-    R7 --> R8[Enter the verification code]
-    R8 --> RC{Correct and unexpired?}
-    RC -->|no| RF[Display an error message]
-    RF --> R8
-    RC -->|yes| R9[Save the new account]
-    R9 --> R10[Redirect to the login page]
-    R10 --> LP
-    EX -->|yes| B1[Enter the email or username]
-    B1 --> B2[Enter the password]
-    B2 --> FQ{Forgot the password?}
-    FQ -->|yes| C1[Click forgot password]
-    C1 --> C2[Enter the registered email]
-    C2 --> C3[Send the password reset code to the registered email]
-    C3 --> C4[Enter the 2FA code]
-    C4 --> CC{Correct and unexpired?}
-    CC -->|no| CD[Display an error message]
-    CD --> C4
-    CC -->|yes| C5[Enter the new password]
-    C5 --> C6[Confirm the new password]
-    C6 --> CM{Does the password match?}
-    CM -->|no| CE[Display an error message]
-    CE --> C6
-    CM -->|yes| C7[Update the password]
-    C7 --> C8[Redirect to the login page]
-    C8 --> LP
-    FQ -->|no| L1[Click the login button]
-    L1 --> L2{Are the credentials valid?}
-    L2 -->|no| L3[Display an error message]
-    L3 --> L4[Increment the failed attempt count]
-    L4 --> L5{Is the attempt count at 3 or more?}
-    L5 -->|no| B2
-    L5 -->|yes| L6[Calculate the cooldown timer]
-    L6 --> L7[Display the cooldown timer]
-    L7 --> L8{Has the cooldown timer finished?}
-    L8 -->|no| L7
-    L8 -->|yes| B2
-    L2 -->|yes| L9[Send the 2FA code to the email]
-    L9 --> L10[Enter the 2FA code]
-    L10 --> L11{Correct and unexpired?}
-    L11 -->|no| L12[Display an error message]
-    L12 --> L10
-    L11 -->|yes| L13[Display the homepage]
-    L13 --> E([End])
-    L7 --> L8{Has the cooldown timer finished?}
-    L8 -->|no| L7
-    L8 -->|yes| B2
-    L2 -->|yes| L9[Send the 2FA code to the email]
-    L9 --> L10[Enter the 2FA code]
-    L10 --> L11{Correct and unexpired?}
-    L11 -->|no| L12[Display an error message]
-    L12 --> L10
-    L11 -->|yes| L13[Display the homepage]
-    L13 --> E([End])
+    %% Start & Pre-Condition
+    Start(( ))
+    PreCond["PRE-CONDITION: User is on the website landing page"]
+    Start -.- PreCond
+
+    Start --> DisplayWeb(["Display Website"])
+    DisplayWeb --> SelectAuth{"Select Authentication Option"}
+
+    %% =========================
+    %% BRANCH 1: LOGIN & 2FA
+    %% =========================
+    SelectAuth -->|Login| ClickLogin1(["Click Login Button"])
+    ClickLogin1 --> DisplayLogin(["Display Login Page"])
+    ConnA((A)) --> DisplayLogin
+    ConnB((B)) --> DisplayLogin
+
+    DisplayLogin --> ForgotPass{"Forgot Password?"}
+    ForgotPass -->|Yes| ConnC((C))
+    ForgotPass -->|No| EnterLoginEmail(["Enter Email"])
+    EnterLoginEmail --> EnterLoginPass(["Enter Password"])
+    EnterLoginPass --> ClickLogin2(["Click Login Button"])
+    ClickLogin2 --> ValidCreds{"Valid Credentials?"}
+
+    %% Login Error & Cooldown Loop
+    ValidCreds -->|No| ErrInvalidCreds(["Display Error Message 'Invalid Credentials'"])
+    ErrInvalidCreds --> IncAttempts(["Increment Failed Attempt Count"])
+    IncAttempts --> CheckAttempts{"Is Attempt Count >= 3?"}
+    CheckAttempts -->|No| DisplayLogin
+    CheckAttempts -->|Yes| CalcCooldown(["Calculate Cooldown Timer"])
+    CalcCooldown --> DispCooldownLogin(["Display Cooldown Timer"])
+    DispCooldownLogin --> CooldownLoginDone{"Cooldown Timer Finished?"}
+    CooldownLoginDone -->|No| DispCooldownLogin
+    CooldownLoginDone -->|Yes| DisplayLogin
+
+    %% 2FA Verification Loop
+    ValidCreds -->|Yes| Send2FA(["Send 2FA Code to Email"])
+    Send2FA --> Resend2FA{"Resend 2FA Code?"}
+    Resend2FA -->|Yes| Cooldown2FADone{"Cooldown Timer Finished?"}
+    Cooldown2FADone -->|No| DispCooldown2FA(["Display Cooldown Timer"])
+    DispCooldown2FA --> Cooldown2FADone
+    Cooldown2FADone -->|Yes| Send2FA
+
+    Resend2FA -->|No| Enter2FA(["Enter 2FA Code"])
+    Enter2FA --> ClickVerify2FA(["Click Verify 2FA Button"])
+    ClickVerify2FA --> Valid2FA{"2FA Code Correct and Unexpired?"}
+    Valid2FA -->|No| Err2FA(["Display Error Message 'Invalid/Expired 2FA'"])
+    Err2FA --> Enter2FA
+
+    %% Session Start & Post-Condition
+    Valid2FA -->|Yes| InitSession(["Initialize Authenticated Session"])
+    InitSession --> DisplayHome(["Display Customer Homepage"])
+    DisplayHome --> EndNode(( ))
+
+    PostCond["POST-CONDITION: User is logged in and redirected to the Customer Homepage"]
+    EndNode -.- PostCond
+
+    %% =========================
+    %% BRANCH 2: REGISTER
+    %% =========================
+    SelectAuth -->|Register| ClickReg(["Click Registration Button"])
+    ClickReg --> DisplayReg(["Display Registration Page"])
+    DisplayReg --> EnterUserDetails(["Enter User Details"])
+    EnterUserDetails --> EnterRegPass(["Enter Password"])
+    EnterRegPass --> ConfirmRegPass(["Confirm Password"])
+    ConfirmRegPass --> RegMeetsRules{"Meets Password Rules?"}
+
+    RegMeetsRules -->|No| RegErrRules(["Display Password Rule Failed"])
+    RegErrRules --> EnterRegPass
+    RegMeetsRules -->|Yes| RegPassMatch{"Do Passwords Match?"}
+    RegPassMatch -->|No| RegErrMatch(["Display Error Message 'Passwords Do Not Match'"])
+    RegErrMatch --> EnterRegPass
+
+    RegPassMatch -->|Yes| ClickSubmitReg(["Click Submit Registration Button"])
+    ClickSubmitReg --> EmailExists{"Is Email Already Registered?"}
+    EmailExists -->|Yes| ErrEmailExists(["Display Error Message 'Email Already Registered'"])
+    ErrEmailExists --> EnterUserDetails
+
+    %% Registration Email Verification Loop
+    EmailExists -->|No| SendVerifyCode(["Send Email Verification Code"])
+    SendVerifyCode --> ResendVerify{"Resend Verification Code?"}
+    ResendVerify -->|Yes| CooldownVerifyDone{"Cooldown Timer Finished?"}
+    CooldownVerifyDone -->|No| DispCooldownVerify(["Display Cooldown Timer"])
+    DispCooldownVerify --> CooldownVerifyDone
+    CooldownVerifyDone -->|Yes| SendVerifyCode
+
+    ResendVerify -->|No| EnterVerifyCode(["Enter Verification Code"])
+    EnterVerifyCode --> ClickVerifyReg(["Click Verify Code Button"])
+    ClickVerifyReg --> ValidVerifyCode{"Code Correct and Unexpired?"}
+    ValidVerifyCode -->|No| ErrVerifyCode(["Display Error Message 'Invalid/Expired Code'"])
+    ErrVerifyCode --> EnterVerifyCode
+
+    ValidVerifyCode -->|Yes| SaveAccount(["Save New Account"])
+    SaveAccount --> RedirectLoginReg(["Redirect to Login Page"])
+    RedirectLoginReg --> ConnB
+
+    %% =========================
+    %% BRANCH 3: FORGOT PASSWORD
+    %% =========================
+    ConnC --> ClickForgotLink(["Click Forgot Password Link"])
+    ClickForgotLink --> EnterRegEmail(["Enter Registered Email"])
+    EnterRegEmail --> ClickSendReset(["Click Send Reset Code Button"])
+    ClickSendReset --> EmailRegistered{"Is Email Registered?"}
+
+    EmailRegistered -->|No| ErrEmailNotFound(["Display Error Message 'Email Not Found'"])
+    ErrEmailNotFound --> EnterRegEmail
+
+    %% Password Reset Code Loop
+    EmailRegistered -->|Yes| SendResetCode(["Send Password Reset Code to Registered Email"])
+    SendResetCode --> ResendReset{"Resend Reset Code?"}
+    ResendReset -->|Yes| CooldownResetDone{"Cooldown Timer Finished?"}
+    CooldownResetDone -->|No| DispCooldownReset(["Display Cooldown Timer"])
+    DispCooldownReset --> CooldownResetDone
+    CooldownResetDone -->|Yes| SendResetCode
+
+    ResendReset -->|No| EnterResetCode(["Enter Reset Code"])
+    EnterResetCode --> ClickVerifyReset(["Click Verify Code Button"])
+    ClickVerifyReset --> ValidResetCode{"Reset Code Correct and Unexpired?"}
+    ValidResetCode -->|No| ErrResetCode(["Display Error Message 'Invalid/Expired Code'"])
+    ErrResetCode --> EnterResetCode
+
+    %% New Password Validation Loop
+    ValidResetCode -->|Yes| EnterNewPass(["Enter New Password"])
+    EnterNewPass --> ConfirmNewPass(["Confirm New Password"])
+    ConfirmNewPass --> ResetMeetsRules{"Meets Password Rules?"}
+
+    ResetMeetsRules -->|No| ResetErrRules(["Display Password Rule Failed"])
+    ResetErrRules --> EnterNewPass
+    ResetMeetsRules -->|Yes| ResetPassMatch{"Do Passwords Match?"}
+    ResetPassMatch -->|No| ResetErrMatch(["Display Error Message 'Passwords Do Not Match'"])
+    ResetErrMatch --> EnterNewPass
+
+    ResetPassMatch -->|Yes| ClickSubmitPass(["Click Submit Password Button"])
+    ClickSubmitPass --> UpdatePass(["Update Password"])
+    UpdatePass --> RedirectLoginReset(["Redirect to Login Page"])
+    RedirectLoginReset --> ConnA

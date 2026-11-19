@@ -1,0 +1,34 @@
+flowchart TD
+    S([Start]) --> A{What is needed?}
+    A -->|record a booking| B[Open the booking form]
+    B --> C[Enter the guest details and the service]
+    C --> D[Check availability]
+    D --> E{Enough slots?}
+    E -->|no| F[Suggest another date or activity]
+    F --> C
+    E -->|yes| G[Save the booking as Pending]
+    A -->|review requests| H[Open View Booking Requests]
+    H --> I[Open a request]
+    I --> J{Is provider availability verified?}
+    J -->|no| K[Contact the provider]
+    K --> J
+    J -->|yes| L{Approve or reject?}
+    L -->|reject| M[Reject with a reason]
+    M --> N[Notify the customer]
+    N --> End1([Request rejected])
+    L -->|approve| O[Confirm the request into a Booking]
+    O --> P[Set the status to Confirmed]
+    P --> Q[Reduce the remaining slot count]
+    Q --> R[Notify the customer]
+    R --> End2([Booking Confirmed])
+    A -->|manage bookings| T[Open View Bookings]
+    T --> U[Search or sort by name, date, or pax]
+    U --> V{What next?}
+    V -->|update| W[Change the fields, the service, or the date and save]
+    V -->|cancel| X[Cancel the booking]
+    V -->|inspect| Y[Review the details, including a red dot when updated in the last 24 hours]
+    W --> Z[Notify the customer of the change]
+    X --> Z
+    Z --> End3([Booking updated])
+    Y --> End4([Inspected])
+    G --> End5([Booking recorded as Pending])

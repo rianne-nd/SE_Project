@@ -1,27 +1,144 @@
+---
+title: Activity Diagram | Manage Booking for Customer
+---
 flowchart TD
-    S([Start]) --> A{What does the customer want?}
-    A -->|create| B[Start a booking request]
-    B --> C[Choose the service and the date]
-    C --> D[Enter the number of guests]
-    D --> E[Enter name, email, and contact number]
-    E --> F[View the total price and the payment methods]
-    F --> G{Confirm?}
-    G -->|no| H[Return to the catalog]
-    H --> End1([No booking made])
-    G -->|yes| I[Submit the booking request]
-    I --> J[Validate the required fields]
-    J --> K{Any required field missing?}
-    K -->|yes| L[Name the missing field]
-    L --> E
-    K -->|no| M[Save the request as Pending]
-    M --> N[Send the acknowledgment email with the estimated confirmation time]
-    N --> End2([Request Pending])
-    A -->|view| O[Open the booking list]
-    O --> P[Open the request or the booking]
-    P --> Q{What next?}
-    Q -->|update a request| R[Change the date, guests, or service and save]
-    Q -->|cancel a request| T[Cancel the pending request]
-    Q -->|nothing| End3([Viewed])
-    R --> U[Confirm the change with the guest when the price or the schedule changes]
-    U --> End4([Request updated])
-    T --> End5([Request cancelled])
+    %% Start & Navigation
+    Start(( )) --> SelectManage(["Select Manage Booking"])
+    SelectManage --> DisplayMgmt(["Display Booking Management Page"])
+    ConnD((D)) --> DisplayMgmt
+
+    DisplayMgmt --> WhichSection{"Which Section Does The Customer Open?"}
+
+    %% ==========================================
+    %% SECTION 1: CONFIRMED BOOKINGS
+    %% ==========================================
+    WhichSection -->|Confirmed Bookings| DisplayConfirmed(["Display Confirmed Bookings"])
+    ConnC((C)) --> DisplayConfirmed
+
+    DisplayConfirmed --> SelectConfirmed(["Select Confirmed Booking"])
+    SelectConfirmed --> ConfirmedAction{"Select Confirmed Booking Action"}
+
+    ConfirmedAction -->|Back / View Only| ConnD
+
+    %% Update Confirmed Booking
+    ConfirmedAction -->|Update Booking| EnterResched(["Enter Schedule, Guest Count, Or Service Changes"])
+    EnterResched --> SaveReschedBtn(["Click Save Changes Button"])
+    SaveReschedBtn --> ConfirmResched{"Confirm Changes?"}
+    ConfirmResched -->|No| ConnC
+    ConfirmResched -->|Yes| SaveReschedReq(["Save Reschedule Request As Pending"])
+
+    %% Cancel Confirmed Booking
+    ConfirmedAction -->|Cancel Booking| EnterCancelConf(["Enter Cancellation Reason"])
+    EnterCancelConf --> SubmitCancelConf(["Click Submit Button"])
+    SubmitCancelConf --> ConfirmCancelConf{"Confirm Cancellation?"}
+    ConfirmCancelConf -->|No| ConnC
+    ConfirmCancelConf -->|Yes| SaveCancelReq(["Save Cancellation Request As Pending"])
+
+    %% Confirmed Booking Completion Loop
+    SaveReschedReq --> NotifyStaff(["Notify Staff"])
+    SaveCancelReq --> NotifyStaff
+    NotifyStaff --> DisplayUpdatedMgmt(["Display Updated Booking Management Page"])
+    ConnA((A)) --> DisplayUpdatedMgmt
+
+    DisplayUpdatedMgmt --> AnotherAction{"Perform Another Action?"}
+    AnotherAction -->|Yes| ConnD
+    AnotherAction -->|No| EndNode(( ))
+
+    %% ==========================================
+    %% SECTION 2: PENDING BOOKING REQUESTS
+    %% ==========================================
+    WhichSection -->|Pending Requests| DisplayPending(["Display Pending Booking Requests"])
+    ConnE((E)) --> DisplayPending
+
+    DisplayPending --> PendingAction{"Select Pending Booking Request's Action"}
+
+    PendingAction -->|Back / View Only| ConnE
+
+    %% Edit Pending Request
+    PendingAction -->|Edit Booking Request| SelectPendEdit(["Select Pending Request"])
+    SelectPendEdit --> ViewPendEdit(["View Pending Request"])
+    ViewPendEdit --> ModifyDetails(["Modify Booking Details (Date, Guests, Or Service)"])
+    ModifyDetails --> SavePendBtn(["Click Save Changes Button"])
+    SavePendBtn --> ConfirmPendEdit{"Confirm Changes?"}
+    ConfirmPendEdit -->|No| ConnE
+    ConfirmPendEdit -->|Yes| UpdateReqRecord(["Update Booking Request Record"])
+    UpdateReqRecord --> UpdateTableEdit(["Update Staff Bookings Table"])
+    UpdateTableEdit --> ConnA
+
+    %% Cancel Pending Request
+    PendingAction -->|Cancel Booking Request| SelectPendCancel(["Select Pending Request"])
+    SelectPendCancel --> ViewPendCancel(["View Pending Request"])
+    ViewPendCancel --> EnterCancelPend(["Enter Cancellation Reason"])
+    EnterCancelPend --> CancelPendBtn(["Click Cancel Booking Button"])
+    CancelPendBtn --> ConfirmPendCancel{"Confirm Cancellation?"}
+    ConfirmPendCancel -->|No| ConnE
+    ConfirmPendCancel -->|Yes| UpdateCancelled(["Update Status As Cancelled"])
+    UpdateCancelled --> UpdateTableCancel(["Update Staff Bookings Table"])
+    UpdateTableCancel --> ConnA
+
+    %% Upload Proof of Payment (Hotel Only)
+    PendingAction -->|Upload Proof Of Payment - Hotel Only| SelectHotelReq(["Select Pending Hotel Request"])
+    SelectHotelReq --> UploadProofPend(["Upload Proof Of Payment (Image/PDF)"])
+    UploadProofPend --> UpdateTableProof(["Update Staff Bookings Table"])
+    UpdateTableProof --> ConnA
+
+    %% ==========================================
+    %% SECTION 3: CREATE BOOKING REQUEST
+    %% ==========================================
+    PendingAction -->|Create Booking Request| ClickCreateBtn(["Click Create Booking Request Button"])
+    ClickCreateBtn --> InfoAutoFilled{"Is User Info Auto-Filled From Profile?"}
+    InfoAutoFilled -->|No| EnterUserDetails(["Enter User Details"])
+    EnterUserDetails --> VerifyUserForm(["Verify User Information Form"])
+    InfoAutoFilled -->|Yes| VerifyUserForm
+
+    VerifyUserForm --> ValidateContact(["Validate Required Contact Fields"])
+    ValidateContact --> ContactMissing{"Any Contact Field Missing?"}
+    ContactMissing -->|Yes| FillContactErr(["Display Error & Fill In Missing Contact Fields"])
+    FillContactErr --> VerifyUserForm
+    ContactMissing -->|No| ClickNextItin(["Click Next To Create Itinerary Button"])
+
+    %% Itinerary Builder Loop
+    ClickNextItin --> DisplayCatalogue(["Display Catalogue Of Activities"])
+    ConnB((B)) --> DisplayCatalogue
+
+    DisplayCatalogue --> ChooseActivity(["Choose An Activity And A Date"])
+    ChooseActivity --> DisplaySlots(["Display Slot Availability (Slots Remaining / Full)"])
+    DisplaySlots --> EnterGuests(["Enter The Number Of Guests"])
+    EnterGuests --> AddService(["Add Service To Itinerary"])
+    AddService --> ViewItinerary(["View Current Itinerary"])
+    ViewItinerary --> ItinAction{"Select Action"}
+
+    ItinAction -->|Add Another Activity| ConnB
+    ItinAction -->|Cancel| ConfirmLoseProgress{"Are You Sure? All Progress Will Be Lost"}
+    ConfirmLoseProgress -->|No| ViewItinerary
+    ConfirmLoseProgress -->|Yes| ConnD
+
+    %% Review & Pricing
+    ItinAction -->|Confirm Itinerary| ReviewDetails(["Review Details"])
+    ReviewDetails --> DisplayBreakdown(["Display Itemized Price Breakdown & Total"])
+    DisplayBreakdown --> IncludesHotel1{"Includes Hotel Booking?"}
+    IncludesHotel1 -->|No| DisplayNoDownpayment(["Display 'No Downpayment (Pay On Arrival In Boracay)'"])
+    IncludesHotel1 -->|Yes| DisplayHotelDeposit(["Display 50% Hotel Deposit Requirement & Instructions"])
+
+    DisplayNoDownpayment --> ConfirmBooking{"Confirm?"}
+    DisplayHotelDeposit --> ConfirmBooking
+    ConfirmBooking -->|No| ReviewDetails
+    ConfirmBooking -->|Yes| ClickSubmitBooking(["Click Submit Booking Request Button"])
+
+    %% Final Validation & Submission
+    ClickSubmitBooking --> ValidateRequired(["Validate The Required Fields"])
+    ValidateRequired --> ReqFieldMissing{"Any Required Field Missing?"}
+    ReqFieldMissing -->|Yes| ErrMissingField(["Display Error Message 'Missing Field'"])
+    ErrMissingField --> FillMissingField(["Fill In Missing Field"])
+    FillMissingField --> ValidateRequired
+
+    ReqFieldMissing -->|No| SavePendingReq(["Save The Request As Pending"])
+    SavePendingReq --> DisplaySummary(["Display Reservation Summary"])
+    DisplaySummary --> SendAckEmail(["Send Acknowledgment Email (With 50% Hotel Deposit Info If Applicable)"])
+    SendAckEmail --> IncludesHotel2{"Includes Hotel Booking?"}
+    IncludesHotel2 -->|Yes| UploadProofOpt(["Upload Proof Of Payment (Image/PDF) [Optional]"])
+    UploadProofOpt --> UpdateTableCreate(["Update Staff Bookings Table"])
+    IncludesHotel2 -->|No| UpdateTableCreate
+
+    UpdateTableCreate --> RequestPending(["Request Pending"])
+    RequestPending --> ConnA

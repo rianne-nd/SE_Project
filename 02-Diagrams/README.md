@@ -139,12 +139,15 @@ The Mermaid itself is authored in two places and nowhere else.
 
 | Diagram | Authoritative Mermaid |
 |---|---|
-| The ten R-5 canvases | `../03-SRS/R5-Steps-For-Aurora.md`, sections 4, 5.1, 5.2, 6.1, 6.2, 6.3, 7.1, 7.2, 8.1, 8.2 |
+| The five redrawn canvases, R-5.1a, R-5.1b, R-5.3a, R-5.3b, and R-5.5a | Their own transcription files in `SRS/mermaid/`, hand-maintained since November 19, 2026 |
+| The seven remaining R-5 canvases | `../03-SRS/R5-Steps-For-Aurora.md`, sections 5 to 9 |
 | Figure R-3 | `Blueprint-SRS-Diagrams.md`, section 3, as a structural sketch only |
 
 ## Limits of the generator, stated plainly
 
 **It parses a subset of Mermaid.** `flowchart TD`, the `[]`, `{}`, `()`, and `([ ])` node forms, `-->`, and `-->|label|`. Anything else, including `subgraph`, is ignored. That is why R-5 carries no lanes.
+
+**November 19, 2026.** The redrawn canvases use Mermaid forms the generator does not parse, front-matter titles, dotted links, and labeled connector circles. Their transcription files in `SRS/mermaid/` are hand-maintained. Do not run `build_mermaid_index.py` until the generator is updated, because it would overwrite the transcriptions.
 
 **The layout is automatic.** It reads top to bottom and spaces rows evenly. It is legible and it does not overlap, but it is not hand-tuned. Shapes can sit further apart than a person would place them.
 

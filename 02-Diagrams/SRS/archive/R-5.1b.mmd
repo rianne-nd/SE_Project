@@ -1,0 +1,39 @@
+flowchart TD
+    S([Start]) --> W[Access the website]
+    W --> LP[Display the login page]
+    LP --> B1[Enter the email or username]
+    B1 --> B2[Enter the password]
+    B2 --> FQ{Forgot the password?}
+    FQ -->|yes| C1[Click forgot password]
+    C1 --> C2[Enter the registered email]
+    C2 --> C3[Send the password reset code to the registered email]
+    C3 --> C4[Enter the 2FA code]
+    C4 --> CC{Correct and unexpired?}
+    CC -->|no| CD[Display an error message]
+    CD --> C4
+    CC -->|yes| C5[Enter the new password]
+    C5 --> C6[Confirm the new password]
+    C6 --> CM{Does the password match?}
+    CM -->|no| CE[Display an error message]
+    CE --> C6
+    CM -->|yes| C7[Update the password]
+    C7 --> C8[Redirect to the login page]
+    C8 --> LP
+    FQ -->|no| L1[Click the login button]
+    L1 --> L2{Are the credentials valid?}
+    L2 -->|no| L3[Display an error message]
+    L3 --> L4[Increment the failed attempt count]
+    L4 --> L5{Is the attempt count at 3 or more?}
+    L5 -->|no| B2
+    L5 -->|yes| L6[Calculate the cooldown timer]
+    L6 --> L7[Display the cooldown timer]
+    L7 --> L8{Has the cooldown timer finished?}
+    L8 -->|no| L7
+    L8 -->|yes| B2
+    L2 -->|yes| L9[Send the 2FA code to the email]
+    L9 --> L10[Enter the 2FA code]
+    L10 --> L11{Correct and unexpired?}
+    L11 -->|no| L12[Display an error message]
+    L12 --> L10
+    L11 -->|yes| L13[Display the homepage]
+    L13 --> E([End])

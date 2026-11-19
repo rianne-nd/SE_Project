@@ -6,6 +6,14 @@
 
 ---
 
+## 2026-11-19, the activity diagram redraw adopted for five canvases
+
+- The group's redrawn R-5.1a, R-5.1b, R-5.3a, R-5.3b, and R-5.5a diagrams were transcribed into `02-Diagrams/SRS/mermaid/` under the same names, replacing the generated versions, which are archived with their raw mmd files.
+- The five blueprint sections in `R5-Steps-For-Aurora.md` were rewritten to the approved flows. New in the flows: the 2FA resend loop with its cooldown, the password-rules check in registration and recovery, failed-attempt logging, and the email verification subflow for unverified staff and owner addresses. Two open checklist items are now drawn, the resend branch and the password-rules check.
+- The generator is retired for the five. `MERMAID-DIAGRAMS.md` was hand-synced, and the raw mmd files were rewritten. The drawio and PNG re-exports are pending, and the remaining seven canvases are still in the approval process.
+
+---
+
 ## 2026-11-18, the per-canvas feature checklist
 
 - New `03-SRS/R5-FEATURE-CHECKLIST.md`. It groups the functional requirements by activity diagram. Each of the twelve canvases lists every FR the SRS traces to it, phrased as what the drawn PNG must show, with tick boxes and the Must, Should, or Could priority. It also lists the four requirements with no canvas by design, the two canvases that carry no numbered requirements yet, and the excluded and deferred solutions that may not be drawn.

@@ -6,6 +6,16 @@
 
 ---
 
+## 2026-11-19, fifteenth entry. Five activity canvases redrawn and re-transcribed
+
+- **The group redrew five activity diagrams and approved them.** R-5.1a and R-5.1b, Authenticate Access for the Customer and for Owner and Staff, R-5.3a and R-5.3b, Manage Booking for the Customer and for Owner and Staff, and R-5.5a, Manage Account for the Customer. Their Mermaid transcriptions replaced the generated versions in `../02-Diagrams/SRS/mermaid/` under the same names. The previous generated versions and their raw mmd files are archived in `../02-Diagrams/SRS/archive/`.
+- **The blueprint sections were rewritten to the approved flows.** Each of the five sections in `R5-Steps-For-Aurora.md` now carries the redrawn Mermaid with the diagram's own precondition and postcondition, and names the transcription as the source. R-5.3a and R-5.3b carry notes where the redrawn transcription omits a printed postcondition node.
+- **New in the flows.** The 2FA resend loop with its own cooldown, required by UC-01 extension 1d, and the password-rules check in both the registration and the recovery paths. Failed attempts are now logged on the staff and owner side, and unverified staff and owner addresses get an email verification subflow.
+- **The generator is retired for the five redrawn canvases.** `build_mermaid_index.py` cannot parse their Mermaid forms, front-matter titles, dotted links, and labeled connector circles, and running it would overwrite the transcriptions. `MERMAID-DIAGRAMS.md` was hand-synced instead, and the raw mmd files were rewritten from the new blocks.
+- **Pending.** The drawio and PNG re-exports for the five canvases. The remaining seven canvases are still in the approval process.
+
+---
+
 ## 2026-11-18, fourteenth entry. The SRS figure paths follow the diagram split
 
 - `02-Diagrams` was split into `SRS/` and `SDD/` figure sets, each with mermaid, svg, and drawio subfolders. The SRS exports, the fishbone set, the group-drawn use case and activity PNGs, and the retired R-5.1 canvas now live in `02-Diagrams/SRS/`.

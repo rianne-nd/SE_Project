@@ -1,0 +1,24 @@
+flowchart TD
+    S([Start]) --> A[Open Manage Account]
+    A --> B[View personal account details]
+    B --> C{What next?}
+    C -->|update| D[Change the name, email, mobile number, or address]
+    D --> E[Save the changes]
+    E --> F[Validate the required fields]
+    F --> G{Valid?}
+    G -->|no| H[Name the field that failed]
+    H --> D
+    G -->|yes| I[Confirm the change by email]
+    I --> End1([Details updated])
+    C -->|change password| J[Enter the current password]
+    J --> K[Enter and confirm the new password]
+    K --> L{Meets the rules?}
+    L -->|no| M[Display the rule that failed]
+    M --> K
+    L -->|yes| N[Save the password as a salted hash]
+    N --> End2([Password changed])
+    C -->|delete account| O[Confirm the deletion]
+    O --> P[Delete the personal data]
+    P --> Q[Keep the logs with the identity anonymized]
+    Q --> End3([Account deleted])
+    C -->|nothing| End4([Viewed])

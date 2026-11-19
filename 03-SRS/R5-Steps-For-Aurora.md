@@ -107,145 +107,302 @@ its files moved to `../02-Diagrams/archive/`.
 
 ### R-5.1a Authenticate Access | Customer
 
-**Title:** Authenticate Access | Customer (Login)
-**Precondition:** For login, the customer already has a registered account. For create an account, the customer has a valid email.
-**Postcondition:** The customer can access the homepage and can create a booking request. Creating an account and recovering a password return to the login page.
+**Title:** Authenticate Access | Customer
+**Precondition:** User is on the website landing page.
+**Postcondition:** User is logged in and redirected to the Customer Homepage.
 
-**Source.** Drawn by the group and approved on November 17, 2026. The drawing is
-`../02-Diagrams/SRS/svg/Activity Diagram-Manage Login for Customer.drawio.png`. This section
-is the written flow record for it.
+**Source.** Redrawn by the group, transcribed November 19, 2026. The transcription is
+`../02-Diagrams/SRS/mermaid/R-5.1a-AuthenticateAccessCustomerLogin.md`. The diagram covers
+customer login with failed-attempt cooldowns and 2FA, new account registration with email
+verification, and password reset. Connector circles A to C link the pages of the drawn set.
+The drawio and PNG re-exports are still pending.
 
 **What the group added, recorded so the model and the diagram agree.** Login now sends a
 2FA code at every successful credential check, and three failed attempts start a cooldown
 timer before another try. Neither step has a numbered FR yet, the same situation as
 Manage Logs. The 2FA code is the one-time passcode that FR-AC-02 and NFR-SEC-04 already
-describe. UC-01 in `SRS.md` records both additions.
+describe. UC-01 in `SRS.md` records both additions. The redrawn flow adds the 2FA resend
+loop with its own cooldown, required by UC-01 extension 1d.
 
 **Trace.** FR-AC-01, FR-AC-02, FR-AC-03, FR-AC-04, and UC-01.
 
 ```mermaid
+---
+title: Activity Diagram | Authenticate Access for Customer
+---
 flowchart TD
-    S([Start]) --> W[Access the website]
-    W --> LP[Display the login page]
-    LP --> EX{Has an existing account?}
-    EX -->|no| R1[Click create account]
-    R1 --> R2[Enter the user details]
-    R2 --> R3[Register the email]
-    R3 --> R4[Enter a password]
-    R4 --> R5[Confirm the password]
-    R5 --> RM{Do the passwords match?}
-    RM -->|no| RE[Display an error message]
-    RE --> R5
-    RM -->|yes| R6[Submit the registration]
-    R6 --> R7[Send the email verification code]
-    R7 --> R8[Enter the verification code]
-    R8 --> RC{Correct and unexpired?}
-    RC -->|no| RF[Display an error message]
-    RF --> R8
-    RC -->|yes| R9[Save the new account]
-    R9 --> R10[Redirect to the login page]
-    R10 --> LP
-    EX -->|yes| B1[Enter the email or username]
-    B1 --> B2[Enter the password]
-    B2 --> FQ{Forgot the password?}
-    FQ -->|yes| C1[Click forgot password]
-    C1 --> C2[Enter the registered email]
-    C2 --> C3[Send the password reset code to the registered email]
-    C3 --> C4[Enter the 2FA code]
-    C4 --> CC{Correct and unexpired?}
-    CC -->|no| CD[Display an error message]
-    CD --> C4
-    CC -->|yes| C5[Enter the new password]
-    C5 --> C6[Confirm the new password]
-    C6 --> CM{Does the password match?}
-    CM -->|no| CE[Display an error message]
-    CE --> C6
-    CM -->|yes| C7[Update the password]
-    C7 --> C8[Redirect to the login page]
-    C8 --> LP
-    FQ -->|no| L1[Click the login button]
-    L1 --> L2{Are the credentials valid?}
-    L2 -->|no| L3[Display an error message]
-    L3 --> L4[Increment the failed attempt count]
-    L4 --> L5{Is the attempt count at 3 or more?}
-    L5 -->|no| B2
-    L5 -->|yes| L6[Calculate the cooldown timer]
-    L6 --> L7[Display the cooldown timer]
-    L7 --> L8{Has the cooldown timer finished?}
-    L8 -->|no| L7
-    L8 -->|yes| B2
-    L2 -->|yes| L9[Send the 2FA code to the email]
-    L9 --> L10[Enter the 2FA code]
-    L10 --> L11{Correct and unexpired?}
-    L11 -->|no| L12[Display an error message]
-    L12 --> L10
-    L11 -->|yes| L13[Display the homepage]
-    L13 --> E([End])
-    L7 --> L8{Has the cooldown timer finished?}
-    L8 -->|no| L7
-    L8 -->|yes| B2
-    L2 -->|yes| L9[Send the 2FA code to the email]
-    L9 --> L10[Enter the 2FA code]
-    L10 --> L11{Correct and unexpired?}
-    L11 -->|no| L12[Display an error message]
-    L12 --> L10
-    L11 -->|yes| L13[Display the homepage]
-    L13 --> E([End])
+    %% Start & Pre-Condition
+    Start(( ))
+    PreCond["PRE-CONDITION: User is on the website landing page"]
+    Start -.- PreCond
+
+    Start --> DisplayWeb(["Display Website"])
+    DisplayWeb --> SelectAuth{"Select Authentication Option"}
+
+    %% =========================
+    %% BRANCH 1: LOGIN & 2FA
+    %% =========================
+    SelectAuth -->|Login| ClickLogin1(["Click Login Button"])
+    ClickLogin1 --> DisplayLogin(["Display Login Page"])
+    ConnA((A)) --> DisplayLogin
+    ConnB((B)) --> DisplayLogin
+
+    DisplayLogin --> ForgotPass{"Forgot Password?"}
+    ForgotPass -->|Yes| ConnC((C))
+    ForgotPass -->|No| EnterLoginEmail(["Enter Email"])
+    EnterLoginEmail --> EnterLoginPass(["Enter Password"])
+    EnterLoginPass --> ClickLogin2(["Click Login Button"])
+    ClickLogin2 --> ValidCreds{"Valid Credentials?"}
+
+    %% Login Error & Cooldown Loop
+    ValidCreds -->|No| ErrInvalidCreds(["Display Error Message 'Invalid Credentials'"])
+    ErrInvalidCreds --> IncAttempts(["Increment Failed Attempt Count"])
+    IncAttempts --> CheckAttempts{"Is Attempt Count >= 3?"}
+    CheckAttempts -->|No| DisplayLogin
+    CheckAttempts -->|Yes| CalcCooldown(["Calculate Cooldown Timer"])
+    CalcCooldown --> DispCooldownLogin(["Display Cooldown Timer"])
+    DispCooldownLogin --> CooldownLoginDone{"Cooldown Timer Finished?"}
+    CooldownLoginDone -->|No| DispCooldownLogin
+    CooldownLoginDone -->|Yes| DisplayLogin
+
+    %% 2FA Verification Loop
+    ValidCreds -->|Yes| Send2FA(["Send 2FA Code to Email"])
+    Send2FA --> Resend2FA{"Resend 2FA Code?"}
+    Resend2FA -->|Yes| Cooldown2FADone{"Cooldown Timer Finished?"}
+    Cooldown2FADone -->|No| DispCooldown2FA(["Display Cooldown Timer"])
+    DispCooldown2FA --> Cooldown2FADone
+    Cooldown2FADone -->|Yes| Send2FA
+
+    Resend2FA -->|No| Enter2FA(["Enter 2FA Code"])
+    Enter2FA --> ClickVerify2FA(["Click Verify 2FA Button"])
+    ClickVerify2FA --> Valid2FA{"2FA Code Correct and Unexpired?"}
+    Valid2FA -->|No| Err2FA(["Display Error Message 'Invalid/Expired 2FA'"])
+    Err2FA --> Enter2FA
+
+    %% Session Start & Post-Condition
+    Valid2FA -->|Yes| InitSession(["Initialize Authenticated Session"])
+    InitSession --> DisplayHome(["Display Customer Homepage"])
+    DisplayHome --> EndNode(( ))
+
+    PostCond["POST-CONDITION: User is logged in and redirected to the Customer Homepage"]
+    EndNode -.- PostCond
+
+    %% =========================
+    %% BRANCH 2: REGISTER
+    %% =========================
+    SelectAuth -->|Register| ClickReg(["Click Registration Button"])
+    ClickReg --> DisplayReg(["Display Registration Page"])
+    DisplayReg --> EnterUserDetails(["Enter User Details"])
+    EnterUserDetails --> EnterRegPass(["Enter Password"])
+    EnterRegPass --> ConfirmRegPass(["Confirm Password"])
+    ConfirmRegPass --> RegMeetsRules{"Meets Password Rules?"}
+
+    RegMeetsRules -->|No| RegErrRules(["Display Password Rule Failed"])
+    RegErrRules --> EnterRegPass
+    RegMeetsRules -->|Yes| RegPassMatch{"Do Passwords Match?"}
+    RegPassMatch -->|No| RegErrMatch(["Display Error Message 'Passwords Do Not Match'"])
+    RegErrMatch --> EnterRegPass
+
+    RegPassMatch -->|Yes| ClickSubmitReg(["Click Submit Registration Button"])
+    ClickSubmitReg --> EmailExists{"Is Email Already Registered?"}
+    EmailExists -->|Yes| ErrEmailExists(["Display Error Message 'Email Already Registered'"])
+    ErrEmailExists --> EnterUserDetails
+
+    %% Registration Email Verification Loop
+    EmailExists -->|No| SendVerifyCode(["Send Email Verification Code"])
+    SendVerifyCode --> ResendVerify{"Resend Verification Code?"}
+    ResendVerify -->|Yes| CooldownVerifyDone{"Cooldown Timer Finished?"}
+    CooldownVerifyDone -->|No| DispCooldownVerify(["Display Cooldown Timer"])
+    DispCooldownVerify --> CooldownVerifyDone
+    CooldownVerifyDone -->|Yes| SendVerifyCode
+
+    ResendVerify -->|No| EnterVerifyCode(["Enter Verification Code"])
+    EnterVerifyCode --> ClickVerifyReg(["Click Verify Code Button"])
+    ClickVerifyReg --> ValidVerifyCode{"Code Correct and Unexpired?"}
+    ValidVerifyCode -->|No| ErrVerifyCode(["Display Error Message 'Invalid/Expired Code'"])
+    ErrVerifyCode --> EnterVerifyCode
+
+    ValidVerifyCode -->|Yes| SaveAccount(["Save New Account"])
+    SaveAccount --> RedirectLoginReg(["Redirect to Login Page"])
+    RedirectLoginReg --> ConnB
+
+    %% =========================
+    %% BRANCH 3: FORGOT PASSWORD
+    %% =========================
+    ConnC --> ClickForgotLink(["Click Forgot Password Link"])
+    ClickForgotLink --> EnterRegEmail(["Enter Registered Email"])
+    EnterRegEmail --> ClickSendReset(["Click Send Reset Code Button"])
+    ClickSendReset --> EmailRegistered{"Is Email Registered?"}
+
+    EmailRegistered -->|No| ErrEmailNotFound(["Display Error Message 'Email Not Found'"])
+    ErrEmailNotFound --> EnterRegEmail
+
+    %% Password Reset Code Loop
+    EmailRegistered -->|Yes| SendResetCode(["Send Password Reset Code to Registered Email"])
+    SendResetCode --> ResendReset{"Resend Reset Code?"}
+    ResendReset -->|Yes| CooldownResetDone{"Cooldown Timer Finished?"}
+    CooldownResetDone -->|No| DispCooldownReset(["Display Cooldown Timer"])
+    DispCooldownReset --> CooldownResetDone
+    CooldownResetDone -->|Yes| SendResetCode
+
+    ResendReset -->|No| EnterResetCode(["Enter Reset Code"])
+    EnterResetCode --> ClickVerifyReset(["Click Verify Code Button"])
+    ClickVerifyReset --> ValidResetCode{"Reset Code Correct and Unexpired?"}
+    ValidResetCode -->|No| ErrResetCode(["Display Error Message 'Invalid/Expired Code'"])
+    ErrResetCode --> EnterResetCode
+
+    %% New Password Validation Loop
+    ValidResetCode -->|Yes| EnterNewPass(["Enter New Password"])
+    EnterNewPass --> ConfirmNewPass(["Confirm New Password"])
+    ConfirmNewPass --> ResetMeetsRules{"Meets Password Rules?"}
+
+    ResetMeetsRules -->|No| ResetErrRules(["Display Password Rule Failed"])
+    ResetErrRules --> EnterNewPass
+    ResetMeetsRules -->|Yes| ResetPassMatch{"Do Passwords Match?"}
+    ResetPassMatch -->|No| ResetErrMatch(["Display Error Message 'Passwords Do Not Match'"])
+    ResetErrMatch --> EnterNewPass
+
+    ResetPassMatch -->|Yes| ClickSubmitPass(["Click Submit Password Button"])
+    ClickSubmitPass --> UpdatePass(["Update Password"])
+    UpdatePass --> RedirectLoginReset(["Redirect to Login Page"])
+    RedirectLoginReset --> ConnA
 ```
 
 ### R-5.1b Authenticate Access | Owner and Staff
 
-**Title:** Authenticate Access | Owner and Staff (Login)
-**Precondition:** The Owner or a staff member is accessing the website with an account that already exists in the system.
-**Postcondition:** The Owner or the staff member can access their respective dashboards.
+**Title:** Authenticate Access | Owner and Staff
+**Precondition:** Staff/Owner is accessing the website with an account already existing in the system.
+**Postcondition:** Staff/Owner can access their respective dashboards.
 
-**Source.** Drawn by the group and approved on November 17, 2026. The drawing is
-`../02-Diagrams/SRS/svg/Activity Diagram-Manage Login for Staff_Owner.drawio.png`. The
-recovery flow is the same as the customer canvas. There is no registration branch,
-because the Owner registers staff accounts under Manage Account.
+**Source.** Redrawn by the group, transcribed November 19, 2026. The transcription is
+`../02-Diagrams/SRS/mermaid/R-5.1b-AuthenticateAccessOwnerAndStaffLog.md`. The diagram covers
+staff and owner login with failed-attempt logging, cooldowns, conditional email verification
+for unverified addresses, and 2FA, plus password reset. Connector circles A and C link the
+pages of the drawn set. There is no registration branch, because the Owner registers staff
+accounts under Manage Account. The drawio and PNG re-exports are still pending.
 
 **Trace.** FR-AC-01, FR-AC-02, FR-AC-03, FR-AC-04, and UC-01.
 
 ```mermaid
+---
+title: Activity Diagram | Authenticate Access for Staff/Owner
+---
 flowchart TD
-    S([Start]) --> W[Access the website]
-    W --> LP[Display the login page]
-    LP --> B1[Enter the email or username]
-    B1 --> B2[Enter the password]
-    B2 --> FQ{Forgot the password?}
-    FQ -->|yes| C1[Click forgot password]
-    C1 --> C2[Enter the registered email]
-    C2 --> C3[Send the password reset code to the registered email]
-    C3 --> C4[Enter the 2FA code]
-    C4 --> CC{Correct and unexpired?}
-    CC -->|no| CD[Display an error message]
-    CD --> C4
-    CC -->|yes| C5[Enter the new password]
-    C5 --> C6[Confirm the new password]
-    C6 --> CM{Does the password match?}
-    CM -->|no| CE[Display an error message]
-    CE --> C6
-    CM -->|yes| C7[Update the password]
-    C7 --> C8[Redirect to the login page]
-    C8 --> LP
-    FQ -->|no| L1[Click the login button]
-    L1 --> L2{Are the credentials valid?}
-    L2 -->|no| L3[Display an error message]
-    L3 --> L4[Increment the failed attempt count]
-    L4 --> L5{Is the attempt count at 3 or more?}
-    L5 -->|no| B2
-    L5 -->|yes| L6[Calculate the cooldown timer]
-    L6 --> L7[Display the cooldown timer]
-    L7 --> L8{Has the cooldown timer finished?}
-    L8 -->|no| L7
-    L8 -->|yes| B2
-    L2 -->|yes| L9[Send the 2FA code to the email]
-    L9 --> L10[Enter the 2FA code]
-    L10 --> L11{Correct and unexpired?}
-    L11 -->|no| L12[Display an error message]
-    L12 --> L10
-    L11 -->|yes| L13[Display the homepage]
-    L13 --> E([End])
+    %% Start & Pre-Condition
+    Start(( ))
+    PreCond["PRE-CONDITION: Staff/Owner is accessing the website with an account already existing in the system."]
+    Start -.- PreCond
+
+    Start --> AccessWeb(["Access Website"])
+    AccessWeb --> DisplayLogin(["Display Login Page"])
+    ConnA((A)) --> DisplayLogin
+
+    DisplayLogin --> ForgotPass{"Forgot Password?"}
+    ForgotPass -->|Yes| ConnC((C))
+    ForgotPass -->|No| EnterLoginEmail(["Enter Email"])
+    EnterLoginEmail --> EnterLoginPass(["Enter Password"])
+    EnterLoginPass --> ClickLogin(["Click Login Button"])
+    ClickLogin --> ValidCreds{"Valid Credentials?"}
+
+    %% =========================
+    %% BRANCH 1: INVALID LOGIN & COOLDOWN
+    %% =========================
+    ValidCreds -->|No| ErrInvalidCreds(["Display Error Message 'Invalid Credentials'"])
+    ErrInvalidCreds --> LogFailed(["Log Failed Attempt"])
+    LogFailed --> IncAttempts(["Increment Failed Attempt Count"])
+    IncAttempts --> CheckAttempts{"Is Attempt Count >= 3?"}
+    CheckAttempts -->|No| DisplayLogin
+    CheckAttempts -->|Yes| CalcCooldown(["Calculate Cooldown Timer"])
+    CalcCooldown --> DispCooldownLogin(["Display Cooldown Timer"])
+    DispCooldownLogin --> CooldownLoginDone{"Cooldown Timer Finished?"}
+    CooldownLoginDone -->|No| DispCooldownLogin
+    CooldownLoginDone -->|Yes| DisplayLogin
+
+    %% =========================
+    %% BRANCH 2: EMAIL VERIFICATION & 2FA
+    %% =========================
+    ValidCreds -->|Yes| EmailVerified{"Is Email Address Verified?"}
+
+    %% Unverified Email Sub-flow
+    EmailVerified -->|No| SendVerifyCode(["Send Email Verification Code"])
+    SendVerifyCode --> ResendVerify{"Resend Verification Code?"}
+    ResendVerify -->|Yes| CooldownVerifyDone{"Cooldown Timer Finished?"}
+    CooldownVerifyDone -->|No| DispCooldownVerify(["Display Cooldown Timer"])
+    DispCooldownVerify --> CooldownVerifyDone
+    CooldownVerifyDone -->|Yes| SendVerifyCode
+
+    ResendVerify -->|No| EnterVerifyCode(["Enter Verification Code"])
+    EnterVerifyCode --> ClickVerifyEmail(["Click Verify Code Button"])
+    ClickVerifyEmail --> ValidVerifyCode{"Code Correct and Unexpired?"}
+    ValidVerifyCode -->|No| ErrVerifyCode(["Display Error Message 'Invalid/Expired Code'"])
+    ErrVerifyCode --> ResendVerify
+    ValidVerifyCode -->|Yes| MarkVerified(["Mark Email as Verified"])
+    MarkVerified --> Send2FA(["Send 2FA Code to Email"])
+
+    %% Verified Email Direct Path
+    EmailVerified -->|Yes| Send2FA
+
+    %% 2FA Sub-flow
+    Send2FA --> Resend2FA{"Resend 2FA Code?"}
+    Resend2FA -->|Yes| Cooldown2FADone{"Cooldown Timer Finished?"}
+    Cooldown2FADone -->|No| DispCooldown2FA(["Display Cooldown Timer"])
+    DispCooldown2FA --> Cooldown2FADone
+    Cooldown2FADone -->|Yes| Send2FA
+
+    Resend2FA -->|No| Enter2FA(["Enter 2FA Code"])
+    Enter2FA --> ClickVerify2FA(["Click Verify 2FA Button"])
+    ClickVerify2FA --> Valid2FA{"2FA Code Correct and Unexpired?"}
+    Valid2FA -->|No| Err2FA(["Display Error Message 'Invalid/Expired 2FA'"])
+    Err2FA --> Resend2FA
+
+    %% Session Start & Post-Condition
+    Valid2FA -->|Yes| InitSession(["Initialize Authenticated Session"])
+    InitSession --> DisplayHome(["Display Staff Homepage"])
+    DisplayHome --> EndNode(( ))
+
+    PostCond["POST-CONDITION: Staff/Owner can access their respective dashboards."]
+    EndNode -.- PostCond
+
+    %% =========================
+    %% BRANCH 3: FORGOT PASSWORD
+    %% =========================
+    ConnC --> ClickForgotLink(["Click Forgot Password Link"])
+    ClickForgotLink --> EnterRegEmail(["Enter Registered Email"])
+    EnterRegEmail --> ClickSendReset(["Click Send Reset Code Button"])
+    ClickSendReset --> EmailRegistered{"Is Email Registered?"}
+
+    EmailRegistered -->|No| ErrEmailNotFound(["Display Error Message 'Email Not Found'"])
+    ErrEmailNotFound --> EnterRegEmail
+
+    %% Password Reset Code Loop
+    EmailRegistered -->|Yes| SendResetCode(["Send Password Reset Code to Registered Email"])
+    SendResetCode --> ResendReset{"Resend Reset Code?"}
+    ResendReset -->|Yes| CooldownResetDone{"Cooldown Timer Finished?"}
+    CooldownResetDone -->|No| DispCooldownReset(["Display Cooldown Timer"])
+    DispCooldownReset --> CooldownResetDone
+    CooldownResetDone -->|Yes| SendResetCode
+
+    ResendReset -->|No| EnterResetCode(["Enter Reset Code"])
+    EnterResetCode --> ClickVerifyReset(["Click Verify Code Button"])
+    ClickVerifyReset --> ValidResetCode{"Reset Code Correct and Unexpired?"}
+    ValidResetCode -->|No| ErrResetCode(["Display Error Message 'Invalid/Expired Code'"])
+    ErrResetCode --> ResendReset
+
+    %% New Password Validation Loop
+    ValidResetCode -->|Yes| EnterNewPass(["Enter New Password"])
+    EnterNewPass --> ConfirmNewPass(["Confirm New Password"])
+    ConfirmNewPass --> ResetMeetsRules{"Meets Password Rules?"}
+
+    ResetMeetsRules -->|No| ResetErrRules(["Display Password Rule Failed"])
+    ResetErrRules --> EnterNewPass
+    ResetMeetsRules -->|Yes| ResetPassMatch{"Do Passwords Match?"}
+    ResetPassMatch -->|No| ResetErrMatch(["Display Error Message 'Passwords Do Not Match'"])
+    ResetErrMatch --> EnterNewPass
+
+    ResetPassMatch -->|Yes| ClickSubmitPass(["Click Submit Password Button"])
+    ClickSubmitPass --> UpdatePass(["Update Password"])
+    UpdatePass --> RedirectLogin(["Redirect to Login Page"])
+    RedirectLogin --> ConnA
 ```
 
 
@@ -330,81 +487,267 @@ Staff may look up availability and toggle a slot to full, which is FR-SC-06.
 
 ### R-5.3a Manage Booking | Customer Side
 
-**Title:** Manage Booking | Customer Side
-**Precondition:** The customer is signed in, or is holding a booking link.
-**Postcondition:** A booking request exists in Pending status, or a request was updated or cancelled.
+**Title:** Manage Booking | Customer
+**Precondition:** The customer is signed in.
+**Postcondition:** A booking request exists in Pending status, or a confirmed booking or pending request was updated or cancelled, with the staff side notified.
+
+**Source.** Redrawn by the group, transcribed November 19, 2026. The transcription is
+`../02-Diagrams/SRS/mermaid/R-5.3a-ManageBookingCustomerSide.md`. The diagram covers
+viewing and managing confirmed bookings, managing pending booking requests, and creating
+new booking requests with itinerary building and validation. Connector circles A to E link
+the pages of the drawn set. The drawio and PNG re-exports are still pending. The redrawn
+transcription carries no printed precondition or postcondition node. Confirm them with the
+team before the PNG export. The lines above are carried from the earlier canvas.
 
 ```mermaid
+---
+title: Activity Diagram | Manage Booking for Customer
+---
 flowchart TD
-    S([Start]) --> A{What does the customer want?}
-    A -->|create| B[Start a booking request]
-    B --> C[Choose the service and the date]
-    C --> D[Enter the number of guests]
-    D --> E[Enter name, email, and contact number]
-    E --> F[View the total price and the payment methods]
-    F --> G{Confirm?}
-    G -->|no| H[Return to the catalog]
-    H --> End1([No booking made])
-    G -->|yes| I[Submit the booking request]
-    I --> J[Validate the required fields]
-    J --> K{Any required field missing?}
-    K -->|yes| L[Name the missing field]
-    L --> E
-    K -->|no| M[Save the request as Pending]
-    M --> N[Send the acknowledgment email with the estimated confirmation time]
-    N --> End2([Request Pending])
-    A -->|view| O[Open the booking list]
-    O --> P[Open the request or the booking]
-    P --> Q{What next?}
-    Q -->|update a request| R[Change the date, guests, or service and save]
-    Q -->|cancel a request| T[Cancel the pending request]
-    Q -->|nothing| End3([Viewed])
-    R --> U[Confirm the change with the guest when the price or the schedule changes]
-    U --> End4([Request updated])
-    T --> End5([Request cancelled])
+    %% Start & Navigation
+    Start(( )) --> SelectManage(["Select Manage Booking"])
+    SelectManage --> DisplayMgmt(["Display Booking Management Page"])
+    ConnD((D)) --> DisplayMgmt
+
+    DisplayMgmt --> WhichSection{"Which Section Does The Customer Open?"}
+
+    %% ==========================================
+    %% SECTION 1: CONFIRMED BOOKINGS
+    %% ==========================================
+    WhichSection -->|Confirmed Bookings| DisplayConfirmed(["Display Confirmed Bookings"])
+    ConnC((C)) --> DisplayConfirmed
+
+    DisplayConfirmed --> SelectConfirmed(["Select Confirmed Booking"])
+    SelectConfirmed --> ConfirmedAction{"Select Confirmed Booking Action"}
+
+    ConfirmedAction -->|Back / View Only| ConnD
+
+    %% Update Confirmed Booking
+    ConfirmedAction -->|Update Booking| EnterResched(["Enter Schedule, Guest Count, Or Service Changes"])
+    EnterResched --> SaveReschedBtn(["Click Save Changes Button"])
+    SaveReschedBtn --> ConfirmResched{"Confirm Changes?"}
+    ConfirmResched -->|No| ConnC
+    ConfirmResched -->|Yes| SaveReschedReq(["Save Reschedule Request As Pending"])
+
+    %% Cancel Confirmed Booking
+    ConfirmedAction -->|Cancel Booking| EnterCancelConf(["Enter Cancellation Reason"])
+    EnterCancelConf --> SubmitCancelConf(["Click Submit Button"])
+    SubmitCancelConf --> ConfirmCancelConf{"Confirm Cancellation?"}
+    ConfirmCancelConf -->|No| ConnC
+    ConfirmCancelConf -->|Yes| SaveCancelReq(["Save Cancellation Request As Pending"])
+
+    %% Confirmed Booking Completion Loop
+    SaveReschedReq --> NotifyStaff(["Notify Staff"])
+    SaveCancelReq --> NotifyStaff
+    NotifyStaff --> DisplayUpdatedMgmt(["Display Updated Booking Management Page"])
+    ConnA((A)) --> DisplayUpdatedMgmt
+
+    DisplayUpdatedMgmt --> AnotherAction{"Perform Another Action?"}
+    AnotherAction -->|Yes| ConnD
+    AnotherAction -->|No| EndNode(( ))
+
+    %% ==========================================
+    %% SECTION 2: PENDING BOOKING REQUESTS
+    %% ==========================================
+    WhichSection -->|Pending Requests| DisplayPending(["Display Pending Booking Requests"])
+    ConnE((E)) --> DisplayPending
+
+    DisplayPending --> PendingAction{"Select Pending Booking Request's Action"}
+
+    PendingAction -->|Back / View Only| ConnE
+
+    %% Edit Pending Request
+    PendingAction -->|Edit Booking Request| SelectPendEdit(["Select Pending Request"])
+    SelectPendEdit --> ViewPendEdit(["View Pending Request"])
+    ViewPendEdit --> ModifyDetails(["Modify Booking Details (Date, Guests, Or Service)"])
+    ModifyDetails --> SavePendBtn(["Click Save Changes Button"])
+    SavePendBtn --> ConfirmPendEdit{"Confirm Changes?"}
+    ConfirmPendEdit -->|No| ConnE
+    ConfirmPendEdit -->|Yes| UpdateReqRecord(["Update Booking Request Record"])
+    UpdateReqRecord --> UpdateTableEdit(["Update Staff Bookings Table"])
+    UpdateTableEdit --> ConnA
+
+    %% Cancel Pending Request
+    PendingAction -->|Cancel Booking Request| SelectPendCancel(["Select Pending Request"])
+    SelectPendCancel --> ViewPendCancel(["View Pending Request"])
+    ViewPendCancel --> EnterCancelPend(["Enter Cancellation Reason"])
+    EnterCancelPend --> CancelPendBtn(["Click Cancel Booking Button"])
+    CancelPendBtn --> ConfirmPendCancel{"Confirm Cancellation?"}
+    ConfirmPendCancel -->|No| ConnE
+    ConfirmPendCancel -->|Yes| UpdateCancelled(["Update Status As Cancelled"])
+    UpdateCancelled --> UpdateTableCancel(["Update Staff Bookings Table"])
+    UpdateTableCancel --> ConnA
+
+    %% Upload Proof of Payment (Hotel Only)
+    PendingAction -->|Upload Proof Of Payment - Hotel Only| SelectHotelReq(["Select Pending Hotel Request"])
+    SelectHotelReq --> UploadProofPend(["Upload Proof Of Payment (Image/PDF)"])
+    UploadProofPend --> UpdateTableProof(["Update Staff Bookings Table"])
+    UpdateTableProof --> ConnA
+
+    %% ==========================================
+    %% SECTION 3: CREATE BOOKING REQUEST
+    %% ==========================================
+    PendingAction -->|Create Booking Request| ClickCreateBtn(["Click Create Booking Request Button"])
+    ClickCreateBtn --> InfoAutoFilled{"Is User Info Auto-Filled From Profile?"}
+    InfoAutoFilled -->|No| EnterUserDetails(["Enter User Details"])
+    EnterUserDetails --> VerifyUserForm(["Verify User Information Form"])
+    InfoAutoFilled -->|Yes| VerifyUserForm
+
+    VerifyUserForm --> ValidateContact(["Validate Required Contact Fields"])
+    ValidateContact --> ContactMissing{"Any Contact Field Missing?"}
+    ContactMissing -->|Yes| FillContactErr(["Display Error & Fill In Missing Contact Fields"])
+    FillContactErr --> VerifyUserForm
+    ContactMissing -->|No| ClickNextItin(["Click Next To Create Itinerary Button"])
+
+    %% Itinerary Builder Loop
+    ClickNextItin --> DisplayCatalogue(["Display Catalogue Of Activities"])
+    ConnB((B)) --> DisplayCatalogue
+
+    DisplayCatalogue --> ChooseActivity(["Choose An Activity And A Date"])
+    ChooseActivity --> DisplaySlots(["Display Slot Availability (Slots Remaining / Full)"])
+    DisplaySlots --> EnterGuests(["Enter The Number Of Guests"])
+    EnterGuests --> AddService(["Add Service To Itinerary"])
+    AddService --> ViewItinerary(["View Current Itinerary"])
+    ViewItinerary --> ItinAction{"Select Action"}
+
+    ItinAction -->|Add Another Activity| ConnB
+    ItinAction -->|Cancel| ConfirmLoseProgress{"Are You Sure? All Progress Will Be Lost"}
+    ConfirmLoseProgress -->|No| ViewItinerary
+    ConfirmLoseProgress -->|Yes| ConnD
+
+    %% Review & Pricing
+    ItinAction -->|Confirm Itinerary| ReviewDetails(["Review Details"])
+    ReviewDetails --> DisplayBreakdown(["Display Itemized Price Breakdown & Total"])
+    DisplayBreakdown --> IncludesHotel1{"Includes Hotel Booking?"}
+    IncludesHotel1 -->|No| DisplayNoDownpayment(["Display 'No Downpayment (Pay On Arrival In Boracay)'"])
+    IncludesHotel1 -->|Yes| DisplayHotelDeposit(["Display 50% Hotel Deposit Requirement & Instructions"])
+
+    DisplayNoDownpayment --> ConfirmBooking{"Confirm?"}
+    DisplayHotelDeposit --> ConfirmBooking
+    ConfirmBooking -->|No| ReviewDetails
+    ConfirmBooking -->|Yes| ClickSubmitBooking(["Click Submit Booking Request Button"])
+
+    %% Final Validation & Submission
+    ClickSubmitBooking --> ValidateRequired(["Validate The Required Fields"])
+    ValidateRequired --> ReqFieldMissing{"Any Required Field Missing?"}
+    ReqFieldMissing -->|Yes| ErrMissingField(["Display Error Message 'Missing Field'"])
+    ErrMissingField --> FillMissingField(["Fill In Missing Field"])
+    FillMissingField --> ValidateRequired
+
+    ReqFieldMissing -->|No| SavePendingReq(["Save The Request As Pending"])
+    SavePendingReq --> DisplaySummary(["Display Reservation Summary"])
+    DisplaySummary --> SendAckEmail(["Send Acknowledgment Email (With 50% Hotel Deposit Info If Applicable)"])
+    SendAckEmail --> IncludesHotel2{"Includes Hotel Booking?"}
+    IncludesHotel2 -->|Yes| UploadProofOpt(["Upload Proof Of Payment (Image/PDF) [Optional]"])
+    UploadProofOpt --> UpdateTableCreate(["Update Staff Bookings Table"])
+    IncludesHotel2 -->|No| UpdateTableCreate
+
+    UpdateTableCreate --> RequestPending(["Request Pending"])
+    RequestPending --> ConnA
 ```
 
 ### R-5.3b Manage Booking | Owner and Staff Side
 
-**Title:** Manage Booking | Owner and Staff Side
-**Precondition:** The Owner or a staff member is signed in.
+**Title:** Manage Booking | Owner and Staff
+**Precondition:** Staff/Owner logged into their verified account.
 **Postcondition:** The booking is Confirmed, updated, or cancelled, and the customer was notified.
 
+**Source.** Redrawn by the group, transcribed November 19, 2026. The transcription is
+`../02-Diagrams/SRS/mermaid/R-5.3b-ManageBookingOwnerAndStaffSide.md`. The diagram covers
+reviewing and approving or rejecting pending requests, managing confirmed bookings with
+payment-proof verification, and creating bookings on behalf of customers. Connector circles
+A to F link the pages of the drawn set. The drawio and PNG re-exports are still pending.
+The redrawn transcription carries no printed postcondition node. Confirm it with the team
+before the PNG export. The postcondition line above is carried from the earlier canvas.
+
 ```mermaid
+---
+title: Activity Diagram | Manage Booking for Staff/Owner
+---
 flowchart TD
-    S([Start]) --> A{What is needed?}
-    A -->|record a booking| B[Open the booking form]
-    B --> C[Enter the guest details and the service]
-    C --> D[Check availability]
-    D --> E{Enough slots?}
-    E -->|no| F[Suggest another date or activity]
-    F --> C
-    E -->|yes| G[Save the booking as Pending]
-    A -->|review requests| H[Open View Booking Requests]
-    H --> I[Open a request]
-    I --> J{Is provider availability verified?}
-    J -->|no| K[Contact the provider]
-    K --> J
-    J -->|yes| L{Approve or reject?}
-    L -->|reject| M[Reject with a reason]
-    M --> N[Notify the customer]
-    N --> End1([Request rejected])
-    L -->|approve| O[Confirm the request into a Booking]
-    O --> P[Set the status to Confirmed]
-    P --> Q[Reduce the remaining slot count]
-    Q --> R[Notify the customer]
-    R --> End2([Booking Confirmed])
-    A -->|manage bookings| T[Open View Bookings]
-    T --> U[Search or sort by name, date, or pax]
-    U --> V{What next?}
-    V -->|update| W[Change the fields, the service, or the date and save]
-    V -->|cancel| X[Cancel the booking]
-    V -->|inspect| Y[Review the details, including a red dot when updated in the last 24 hours]
-    W --> Z[Notify the customer of the change]
-    X --> Z
-    Z --> End3([Booking updated])
-    Y --> End4([Inspected])
-    G --> End5([Booking recorded as Pending])
+    %% Start & Pre-Condition
+    Start(( ))
+    PreCond["PRE-CONDITION: Staff/Owner logged into their verified account"]
+    Start -.- PreCond
+
+    Start --> SelectManage(["Select Manage Booking"])
+    SelectManage --> M_Dash{" "}
+    ConnC((C)) --> M_Dash
+
+    M_Dash --> DisplayDash(["Display Booking Management Dashboard"])
+    DisplayDash --> DisplayBadge(["Display 24-Hour Update Indicator / Badge"])
+    DisplayBadge --> WhichSection{"Which Section Does The Staff/Owner Open?"}
+
+    %% ==========================================
+    %% SECTION 1: PENDING REQUESTS
+    %% ==========================================
+    WhichSection -->|Pending Requests| DisplayPending(["Display Pending Booking Requests"])
+    DisplayPending --> SelectPending(["Select Pending Request"])
+    SelectPending --> M_ReqDetails{" "}
+    ConnE((E)) --> M_ReqDetails
+
+    M_ReqDetails --> DisplayReqDetails(["Display Request Details"])
+    DisplayReqDetails --> PendingAction{"Select Booking Request Action"}
+
+    PendingAction -->|Back / View Only| ConnC
+
+    %% Reject Request Sub-flow
+    PendingAction -->|Reject Request| EnterRejectReason(["Enter Rejection Reason"])
+    EnterRejectReason --> ConfirmReject{"Confirm Rejection?"}
+    ConfirmReject -->|no| EnterRejectReason
+    ConfirmReject -->|yes| UpdateRejected(["Update Status to Rejected"])
+    UpdateRejected --> SendRejectNotice(["Send Rejection Notice to Customer"])
+    SendRejectNotice --> ConnB((B))
+
+    %% Approve Request Sub-flow
+    PendingAction -->|Approve Request| RequestType{"Request Type?"}
+
+    %% Approve Cancellation Request
+    RequestType -->|Cancellation Request| ConfirmApproveCancel{"Confirm Approval?"}
+    ConfirmApproveCancel -->|no| ConnE
+    ConfirmApproveCancel -->|yes| CancelAndReleasePend(["Update Booking Status to Cancelled & Release Slot"])
+    CancelAndReleasePend --> SendCancelConfEmail(["Send Cancellation Confirmation Email to Customer"])
+    SendCancelConfEmail --> ConnB
+
+    %% Approve New Booking or Change Request
+    RequestType -->|Change Request| ConnF((F))
+    RequestType -->|New Booking| M_SlotCheck{" "}
+    ConnF --> M_SlotCheck
+
+    M_SlotCheck --> IsSlotAvail{"Is The Requested Slot Available?"}
+    IsSlotAvail -->|no| ErrSlotUnavailPend(["Display 'Slot Unavailable'"])
+    ErrSlotUnavailPend --> ConnB
+
+    IsSlotAvail -->|yes| ConfirmApproveBook{"Confirm Approval?"}
+    ConfirmApproveBook -->|no| ConnE
+    ConfirmApproveBook -->|yes| IsChangeReq{"Is Change Request?"}
+
+    IsChangeReq -->|"no (New)"| ConfirmAndDeduct(["Update Status to Confirmed & Deduct Slot"])
+    IsChangeReq -->|"yes (Change)"| AdjustSchedAndSlots(["Update Booking Schedule/Pax & Adjust Slots"])
+
+    ConfirmAndDeduct --> M_ApproveEmail{" "}
+    AdjustSchedAndSlots --> M_ApproveEmail
+    M_ApproveEmail --> SendConfEmail(["Send Confirmation Email to Customer"])
+    SendConfEmail --> ConnB
+
+    %% ==========================================
+    %% SECTION 2: CONFIRMED BOOKINGS
+    %% ==========================================
+    WhichSection -->|Confirmed Bookings| DisplayConfirmed(["Display Confirmed Bookings"])
+    DisplayConfirmed --> SelectConfirmed(["Select Booking Record(s)"])
+    SelectConfirmed --> M_ConfAction{" "}
+    ConnA((A)) --> M_ConfAction
+
+    M_ConfAction --> ConfirmedAction{"Select Confirmed Booking Action"}
+    ConfirmedAction -->|Back / View Only| ConnC
+
+    %% Edit Confirmed Booking
+    ConfirmedAction -->|Edit Booking| ModifySchedGuests(["Modify Schedule or Guest Count"])
+    ModifySchedGuests --> SaveEditBtn(["Click Save Changes Button"])
+    SaveEditBtn --> NewSlotsAvail{"Are New Slots Available?"}
+    NewSlotsAvail -->|no| ErrSlotUnavailConf(["Display 'Slot Unavailable'"])
+    ErrSlotUnavailConf --> ConnB
+    NewSlotsAvail -->|yes| Update
 ```
 
 ### R-5.3c Manage Booking | Batch Change and Advisory
@@ -501,35 +844,105 @@ flowchart TD
 
 ### R-5.5a Manage Account | Customer Side
 
-**Title:** Manage Account | Customer Side
-**Precondition:** The customer is signed in.
-**Postcondition:** The details are current, or the account is deleted and the logs are kept anonymized.
+**Title:** Manage Account | Customer
+**Precondition:** Customer is logged into their verified account.
+**Postcondition:** The customer exits Manage Account after viewing or updating their details, or is signed out and returned to the homepage after account deletion.
+
+**Source.** Redrawn by the group, transcribed November 19, 2026. The transcription is
+`../02-Diagrams/SRS/mermaid/R-5.5a-ManageAccountCustomerSide.md`. The diagram covers viewing
+personal account details, updating profile, email, and password with validation and email
+verification, and deleting an account with active booking checks and log anonymization.
+Connector circle A links the pages of the drawn set. The drawio and PNG re-exports are
+still pending.
 
 ```mermaid
+---
+title: Activity Diagram | Manage Account for Customer
+---
 flowchart TD
-    S([Start]) --> A[Open Manage Account]
-    A --> B[View personal account details]
-    B --> C{What next?}
-    C -->|update| D[Change the name, email, mobile number, or address]
-    D --> E[Save the changes]
-    E --> F[Validate the required fields]
-    F --> G{Valid?}
-    G -->|no| H[Name the field that failed]
-    H --> D
-    G -->|yes| I[Confirm the change by email]
-    I --> End1([Details updated])
-    C -->|change password| J[Enter the current password]
-    J --> K[Enter and confirm the new password]
-    K --> L{Meets the rules?}
-    L -->|no| M[Display the rule that failed]
-    M --> K
-    L -->|yes| N[Save the password as a salted hash]
-    N --> End2([Password changed])
-    C -->|delete account| O[Confirm the deletion]
-    O --> P[Delete the personal data]
-    P --> Q[Keep the logs with the identity anonymized]
-    Q --> End3([Account deleted])
-    C -->|nothing| End4([Viewed])
+    %% Start & Pre-Condition
+    Start(( ))
+    PreCond["PRE-CONDITION: Customer is logged into their verified account"]
+    Start -.- PreCond
+
+    Start --> OpenManage(["Open Manage Account"])
+    OpenManage --> M1{" "}
+    ConnA((A)) --> M1
+
+    M1 --> DisplayDetails(["Display Personal Account Details"])
+    DisplayDetails --> ChooseAction{"Choose An Action"}
+
+    %% =========================
+    %% BRANCH 1: BACK
+    %% =========================
+    ChooseAction -->|Back| ReturnPrev(["Return to Previous Page"])
+    ReturnPrev --> End1(( ))
+
+    %% =========================
+    %% BRANCH 2: DELETE ACCOUNT
+    %% =========================
+    ChooseAction -->|Delete Account| ClickDelete(["Click Delete Account"])
+    ClickDelete --> HasBookings{"Has Active or Confirmed Bookings?"}
+    HasBookings -->|yes| ErrBookings(["Display Error Message 'Cannot Delete Account with Active/Confirmed Bookings'"])
+    ErrBookings --> ConnA
+
+    HasBookings -->|no| ConfirmDelete{"Delete this Account?"}
+    ConfirmDelete -->|no| ConnA
+    ConfirmDelete -->|yes| DeleteData(["Delete Personal Data"])
+    DeleteData --> AnonymizeLogs(["Keep the logs and anonymize logs"])
+    AnonymizeLogs --> DisplayDelMsg(["Display Account Deletion Message"])
+    DisplayDelMsg --> LogoutUser(["Log out User"])
+    LogoutUser --> ReturnHome(["Return to Homepage"])
+    ReturnHome --> End2(( ))
+
+    %% =========================
+    %% BRANCH 3: UPDATE ACCOUNT DETAILS
+    %% =========================
+    ChooseAction -->|Update Account Details| M2{" "}
+    M2 --> EditDetails(["Edit Account Details (Profile & Email)"])
+    EditDetails --> ChangePass{"Change Password?"}
+
+    ChangePass -->|yes| EnterNewPass(["Enter New Password"])
+    EnterNewPass --> ConfirmNewPass(["Confirm New Password"])
+    ConfirmNewPass --> ClickSave(["Click Save Changes Button"])
+    ChangePass -->|no| ClickSave
+
+    %% Profile & Email Validation
+    ClickSave --> DetailsValid{"Are Profile & Email Details Valid?"}
+    DetailsValid -->|no| ErrDetails(["Display Error Message"])
+    ErrDetails --> M2
+
+    %% Password Validation Loop
+    DetailsValid -->|yes| PassEntered{"Was Password Entered?"}
+    PassEntered -->|yes| MeetsRules{"Meets Password Rules?"}
+    MeetsRules -->|no| ErrPassRules(["Display Password Rule Failed"])
+    ErrPassRules --> EnterNewPass
+    MeetsRules -->|yes| PassMatch{"Do Passwords Match?"}
+    PassMatch -->|no| ErrPassMatch(["Display Error Message 'Passwords Do Not Match'"])
+    ErrPassMatch --> EnterNewPass
+    PassMatch -->|yes| M3{" "}
+    PassEntered -->|no| M3
+
+    %% Email Verification Loop
+    M3 --> EmailChanged{"Was Email Changed?"}
+    EmailChanged -->|yes| SendCode(["Send Verification Code to New Email"])
+    SendCode --> M4{" "}
+    M4 --> EnterVerifyCode(["Enter & Verify Code"])
+    EnterVerifyCode --> CodeValid{"Code Correct & Unexpired?"}
+    CodeValid -->|no| ErrCode(["Display Error Message 'Invalid/Expired Code'"])
+    ErrCode --> M4
+    CodeValid -->|yes| M5{" "}
+    EmailChanged -->|no| M5
+
+    %% Save & Post-Condition
+    M5 --> SaveDetails(["Save Account Details"])
+    SaveDetails --> DisplayUpdated(["Display Updated Account Details"])
+    DisplayUpdated --> ContinueManaging{"Continue Managing Account?"}
+    ContinueManaging -->|yes| ConnA
+    ContinueManaging -->|no| End3(( ))
+
+    PostCond["POST-CONDITION: The customer exits Manage Account after viewing or updating their details, or is signed out and returned to the homepage after account deletion."]
+    End3 -.- PostCond
 ```
 
 ### R-5.5b Manage Account | Owner and Staff Side

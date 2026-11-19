@@ -1,0 +1,27 @@
+flowchart TD
+    S([Start]) --> A{What does the customer want?}
+    A -->|create| B[Start a booking request]
+    B --> C[Choose the service and the date]
+    C --> D[Enter the number of guests]
+    D --> E[Enter name, email, and contact number]
+    E --> F[View the total price and the payment methods]
+    F --> G{Confirm?}
+    G -->|no| H[Return to the catalog]
+    H --> End1([No booking made])
+    G -->|yes| I[Submit the booking request]
+    I --> J[Validate the required fields]
+    J --> K{Any required field missing?}
+    K -->|yes| L[Name the missing field]
+    L --> E
+    K -->|no| M[Save the request as Pending]
+    M --> N[Send the acknowledgment email with the estimated confirmation time]
+    N --> End2([Request Pending])
+    A -->|view| O[Open the booking list]
+    O --> P[Open the request or the booking]
+    P --> Q{What next?}
+    Q -->|update a request| R[Change the date, guests, or service and save]
+    Q -->|cancel a request| T[Cancel the pending request]
+    Q -->|nothing| End3([Viewed])
+    R --> U[Confirm the change with the guest when the price or the schedule changes]
+    U --> End4([Request updated])
+    T --> End5([Request cancelled])

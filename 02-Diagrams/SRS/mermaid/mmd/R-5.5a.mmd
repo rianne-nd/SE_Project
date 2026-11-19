@@ -1,24 +1,87 @@
+---
+title: Activity Diagram | Manage Account for Customer
+---
 flowchart TD
-    S([Start]) --> A[Open Manage Account]
-    A --> B[View personal account details]
-    B --> C{What next?}
-    C -->|update| D[Change the name, email, mobile number, or address]
-    D --> E[Save the changes]
-    E --> F[Validate the required fields]
-    F --> G{Valid?}
-    G -->|no| H[Name the field that failed]
-    H --> D
-    G -->|yes| I[Confirm the change by email]
-    I --> End1([Details updated])
-    C -->|change password| J[Enter the current password]
-    J --> K[Enter and confirm the new password]
-    K --> L{Meets the rules?}
-    L -->|no| M[Display the rule that failed]
-    M --> K
-    L -->|yes| N[Save the password as a salted hash]
-    N --> End2([Password changed])
-    C -->|delete account| O[Confirm the deletion]
-    O --> P[Delete the personal data]
-    P --> Q[Keep the logs with the identity anonymized]
-    Q --> End3([Account deleted])
-    C -->|nothing| End4([Viewed])
+    %% Start & Pre-Condition
+    Start(( ))
+    PreCond["PRE-CONDITION: Customer is logged into their verified account"]
+    Start -.- PreCond
+
+    Start --> OpenManage(["Open Manage Account"])
+    OpenManage --> M1{" "}
+    ConnA((A)) --> M1
+
+    M1 --> DisplayDetails(["Display Personal Account Details"])
+    DisplayDetails --> ChooseAction{"Choose An Action"}
+
+    %% =========================
+    %% BRANCH 1: BACK
+    %% =========================
+    ChooseAction -->|Back| ReturnPrev(["Return to Previous Page"])
+    ReturnPrev --> End1(( ))
+
+    %% =========================
+    %% BRANCH 2: DELETE ACCOUNT
+    %% =========================
+    ChooseAction -->|Delete Account| ClickDelete(["Click Delete Account"])
+    ClickDelete --> HasBookings{"Has Active or Confirmed Bookings?"}
+    HasBookings -->|yes| ErrBookings(["Display Error Message 'Cannot Delete Account with Active/Confirmed Bookings'"])
+    ErrBookings --> ConnA
+
+    HasBookings -->|no| ConfirmDelete{"Delete this Account?"}
+    ConfirmDelete -->|no| ConnA
+    ConfirmDelete -->|yes| DeleteData(["Delete Personal Data"])
+    DeleteData --> AnonymizeLogs(["Keep the logs and anonymize logs"])
+    AnonymizeLogs --> DisplayDelMsg(["Display Account Deletion Message"])
+    DisplayDelMsg --> LogoutUser(["Log out User"])
+    LogoutUser --> ReturnHome(["Return to Homepage"])
+    ReturnHome --> End2(( ))
+
+    %% =========================
+    %% BRANCH 3: UPDATE ACCOUNT DETAILS
+    %% =========================
+    ChooseAction -->|Update Account Details| M2{" "}
+    M2 --> EditDetails(["Edit Account Details (Profile & Email)"])
+    EditDetails --> ChangePass{"Change Password?"}
+
+    ChangePass -->|yes| EnterNewPass(["Enter New Password"])
+    EnterNewPass --> ConfirmNewPass(["Confirm New Password"])
+    ConfirmNewPass --> ClickSave(["Click Save Changes Button"])
+    ChangePass -->|no| ClickSave
+
+    %% Profile & Email Validation
+    ClickSave --> DetailsValid{"Are Profile & Email Details Valid?"}
+    DetailsValid -->|no| ErrDetails(["Display Error Message"])
+    ErrDetails --> M2
+
+    %% Password Validation Loop
+    DetailsValid -->|yes| PassEntered{"Was Password Entered?"}
+    PassEntered -->|yes| MeetsRules{"Meets Password Rules?"}
+    MeetsRules -->|no| ErrPassRules(["Display Password Rule Failed"])
+    ErrPassRules --> EnterNewPass
+    MeetsRules -->|yes| PassMatch{"Do Passwords Match?"}
+    PassMatch -->|no| ErrPassMatch(["Display Error Message 'Passwords Do Not Match'"])
+    ErrPassMatch --> EnterNewPass
+    PassMatch -->|yes| M3{" "}
+    PassEntered -->|no| M3
+
+    %% Email Verification Loop
+    M3 --> EmailChanged{"Was Email Changed?"}
+    EmailChanged -->|yes| SendCode(["Send Verification Code to New Email"])
+    SendCode --> M4{" "}
+    M4 --> EnterVerifyCode(["Enter & Verify Code"])
+    EnterVerifyCode --> CodeValid{"Code Correct & Unexpired?"}
+    CodeValid -->|no| ErrCode(["Display Error Message 'Invalid/Expired Code'"])
+    ErrCode --> M4
+    CodeValid -->|yes| M5{" "}
+    EmailChanged -->|no| M5
+
+    %% Save & Post-Condition
+    M5 --> SaveDetails(["Save Account Details"])
+    SaveDetails --> DisplayUpdated(["Display Updated Account Details"])
+    DisplayUpdated --> ContinueManaging{"Continue Managing Account?"}
+    ContinueManaging -->|yes| ConnA
+    ContinueManaging -->|no| End3(( ))
+
+    PostCond["POST-CONDITION: The customer exits Manage Account after viewing or updating their details, or is signed out and returned to the homepage after account deletion."]
+    End3 -.- PostCond

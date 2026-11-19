@@ -1154,6 +1154,8 @@ The team decided the owner and the staff remain **one back-office actor, named A
 
 **The Mermaid is the source.** The drawio and svg are output. If a diagram is wrong, fix the Mermaid in `R5-Steps-For-Aurora.md` and rerun the generator. Do not hand-edit the generated files, because the next regeneration overwrites them.
 
+**Update, November 19, 2026.** The redrawn canvases R-5.1a, R-5.1b, R-5.3a, R-5.3b, and R-5.5a are hand-transcribed in `02-Diagrams/SRS/mermaid/`, and their flows are recorded in `R5-Steps-For-Aurora.md`. Do not rerun `build_mermaid_index.py`: it cannot parse their Mermaid forms and would overwrite the transcriptions. For those five, the transcription file is the record. The drawio and PNG re-exports are pending.
+
 **Counts.** 209 connectors, 29 decisions. Node overlaps zero. Four connectors still share a segment, documented in `02-Diagrams/README.md`.
 
 ---
