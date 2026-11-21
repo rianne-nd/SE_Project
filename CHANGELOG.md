@@ -9,6 +9,7 @@
 ## 2026-11-22, the feature checklist appendix restored
 
 - The working copy of `03-SRS/R5-FEATURE-CHECKLIST.md` had lost its appendix tail in an edit, ending mid-table at assumption A6.4. The Solutions table, the Experiments table, and the assumption rows A7.1 to A13.3 were restored from the committed version, keeping the status edits made since. Validator: PASS.
+- `Validation-Board/ValidationBoard.md` was retitled to end its heading collision with `validation_board_current_state.md`, which shared the same title.
 
 ---
 

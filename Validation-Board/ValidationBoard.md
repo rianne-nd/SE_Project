@@ -1,4 +1,4 @@
-# Validation Board — Current State
+# Validation Board, status and feedback check
 
 > The board's own instruction: start here, brainstorm with stickies, then pull them over to the right to start an experiment.
 
