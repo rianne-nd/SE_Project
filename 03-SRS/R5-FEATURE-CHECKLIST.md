@@ -221,4 +221,84 @@ P5 has a second wording, recorded as P5.2, which Experiment 9 tested. Having to 
 | **A6.1** | Customer | Customers prefer to navigate the services offered by the company on their own, rather than inquiring through chat |
 | **A6.2** | Customer | Customers cannot easily identify the steps needed to book after finding a service they want |
 | **A6.3** | Customer | Customers doubt the authenticity and current quality of activities shown in static social media posts without verified customer photos or itinerary previews |
-| **A6.4** | Customer | Customers
+| **A6.4** | Customer | Customers struggle to evaluate activity suitability because relevant information is scattered or omitted in social media posts |
+| **A7.1** | Owner | The time to handle a mass cancellation is driven mainly by looking up each affected booking across separate sources, rather than by contacting providers. Fewer sources means faster coordination |
+| **A7.2** | Owner | The owner must wait for service providers to confirm alternative arrangements before finalizing changes with guests |
+| **A8.1** | Staff | Information provided in the booking conversation is often incomplete, so staff must ask the customer again |
+| **A8.2** | Staff | Staff lose track of pending bookings because incomplete customer inquiries get buried under new incoming messages |
+| **A9.1** | Staff | There is no option to update all affected bookings at once |
+| **A9.2** | Staff | The time to handle a mass cancellation or reschedule scales with the number of guests affected |
+| **A9.3** | Staff | The time in a mass cancellation is spent messaging each guest, not updating the bookings |
+| **A10.1** | Customer | Booking information does not clearly explain where customers should submit proof of payment |
+| **A10.2** | Customer | Customers are willing to upload proof of payment through an automated confirmation form rather than send it through chat |
+| **A10.3** | Customer | Customers want to know the price and the payment methods before they confirm a booking |
+| **A11.1** | Customer | Customers expect their details to be reused without being asked again |
+| **A11.2** | Customer | Customers experience delays because staff transfer information between records by hand |
+| **A12.1** | Customer | Customers expect availability to be confirmable in real time |
+| **A12.2** | Customer | Customers may abandon a booking if confirmation is slow |
+| **A12.3** | Customer | Customers assume the agency can see providers' live slot capacity |
+| **A13.1** | Owner | Refund details are recorded separately, making it difficult to track whether refunds are still pending or already completed |
+| **A13.2** | Owner | Staff must check each affected booking individually for the amount paid and the refund due |
+| **A13.3** | Owner | Staff spend unnecessary time untangling package itineraries to see which activities an advisory affects |
+
+### Solutions
+
+| ID | Role | Wording | Status |
+|---|---|---|---|
+| **S1.1** | Owner | Automatic inquiry acknowledgment informing customers that their message has been received | Active |
+| **S1.2** | Owner | Dashboard showing booking confirmation status and pending follow-ups | Active |
+| **S1.3** | Owner | A simple indicator badge on the owner's view dashboard, color-coded depending on how long the booking has been pending supplier confirmation | Active |
+| **S2.1** | Owner | Searchable cloud ledger containing customer names, booking details, selected services, assigned service providers, and confirmation status | Active |
+| **S2.2** | Owner | A standardized booking form that captures selected services, travel dates, and guest counts | Active |
+| **S2.3** | Owner | An admin view filter, highlighting any incomplete fields, for example hotel name or pax count, so the owner can see gaps in a booking at a glance | Active |
+| **S3.1** | Staff | A digital booking record that can be searched or sorted by guest name, date, and pax | Active |
+| **S3.2** | Staff | A booking slot lookup. Staff select an activity with the customer's desired date, time, and group size. The lookup shows whether the slot is full, how many slots remain, and a warning when the remaining slots cannot accommodate the required pax | Active |
+| **S4.1** | Staff | A visual indicator, a red dot and a highlight, on a booking in the centralized record to notify staff that it was updated in the previous 24 hours | Active |
+| **S4.2** | Staff | Removed after the Experiment 4 pivot. The final left side carries the pivot marker in its cell | Excluded |
+| **S5.1** | Customer | Removed after the Experiment 1 pivot | Excluded |
+| **S5.2** | Customer | An online inquiry form that requires service, preferred date, guest count, and contact details before submission | Active |
+| **S5.3** | Customer | An FAQ section that answers common booking questions without waiting for a staff reply | Active |
+| **S6.1** | Customer | Online service catalog for available services and activities | Active |
+| **S6.2** | Customer | A guided booking process with clear steps and a progress indicator | Active |
+| **S6.3** | Customer | A review section for completed bookings, with ratings, photos, and dates | Active |
+| **S6.4** | Customer | Activity filters by budget, duration, and age suitability. Labeled S6.3 in duplicate on the canvas, corrected to S6.4 in the transcription | Active |
+| **S7.1** | Owner | Mass broadcast messaging. Tag bookings by date and send a single-click bulk notification to all affected guests during a Coast Guard advisory | Active |
+| **S7.2** | Owner | A reminder that alerts staff to follow up with a supplier when alternative arrangements remain unconfirmed after one business day | Active |
+| **S8.1** | Staff | An entry form when creating a booking record for a customer that contains all required guest information fields, and optional notes, before they can proceed | Active |
+| **S8.2** | Staff | A dashboard tab for incomplete bookings that shows how many days a customer has been on standby, helping staff spot and follow up on older requests first | Active |
+| **S9.1** | Staff | A dashboard feature with checkboxes that lets staff select multiple bookings at once to change their status or shift them to a new date without editing each record individually | Active |
+| **S9.2** | Staff | An option for staff to automatically inform customers with affected itineraries by entering canceled dates. Affected bookings are identified and an email is sent to inform the customer and offer replacement activities | Active |
+| **S9.3** | Staff | Batch notification via email that sends the change to all affected guests | Active |
+| **S9.5** | Staff | Interactive cancellation message with preset reply options, reschedule, refund, or alternate activity, that automatically logs the guest's choice on the booking record | Deferred |
+| **S10.1** | Customer | A confirmation email with payment instructions, stating where to submit proof of payment | Active |
+| **S10.2** | Customer | A form-based payment upload page | Active |
+| **S10.3** | Customer | A booking cost summary showing the itemized total and the accepted payment methods before confirmation | Active |
+| **S11.1** | Customer | A reservation acknowledgment that summarizes the customer's saved details | Active |
+| **S11.2** | Customer | An automatic update on the staff-side booking table when customers book, reschedule, or cancel | Active |
+| **S12.1** | Customer | Read-only live slot availability with color-coded badges in the service catalog | Active |
+| **S12.2** | Customer | An email confirming that a booking request is being reviewed, with an estimated response time | Active |
+| **S12.3** | Customer | A full-capacity toggle in the admin dashboard that updates the customer-facing catalog when a provider reports a slot full | Active |
+| **S13.1** | Owner | Refund status labels, Pending Review, Approved, Processing, and Completed | Active |
+| **S13.2** | Owner | A refund summary listing all bookings affected by a cancellation, each customer's total payments, refunds already issued, and the automatically calculated remaining refund due | Excluded in the SRS |
+| **S13.3** | Owner | An advisory management section that lets staff select the water activities and dates affected by a Coast Guard advisory. The system highlights the affected bookings at the top of the booking list | Active |
+
+### Experiments, the working twelve
+
+The submitted board displays Experiments 1 to 5. The working twelve below are the record the SRS evidence chain is built on, and the experiment results quoted in the Traces to column come from this table.
+
+| # | Role | Problem | Assumption | Result |
+|---|---|---|---|---|
+| 1 | Customer | P5 | A5.1 | 0 of 5, PIVOT |
+| 2 | Owner and Staff | P2 | A2.1 | 100 percent, PERSEVERE |
+| 3 | Owner | P7 | A7.1 | PERSEVERE, more than 6 bookings affected |
+| 4 | Staff | P4 | A4.2 | 0 of 1, PIVOT |
+| 5 | Staff | P3 | A3.1 | Blank |
+| 6 | Customer | P10 | A10.2 | Blank |
+| 7 | Customer | P6 | A6.1 | Blank |
+| 8 | Customer | P10 | A10.3 | 4 of 5, PERSEVERE |
+| 9 | Customer | P5.2 | A5.2 | 3 of 5, PERSEVERE |
+| 10 | Owner | P13 | A13.2 | 0 percent, PIVOT |
+| 11 | Staff | P8 | A8.4 | PERSEVERE |
+| 12 | Staff | P9 | A9.5 | PIVOT |
+
+Experiment 11 is the known conflict. The board says it tested A8.4, the SRS chain pairs it with A8.2 and S8.2. Recorded in `SRS.md` section 8.1 for the team.

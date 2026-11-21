@@ -6,6 +6,12 @@
 
 ---
 
+## 2026-11-22, the feature checklist appendix restored
+
+- The working copy of `03-SRS/R5-FEATURE-CHECKLIST.md` had lost its appendix tail in an edit, ending mid-table at assumption A6.4. The Solutions table, the Experiments table, and the assumption rows A7.1 to A13.3 were restored from the committed version, keeping the status edits made since. Validator: PASS.
+
+---
+
 ## 2026-11-19, the activity diagram redraw adopted for five canvases
 
 - The group's redrawn R-5.1a, R-5.1b, R-5.3a, R-5.3b, and R-5.5a diagrams were transcribed into `02-Diagrams/SRS/mermaid/` under the same names, replacing the generated versions, which are archived with their raw mmd files.
