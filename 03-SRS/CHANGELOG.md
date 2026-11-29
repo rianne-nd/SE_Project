@@ -6,6 +6,17 @@
 
 ---
 
+## 2026-11-29, sixteenth entry. All twelve activity canvases redrawn, re-transcribed, and re-exported
+
+- **The group redrew the full activity diagram set and approved it.** Twelve new transcriptions replaced the canvas files in `../02-Diagrams/SRS/mermaid/` under the house names, with new raw mmd files. The previous transcriptions, mmd files, PNG exports, and svg previews are archived in `../02-Diagrams/SRS/archive/`, the colliding names suffixed with their date.
+- **Manage Account is now three canvases.** R-5.5a Customer, R-5.5b Owner, and R-5.5c Staff, splitting the earlier combined Owner and Staff canvas.
+- **The batch and advisory canvas is retired.** The redrawn set contains no R-5.3c. Nine requirements traced to it, FR-UP-01 to FR-UP-04, FR-CX-01 to FR-CX-04, and FR-DB-03, currently have no canvas. Recorded in `SRS.md` section 8.1 for the team, not silently remapped.
+- **The blueprint carries dated banners.** All twelve sections in `R5-Steps-For-Aurora.md` point at the new transcriptions as the approved flows. Rewriting the twelve flow narratives is an open item. The canvas table in section 2 reflects the new set.
+- **The PNG exports were replaced** under the house names on November 29, 2026. The drawio re-exports and the svg previews are pending. `MERMAID-DIAGRAMS.md` was rebuilt with all twelve new blocks.
+- Regenerated the four index files and `SRS-Document.md`. Validator: PASS.
+
+---
+
 ## 2026-11-19, fifteenth entry. Five activity canvases redrawn and re-transcribed
 
 - **The group redrew five activity diagrams and approved them.** R-5.1a and R-5.1b, Authenticate Access for the Customer and for Owner and Staff, R-5.3a and R-5.3b, Manage Booking for the Customer and for Owner and Staff, and R-5.5a, Manage Account for the Customer. Their Mermaid transcriptions replaced the generated versions in `../02-Diagrams/SRS/mermaid/` under the same names. The previous generated versions and their raw mmd files are archived in `../02-Diagrams/SRS/archive/`.

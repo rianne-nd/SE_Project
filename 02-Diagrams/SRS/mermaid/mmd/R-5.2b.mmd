@@ -1,30 +1,109 @@
 flowchart TD
-    S([Start]) --> A{What is needed?}
-    A -->|view the catalog| B[Open Manage Services]
-    B --> C[View the service list]
-    C --> D{Owner, and changing the catalog?}
-    D -->|add| E[Enter name, category, description, and inclusions]
-    E --> F[Set price, duration, and age suitability]
-    F --> G[Assign the provider]
-    G --> H[Save the service]
-    D -->|update| I[Select the service and change the fields]
-    I --> J[Save the changes]
-    D -->|remove| K[Select the service]
-    K --> L{Has existing bookings?}
-    L -->|yes| M[Archive the service instead of deleting]
-    L -->|no| N[Delete the service]
-    D -->|view only| O[Read the service list]
-    H --> P[Update the catalog and availability]
-    J --> P
-    M --> P
-    N --> P
-    O --> P
-    A -->|look up availability| Q[Choose the activity, date, time, and group size]
-    Q --> R[View full, slots remaining, or a pax warning]
-    R --> T{Did a provider report the slot full?}
-    T -->|yes| U[Toggle the slot to full]
-    U --> V[Update the customer-facing catalog]
-    T -->|no| W[Leave the slot as it is]
-    P --> End1([Catalog current])
-    V --> End2([Availability updated])
-    W --> End2
+    S((Start)) --> A[View and retrieve services]
+    A --> B{Services exist?}
+    B -->|No| C[Display empty catalog message]
+    C --> D{Is user Owner?}
+    D -->|No| E[Display "Access restricted to Owner"]
+    E --> A
+    D -->|Yes| F{Add service?}
+    F -->|No| Z((End))
+    F -->|Yes| CA[Click Add Service Button]
+    CA --> G[Enter service details - name, category, price, duration, inventory, provider and slots]
+    G --> H{Are service details valid?}
+    H -->|No| I[Display invalid service details error]
+    I --> J{Cancel add?}
+    J -->|Yes| T
+    J -->|No| G
+    H -->|Yes| K[Save service record]
+    K --> L{Record saved successfully?}
+    L -->|No| M[Display database save error]
+    M --> MA{Manage Another Service?}
+    MA -->|Yes| T
+    MA -->|No| Z
+    L -->|Yes| N[FORK - CREATE]
+    N --> O[Update customer-facing catalog]
+    N --> P[Record audit log entry - CREATE]
+    O --> Q[MERGE - CREATE COMPLETE]
+    P --> Q
+    Q --> R[Display updated services list]
+    R --> MA
+
+    B -->|Yes| T[Display services list]
+    T --> U{Search / filter services?}
+    U -->|Yes| V{Search or filter?}
+    V -->|Search services| W[Enter keyword, click Search and retrieve matching services]
+    W --> X{Matching services found?}
+    X -->|Yes| Y[Display matching services]
+    Y --> AH
+    X -->|No| AA[Display no results message]
+    AA --> AB{Try another search?}
+    AB -->|Yes| W
+    AB -->|No| T
+    V -->|Filter by category| AC[Select category, apply filter and retrieve services in category]
+    AC --> AD{Services found in category?}
+    AD -->|Yes| AE[Display filtered services]
+    AE --> AH
+    AD -->|No| AF[Display no services found message]
+    AF --> AG{Try another filter?}
+    AG -->|Yes| AC
+    AG -->|No| T
+    U -->|No| AH{Select action}
+
+    AH -->|Update availability| AI[Choose activity, date, time, pax and view slot status]
+    AI --> AJ{Change slot availability status?}
+    AJ -->|Toggle as Full| AK[Toggle slot to Full]
+    AJ -->|Toggle as Available| AL[Toggle slot to Available]
+    AJ -->|No| AM[Keep slot status as-is]
+    AK --> AN[Update customer-facing catalog and availability]
+    AL --> AN
+    AM --> MA
+    AN --> MA
+
+    AH -->|Add / Remove / Edit Service| AO{Is user Owner?}
+    AO -->|No| AP[Display "Access restricted to Owner"]
+    AP --> T
+    AO -->|Yes| AQ{Select action}
+
+    AQ -->|Add service| CA
+    AQ -->|Update service| AR[Select service]
+    AR --> AS[Edit service details - price, image, category, active / archived status]
+    AS --> AU{Are service details valid?}
+    AU -->|No| AV[Display invalid service details error]
+    AV --> AT{Cancel edit?}
+    AT -->|Yes| T
+    AT -->|No| AS
+    AU -->|Yes| AW[Update service record]
+    AW --> AX{Record updated successfully?}
+    AX -->|No| AY[Display database update error]
+    AY --> MA
+    AX -->|Yes| AZ[FORK - UPDATE]
+    AZ --> BA[Update customer-facing catalog]
+    AZ --> BB[Record audit log entry - UPDATE]
+    BA --> BC[MERGE - UPDATE COMPLETE]
+    BB --> BC
+    BC --> BD[Display updated services list]
+    BD --> MA
+
+    AQ -->|Remove service| BE[Select service]
+    BE --> BF[Click Remove Service button]
+    BF --> BG{Confirm removal?}
+    BG -->|No| T
+    BG -->|Yes| BH{Has existing bookings?}
+    BH -->|No| BI[Delete service record]
+    BH -->|Yes| BJ{Is booking still active?}
+    BJ -->|No| BI
+    BJ -->|Yes| BK[Notify Owner]
+    BK --> BL{Archive service instead of deleting?}
+    BL -->|No| BM[Show error: cannot delete a service with an associated active booking]
+    BM --> MA
+    BL -->|Yes| BO
+    BI --> BO{Record updated / deleted successfully?}
+    BO -->|No| BP[Display database error]
+    BP --> MA
+    BO -->|Yes| BQ[FORK - REMOVE / ARCHIVE]
+    BQ --> BR[Update customer-facing catalog]
+    BQ --> BS[Record audit log entry - UPDATE / DELETE]
+    BR --> BT[MERGE - REMOVE / ARCHIVE COMPLETE]
+    BS --> BT
+    BT --> BU[Display updated services list]
+    BU --> MA

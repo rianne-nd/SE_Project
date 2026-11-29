@@ -6,6 +6,14 @@
 
 ---
 
+## 2026-11-29, the full activity diagram set replaced
+
+- The group's redrawn set replaced all twelve canvas transcriptions and PNG exports under the house names, with the previous versions archived. Manage Account is now three canvases, R-5.5a Customer, R-5.5b Owner, and R-5.5c Staff, and the batch and advisory canvas R-5.3c is retired. Nine requirements traced to it have no canvas pending the team's decision, recorded in SRS section 8.1.
+- The blueprint sections carry dated banners pointing at the new transcriptions; rewriting the twelve flow narratives is an open item. `MERMAID-DIAGRAMS.md` was rebuilt, and the raw mmd files rewritten.
+- The drawio re-exports and svg preview refreshes are pending.
+
+---
+
 ## 2026-11-22, the feature checklist appendix restored
 
 - The working copy of `03-SRS/R5-FEATURE-CHECKLIST.md` had lost its appendix tail in an edit, ending mid-table at assumption A6.4. The Solutions table, the Experiments table, and the assumption rows A7.1 to A13.3 were restored from the committed version, keeping the status edits made since. Validator: PASS.

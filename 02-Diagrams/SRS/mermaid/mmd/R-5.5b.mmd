@@ -1,20 +1,52 @@
 flowchart TD
-    S([Start]) --> A{What is needed?}
-    A -->|own account| B[View personal account details]
-    B --> C[Update the details or the password]
-    C --> End1([Own account updated])
-    A -->|staff accounts| D[Open View User Accounts]
-    D --> E{Is the user the Owner?}
-    E -->|no| F[Display Access denied]
-    F --> End2([Refused])
-    E -->|yes| G{What next?}
-    G -->|register| H[Enter the staff name, email, and mobile number]
-    H --> I[Set the role and the permissions]
-    I --> J[Send the invite]
-    J --> End3([Staff account created])
-    G -->|update| K[Change the staff details]
-    K --> End4([Staff account updated])
-    G -->|delete| L[Confirm the deletion]
-    L --> M[Delete the staff account]
-    M --> N[Keep the logs with the identity anonymized]
-    N --> End5([Staff account deleted])
+    S((Start)) --> A[Open Manage Account & Display Account Management Page]
+    A --> B{Which Section?}
+    B -->|Personal Account| C[Display Personal Account Details]
+    B -->|User Accounts| D[Display User Accounts]
+    B -->|Exit / Back to Dashboard| E((End))
+    C --> F{Choose an Action}
+    F -->|Back| A
+    F -->|Update Account Details| G[Edit Account Details - Profile & Email]
+    G --> H{Change Password?}
+    H -->|Yes| I[Enter Current Password]
+    I --> J[Enter & Confirm New Password]
+    J --> K{Meets Rules & Matches?}
+    K -->|No| L[Display Password Error]
+    L --> J
+    K -->|Yes| M{Are Details Valid & Changed?}
+    H -->|No| M
+    M -->|No| N[Display Validation / No Changes Error]
+    N --> G
+    M -->|Yes| O[Save Account Details & Record Audit Log Entry]
+    O --> P{Was Password Changed?}
+    P -->|Yes| Q[Send Security Email Notice & Log Out Other Sessions]
+    P -->|No| R[Display Updated Account Details]
+    Q --> R
+    R --> AB
+
+    D --> T{Choose an Action}
+    T -->|Update Staff Details| U{Staff Accounts Exist?}
+    U -->|No| V["Display #quot;No Staff Found#quot;"]
+    V --> D
+    U -->|Yes| W[Select & Edit Staff Details]
+    W --> X{Are Details Valid & Email Unique?}
+    X -->|No| Y[Display Validation / Email Error]
+    Y --> W
+    X -->|Yes| AA[Save Staff Details, Record Audit Log & Display Updated Details]
+    AA --> AB{Manage Another Account?}
+    AB -->|Yes| A
+    AB -->|No| E
+    T -->|Register Staff| AC[Enter Staff Details & Submit Registration]
+    AC --> AD{Details Valid, Unique & Password OK?}
+    AD -->|No| AE[Display Registration Error]
+    AE --> AC
+    AD -->|Yes| AF[Save Staff Account, Log Audit & Display Success Message]
+    AF --> AB
+    T -->|Delete Staff Account| AG{Staff Accounts Exist?}
+    AG -->|No| V
+    AG -->|Yes| AH[Select Staff and Confirm Deletion]
+    AH --> AI{Has Active or Assigned Inquiries or Bookings?}
+    AI -->|Yes| AJ[Display Active Assignments Error]
+    AJ --> D
+    AI -->|No| AK[Delete Staff Account, Log Audit and Display Success]
+    AK --> AB

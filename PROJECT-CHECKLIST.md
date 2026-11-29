@@ -68,6 +68,14 @@ Actors are now **Customer, Owner, and Staff**, and `Admin` is retired. The **six
 - [ ] Align the R-5.1b end node wording with the postcondition, respective dashboards. The redrawn Mermaid ends Display Staff Homepage. Confirm the Owner wording on the PNG export
 - [ ] Rename the two PNG titles from Manage Login to Authenticate Access on the next re-export. The Mermaid transcriptions are filed in 02-Diagrams/SRS/mermaid under the Authenticate Access names, November 19, 2026
 
+**New items from the November 29, 2026 activity diagram replacement.**
+
+- [x] Replace all twelve canvas transcriptions and PNG exports under the house names, archiving the previous versions
+- [x] Split Manage Account into three canvases, R-5.5a Customer, R-5.5b Owner, and R-5.5c Staff
+- [ ] Team decides the batch and advisory canvas question. The redrawn set retires R-5.3c, and nine requirements traced to it, FR-UP-01 to FR-UP-04, FR-CX-01 to FR-CX-04, and FR-DB-03, have no canvas, recorded in SRS.md section 8.1
+- [ ] Rewrite the twelve blueprint flow sections in R5-Steps-For-Aurora.md to the new flows. They carry dated banners pointing at the transcriptions for now
+- [ ] Refresh the svg previews, which still show the previous flows
+
 **New items from the November 19, 2026 activity diagram redraw.**
 
 - [x] Transcribe the redrawn R-5.1a, R-5.1b, R-5.3a, R-5.3b, and R-5.5a diagrams into 02-Diagrams/SRS/mermaid under the same names, archiving the generated versions
@@ -116,7 +124,8 @@ Actors are now **Customer, Owner, and Staff**, and `Admin` is retired. The **six
 - [x] Activity diagram, Manage Inquiries, staff side. Blueprinted, to draw
 - [x] Activity diagram, Manage Payments, customer side. Blueprinted, to draw
 - [x] Activity diagram, Manage Payments, staff and owner side. Blueprinted, to draw
-- [ ] Export the remaining R-5 canvases from the Mermaid source into draw.io, then PNG. The Authenticate Access pair is drawn and approved as PNGs, November 17, 2026
+- [x] Export all twelve R-5 canvases to PNG. The group's new exports replaced the pictures under the house names, November 29, 2026
+- [ ] Re-export the twelve canvases to draw.io from the new Mermaid, then refresh the svg previews
 
 ### 2.3 SDD figures
 

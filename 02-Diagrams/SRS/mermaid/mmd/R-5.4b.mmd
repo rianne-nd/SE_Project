@@ -1,14 +1,57 @@
 flowchart TD
-    S([Start]) --> A[Open the inquiry queue]
-    A --> B[Review the question]
-    B --> C{Can it be answered now?}
-    C -->|no| D[Gather the details from the provider]
-    D --> C
-    C -->|yes| E[Reply to the customer]
-    E --> F[Send the reply by email]
-    F --> G{Does this become a booking?}
-    G -->|yes| H[Convert the inquiry into a booking request]
-    H --> I[Record the conversion]
-    I --> End1([Converted])
-    G -->|no| J[Close the inquiry]
-    J --> End2([Closed])
+    S((Start)) --> A[Open Manage Inquiries and Load Inquiries]
+    A --> B{Any Inquiries?}
+    B -->|No| C[Show "No Inquiries"]
+    C --> Z((End))
+    B -->|Yes| D[Display Inquiries List]
+    D --> E[Select an Inquiry and View Details]
+    E --> F[Mark Inquiry as Read]
+    F --> G{Choose an Inquiry Action}
+    G -->|Assign Staff| H[Select Staff Member]
+    H --> I[Save Assignment and Record Audit Entry]
+    I --> J[Show Assignment Success]
+    J --> CM{Continue Managing Inquiries?}
+    CM -->|Yes| A
+    CM -->|No| Z
+    G -->|Respond| K[Open Reply Form and Enter Response]
+    K --> L{Response Entered?}
+    L -->|No| M[Show Required-Response Error]
+    M --> CR{Cancel Reply?}
+    CR -->|Yes| A
+    CR -->|No| K
+    L -->|Yes| N{Confirm Sending Reply?}
+    N -->|No| A
+    N -->|Yes| O[Save Response]
+    O --> P{Response Saved?}
+    P -->|No| Q[Show Save Error]
+    Q --> R{Retry Save?}
+    R -->|Yes| O
+    R -->|No| CM
+    P -->|Yes| T[Email Reply to Customer]
+    T --> U{Email Sent?}
+    U -->|No| V[Record Failed Email, Show Error and Alert Staff]
+    U -->|Yes| W[Mark Inquiry as Answered and Show Success Message]
+    V --> RE{Retry Email?}
+    RE -->|Yes| T
+    RE -->|No| CM
+    W --> CM
+    G -->|Close Inquiry| X[Set Status to Closed and Record Audit Entry]
+    X --> Y[Show Inquiry Closed Message]
+    Y --> CM
+    G -->|Delete| AA{Is the User the Owner?}
+    AA -->|No| AB[Show Owner-Only Restriction]
+    AB --> A
+    AA -->|Yes| AC{Inquiry Answered?}
+    AC -->|No| AD[Warn that the Inquiry is Unanswered]
+    AC -->|Yes| AE{Confirm Deletion?}
+    AD --> AE
+    AE -->|No| A
+    AE -->|Yes| AF[Delete Inquiry]
+    AF --> AG{Deleted Successfully?}
+    AG -->|No| AH[Show Deletion Error]
+    AH --> AI{Retry Deletion?}
+    AI -->|Yes| AF
+    AI -->|No| CM
+    AG -->|Yes| AJ[Record Deletion in Audit Log]
+    AJ --> AK[Show Success and Refresh Inquiries List]
+    AK --> CM

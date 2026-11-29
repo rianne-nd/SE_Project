@@ -1,0 +1,13 @@
+flowchart TD
+    S([Start]) --> A[Open the inquiry form or the FAQ]
+    A --> B{Read the FAQ first?}
+    B -->|yes| C[Read the FAQ entries]
+    C --> D{Does the FAQ answer the question?}
+    D -->|yes| End1([Answered from the FAQ])
+    D -->|no| E[Submit the inquiry]
+    B -->|no| E
+    E --> F[Enter the topic and the details]
+    F --> G[Submit]
+    G --> H[Receive the acknowledgment with the expected reply time]
+    H --> I[Receive the reply by email]
+    I --> End2([Inquiry answered])

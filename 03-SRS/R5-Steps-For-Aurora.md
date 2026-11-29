@@ -47,10 +47,12 @@ allowance as five. **Owner** and **Staff** are separate actors, and **Admin** is
 Manage Booking, where the customer uploads proof and the staff member verifies it. The
 FR-PY requirements stay numbered and now trace to Manage Booking.
 
-**Twelve canvases.** The class rule is one activity diagram per main function. Six
-functions need at least six. Four of them have a customer side and a back-office side
-that share almost no steps, and Manage Booking has one more for the batch and advisory
-flow. Authenticate Access is drawn as two per-actor canvases, so the set is twelve.
+**Twelve canvases, updated November 29, 2026.** The class rule is one activity diagram per
+main function. Six functions need at least six. Four of them have a customer side and a
+back-office side that share almost no steps, Authenticate Access is drawn as two per-actor
+canvases, and Manage Account is now drawn as three per-actor canvases. The batch and
+advisory canvas, the old R-5.3c, is retired from the set pending the team's decision, so
+the set stays at twelve.
 
 | Canvas | Function | Side |
 |---|---|---|
@@ -60,11 +62,11 @@ flow. Authenticate Access is drawn as two per-actor canvases, so the set is twel
 | R-5.2b | Manage Services | Owner and Staff |
 | R-5.3a | Manage Booking | Customer |
 | R-5.3b | Manage Booking | Owner and Staff |
-| R-5.3c | Manage Booking | Batch change and advisory |
 | R-5.4a | Manage Inquiries | Customer |
 | R-5.4b | Manage Inquiries | Owner and Staff |
 | R-5.5a | Manage Account | Customer |
-| R-5.5b | Manage Account | Owner and Staff |
+| R-5.5b | Manage Account | Owner |
+| R-5.5c | Manage Account | Staff |
 | R-5.6 | Manage Logs | Owner |
 
 **What changed from the earlier set.** The old R-5.1 Login is now Authenticate Access.
@@ -106,6 +108,11 @@ its files moved to `../02-Diagrams/archive/`.
 ## 4. Authenticate Access
 
 ### R-5.1a Authenticate Access | Customer
+
+> **Redrawn and re-transcribed November 29, 2026.** The approved flow is the transcription in
+> `../02-Diagrams/SRS/mermaid/R-5.1a-AuthenticateAccessCustomerLogin.md`. The flow text and Mermaid below predate the redraw
+> and are pending rewrite. The drawio re-export is pending. The PNG export was replaced
+> November 29, 2026.
 
 **Title:** Authenticate Access | Customer
 **Precondition:** User is on the website landing page.
@@ -270,6 +277,11 @@ flowchart TD
 
 ### R-5.1b Authenticate Access | Owner and Staff
 
+> **Redrawn and re-transcribed November 29, 2026.** The approved flow is the transcription in
+> `../02-Diagrams/SRS/mermaid/R-5.1b-AuthenticateAccessOwnerAndStaffLog.md`. The flow text and Mermaid below predate the redraw
+> and are pending rewrite. The drawio re-export is pending. The PNG export was replaced
+> November 29, 2026.
+
 **Title:** Authenticate Access | Owner and Staff
 **Precondition:** Staff/Owner is accessing the website with an account already existing in the system.
 **Postcondition:** Staff/Owner can access their respective dashboards.
@@ -412,6 +424,11 @@ flowchart TD
 
 ### R-5.2a Manage Services | Customer Side
 
+> **Redrawn and re-transcribed November 29, 2026.** The approved flow is the transcription in
+> `../02-Diagrams/SRS/mermaid/R-5.2a-ManageServicesCustomerSide.md`. The flow text and Mermaid below predate the redraw
+> and are pending rewrite. The drawio re-export is pending. The PNG export was replaced
+> November 29, 2026.
+
 **Title:** Manage Services | Customer Side
 **Precondition:** The customer has the system open.
 **Postcondition:** The customer knows what is offered and what is available, or leaves without choosing.
@@ -440,6 +457,11 @@ flowchart TD
 ```
 
 ### R-5.2b Manage Services | Owner and Staff Side
+
+> **Redrawn and re-transcribed November 29, 2026.** The approved flow is the transcription in
+> `../02-Diagrams/SRS/mermaid/R-5.2b-ManageServicesOwnerAndStaffSide.md`. The flow text and Mermaid below predate the redraw
+> and are pending rewrite. The drawio re-export is pending. The PNG export was replaced
+> November 29, 2026.
 
 **Title:** Manage Services | Owner and Staff Side
 **Precondition:** The Owner or a staff member is signed in.
@@ -486,6 +508,11 @@ Staff may look up availability and toggle a slot to full, which is FR-SC-06.
 ## 6. Manage Booking
 
 ### R-5.3a Manage Booking | Customer Side
+
+> **Redrawn and re-transcribed November 29, 2026.** The approved flow is the transcription in
+> `../02-Diagrams/SRS/mermaid/R-5.3a-ManageBookingCustomerSide.md`. The flow text and Mermaid below predate the redraw
+> and are pending rewrite. The drawio re-export is pending. The PNG export was replaced
+> November 29, 2026.
 
 **Title:** Manage Booking | Customer
 **Precondition:** The customer is signed in.
@@ -648,6 +675,11 @@ flowchart TD
 
 ### R-5.3b Manage Booking | Owner and Staff Side
 
+> **Redrawn and re-transcribed November 29, 2026.** The approved flow is the transcription in
+> `../02-Diagrams/SRS/mermaid/R-5.3b-ManageBookingOwnerAndStaffSide.md`. The flow text and Mermaid below predate the redraw
+> and are pending rewrite. The drawio re-export is pending. The PNG export was replaced
+> November 29, 2026.
+
 **Title:** Manage Booking | Owner and Staff
 **Precondition:** Staff/Owner logged into their verified account.
 **Postcondition:** The booking is Confirmed, updated, or cancelled, and the customer was notified.
@@ -752,6 +784,11 @@ flowchart TD
 
 ### R-5.3c Manage Booking | Batch Change and Advisory
 
+> **RETIRED November 29, 2026.** The redrawn set contains no batch and advisory canvas. The
+> nine requirements traced to it, FR-UP-01 to FR-UP-04, FR-CX-01 to FR-CX-04, and FR-DB-03,
+> await the team's decision in `SRS.md` section 8.1. The previous canvas, transcription, and
+> exports are archived in `../02-Diagrams/SRS/archive/`.
+
 **Title:** Manage Booking | Batch Change and Advisory
 **Precondition:** A Coast Guard advisory is issued, or a group of bookings needs the same change.
 **Postcondition:** Every affected guest has one notification, and the affected bookings carry the new date or status.
@@ -795,6 +832,11 @@ staff member verifies or rejects it. That was the retired Manage Payments canvas
 
 ### R-5.4a Manage Inquiries | Customer Side
 
+> **Redrawn and re-transcribed November 29, 2026.** The approved flow is the transcription in
+> `../02-Diagrams/SRS/mermaid/R-5.4a-ManageInquiriesCustomerSide.md`. The flow text and Mermaid below predate the redraw
+> and are pending rewrite. The drawio re-export is pending. The PNG export was replaced
+> November 29, 2026.
+
 **Title:** Manage Inquiries | Customer Side
 **Precondition:** None. A customer may inquire without an account.
 **Postcondition:** The inquiry is queued and acknowledged, or the FAQ answered it.
@@ -816,6 +858,11 @@ flowchart TD
 ```
 
 ### R-5.4b Manage Inquiries | Owner and Staff Side
+
+> **Redrawn and re-transcribed November 29, 2026.** The approved flow is the transcription in
+> `../02-Diagrams/SRS/mermaid/R-5.4b-ManageInquiriesOwnerAndStaffSide.md`. The flow text and Mermaid below predate the redraw
+> and are pending rewrite. The drawio re-export is pending. The PNG export was replaced
+> November 29, 2026.
 
 **Title:** Manage Inquiries | Owner and Staff Side
 **Precondition:** The Owner or a staff member is signed in.
@@ -843,6 +890,11 @@ flowchart TD
 ## 8. Manage Account
 
 ### R-5.5a Manage Account | Customer Side
+
+> **Redrawn and re-transcribed November 29, 2026.** The approved flow is the transcription in
+> `../02-Diagrams/SRS/mermaid/R-5.5a-ManageAccountCustomerSide.md`. The flow text and Mermaid below predate the redraw
+> and are pending rewrite. The drawio re-export is pending. The PNG export was replaced
+> November 29, 2026.
 
 **Title:** Manage Account | Customer
 **Precondition:** Customer is logged into their verified account.
@@ -945,7 +997,22 @@ flowchart TD
     End3 -.- PostCond
 ```
 
-### R-5.5b Manage Account | Owner and Staff Side
+### R-5.5b Manage Account | Owner
+
+> **Redrawn and re-transcribed November 29, 2026.** The approved flow is the transcription in
+> `../02-Diagrams/SRS/mermaid/R-5.5b-ManageAccountOwner.md`. The flow text and Mermaid below predate the redraw
+> and are pending rewrite. The drawio re-export is pending. The PNG export was replaced
+> November 29, 2026.
+
+**The split, November 29, 2026.** Manage Account now has three canvases: R-5.5a Customer,
+R-5.5b Owner, and R-5.5c Staff. The earlier combined Owner and Staff canvas is archived.
+
+### R-5.5c Manage Account | Staff
+
+> **Redrawn and re-transcribed November 29, 2026.** The approved flow is the transcription in
+> `../02-Diagrams/SRS/mermaid/R-5.5c-ManageAccountStaff.md`. The flow text and Mermaid below predate the redraw
+> and are pending rewrite. The drawio re-export is pending. The PNG export was replaced
+> November 29, 2026.
 
 **Title:** Manage Account | Owner and Staff Side
 **Precondition:** The Owner or a staff member is signed in.
@@ -982,6 +1049,11 @@ the logs, which are anonymized so a row reads User #123 and not a real name.
 ## 9. Manage Logs
 
 ### R-5.6 Manage Logs | Owner
+
+> **Redrawn and re-transcribed November 29, 2026.** The approved flow is the transcription in
+> `../02-Diagrams/SRS/mermaid/R-5.6-ManageLogsOwner.md`. The flow text and Mermaid below predate the redraw
+> and are pending rewrite. The drawio re-export is pending. The PNG export was replaced
+> November 29, 2026.
 
 **Title:** Manage Logs | Owner
 **Precondition:** The Owner is signed in.

@@ -118,26 +118,6 @@ Each canvas carries a precondition, a postcondition, and a trace to the requirem
 
 ![R-5.1b-AuthenticateAccess-OwnerStaff](../02-Diagrams/SRS/svg/R-5.1b-AuthenticateAccess-OwnerStaff.png)
 
-![R-5.2a-ManageServicesCustomerSide](../02-Diagrams/SRS/svg/R-5.2a-ManageServicesCustomerSide.png)
-
-![R-5.2b-ManageServicesOwnerAndStaffSide](../02-Diagrams/SRS/svg/R-5.2b-ManageServicesOwnerAndStaffSide.png)
-
-![R-5.3a-ManageBookingCustomerSide](../02-Diagrams/SRS/svg/R-5.3a-ManageBookingCustomerSide.png)
-
-![R-5.3b-ManageBookingOwnerAndStaffSide](../02-Diagrams/SRS/svg/R-5.3b-ManageBookingOwnerAndStaffSide.png)
-
-![R-5.3c-ManageBookingBatchChangeAndAdvisor](../02-Diagrams/SRS/svg/R-5.3c-ManageBookingBatchChangeAndAdvisor.png)
-
-![R-5.4a-ManageInquiriesCustomerSide](../02-Diagrams/SRS/svg/R-5.4a-ManageInquiriesCustomerSide.png)
-
-![R-5.4b-ManageInquiriesOwnerAndStaffSide](../02-Diagrams/SRS/svg/R-5.4b-ManageInquiriesOwnerAndStaffSide.png)
-
-![R-5.5a-ManageAccountCustomerSide](../02-Diagrams/SRS/svg/R-5.5a-ManageAccountCustomerSide.png)
-
-![R-5.5b-ManageAccountOwnerAndStaffSide](../02-Diagrams/SRS/svg/R-5.5b-ManageAccountOwnerAndStaffSide.png)
-
-![R-5.6-ManageLogsOwner](../02-Diagrams/SRS/svg/R-5.6-ManageLogsOwner.png)
-
 
 ### 2.4 Operating environment
 

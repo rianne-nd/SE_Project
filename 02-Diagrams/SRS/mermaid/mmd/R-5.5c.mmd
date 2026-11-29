@@ -1,0 +1,44 @@
+flowchart TD
+    S((Start)) --> A[Open Manage Account & Display Personal Account Page]
+    A --> B{Choose an action}
+    B -->|Back| Z((End))
+    B -->|Update account details| C[Display Edit Form - Role Locked; Edit Name, Contact No., and Email]
+    C --> D{Change Password?}
+    D -->|Yes| E[Enter & Confirm New Password]
+    D -->|No| F{Are Details Valid and Any Changes Made?}
+    E --> G{Meets Password Rules & Passwords Match?}
+    G -->|No| H[Display Password Error]
+    H --> I{Retry?}
+    I -->|Yes| E
+    I -->|No| C
+    G -->|Yes| F
+    F -->|Invalid| J[Display Validation Error]
+    J --> C
+    F -->|No Changes| K[Display Updated Account Details]
+    F -->|Yes| L{Was email changed?}
+    L -->|Yes| M{Email available - not in use?}
+    M -->|No| N[Display "Email Taken"]
+    N --> C
+    M -->|Yes| O[Send & Enter Verification Code]
+    O --> P{Code correct and unexpired?}
+    P -->|No| Q[Display invalid or expired code error]
+    Q --> R{Resend code?}
+    R -->|Yes| O
+    R -->|No| C
+    P -->|Yes| T{Password or email changed?}
+    L -->|No| T
+    T -->|Yes| U[Enter current password]
+    T -->|No| V[Save Account Details & Record Audit Log Entry]
+    U --> W{Current password correct?}
+    W -->|No| X[Display invalid current password error]
+    X --> Y{Retry?}
+    Y -->|Yes| U
+    Y -->|No - Cancel| C
+    W -->|Yes| V
+    V --> AA{Was password changed?}
+    AA -->|Yes| AB[Send Security Email Notice, Log Out Other Sessions & Display Success]
+    AA -->|No| K
+    AB --> K
+    K --> AC{Continue managing account?}
+    AC -->|Yes| B
+    AC -->|No| Z

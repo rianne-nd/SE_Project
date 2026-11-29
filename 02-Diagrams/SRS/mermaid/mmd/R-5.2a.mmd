@@ -1,20 +1,32 @@
 flowchart TD
-    S([Start]) --> A[Open the service catalog]
-    A --> B[View the service list with the availability badge]
-    B --> C{Filter or search?}
-    C -->|yes| D[Choose budget, duration, or age suitability]
-    D --> B
-    C -->|no| E[Open a service]
-    E --> F[Read description, inclusions, duration, and price]
-    F --> G{Check availability for a date?}
-    G -->|yes| H[Choose the activity, date, and group size]
-    H --> I[View the availability status and slots remaining]
-    I --> J{Enough slots for the group?}
-    J -->|no| K[Display a warning and suggest another date]
-    K --> H
-    J -->|yes| L[Start a booking request]
-    G -->|no| L
-    L --> End1([Ready to book])
-    E --> M{Leave without choosing?}
-    M -->|yes| End2([Left the catalog])
-    M -->|no| B
+    S((Start)) --> A[View and retrieve services]
+    A --> B{Services available?}
+    B -->|No| C[Display no services available message]
+    C --> Z((End))
+    B -->|Yes| D[Display services list]
+    D --> E{Catalog action?}
+    E -->|Browse / Filter| F[Select category]
+    F --> G{Matching services found?}
+    G -->|No| H[Display "No matching services found" and reset filters]
+    H --> D
+    G -->|Yes| I[Display filtered services list]
+    I --> J
+    E -->|Select Service| J[Select a service and retrieve service details]
+    J --> K[FORK - DISPLAY SERVICE DETAILS]
+    K --> L[Display price and inclusions]
+    K --> M[Display description, duration and images]
+    K --> N[Display slot availability badges]
+    L --> O[MERGE - DETAILS DISPLAYED]
+    M --> O
+    N --> O
+    O --> P[Select date, time slot and pax]
+    P --> Q{Selected slot fully booked?}
+    Q -->|Yes| R[Display slot fully booked message]
+    R --> P
+    Q -->|No| T{Remaining slots >= requested pax?}
+    T -->|No| U[Display insufficient-capacity warning]
+    U --> P
+    T -->|Yes| V{Choose next action?}
+    V -->|View other services| D
+    V -->|Proceed to Book| W[Click button to booking page with selected service and slot]
+    W --> Z

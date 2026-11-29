@@ -1,14 +1,22 @@
 flowchart TD
-    S([Start]) --> A[Open Manage Logs]
-    A --> B[View the staff activity log]
-    B --> C{Filter?}
-    C -->|by staff| D[Choose a staff member]
-    C -->|by date| E[Choose a date range]
-    C -->|no| F[Read the log]
-    D --> F
-    E --> F
-    F --> G{Download?}
-    G -->|yes| H[Download the log as a file]
-    H --> I[Record the download in the log]
-    I --> End1([Log downloaded])
-    G -->|no| End2([Log reviewed])
+    S((Start)) --> A[Retrieve and View Staff Logs]
+    A --> B{Logs Exist?}
+    B -->|No| C[Display Empty Logs Message]
+    C --> Z((End))
+    B -->|Yes| D[Display Staff Logs Page]
+    D --> E{Choose an Action}
+    E -->|View Log Details| F[Select Log Entry & Display Full Log Details]
+    F --> G{Continue to Manage Logs?}
+    G -->|Yes| D
+    G -->|No| Z
+    E -->|Download| H[Click Download Button]
+    H --> I{Confirm Download?}
+    I -->|No| D
+    I -->|Yes| J[Generate Log File]
+    J --> K{File Generated?}
+    K -->|No| L[Display File Generation Failed Error]
+    L --> M{Retry Download?}
+    M -->|Yes| J
+    M -->|No| G
+    K -->|Yes| N[Save File to Device & Display Success Message]
+    N --> G

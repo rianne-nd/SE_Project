@@ -1,87 +1,88 @@
----
-title: Activity Diagram | Manage Booking for Staff/Owner
----
 flowchart TD
-    %% Start & Pre-Condition
-    Start(( ))
-    PreCond["PRE-CONDITION: Staff/Owner logged into their verified account"]
-    Start -.- PreCond
+    S((Start)) --> A[Display booking dashboard with 24-hour update indicator]
+    A --> B{Which section is opened?}
 
-    Start --> SelectManage(["Select Manage Booking"])
-    SelectManage --> M_Dash{" "}
-    ConnC((C)) --> M_Dash
+    B -->|Pending requests| C[Search for and select a pending booking request]
+    C --> D{Request type?}
+    D -->|Reschedule| E[Review requested change and check new slot]
+    D -->|New booking| F[Review booking details and check slot availability]
+    D -->|Cancellation| G[View booking and cancellation reason]
+    E --> H{Select request}
+    F --> H
+    G --> H
+    H -->|Back| A
+    H -->|Suggest another slot if unavailable| I[Suggest another slot and keep request pending]
+    I --> AA
+    H -->|Approve| J[Confirm approval if slot is still available or request is a cancellation]
+    H -->|Reject| K[Enter rejection reason]
+    K --> L{Confirm rejection?}
+    L -->|No| A
+    L -->|Yes| M[Reject request and email customer]
+    M --> AA
+    N --> O[Email approval / rejection outcome to customer]
+    J --> P{Apply approval by request type}
+    P -->|Reschedule| Q[Apply booking changes and adjust reserved slots]
+    P -->|New booking| R[Confirm booking and reserve slots]
+    P -->|Cancellation| N[Cancel booking and release reserved slots]
+    Q --> O
+    R --> O
+    O --> AA
 
-    M_Dash --> DisplayDash(["Display Booking Management Dashboard"])
-    DisplayDash --> DisplayBadge(["Display 24-Hour Update Indicator / Badge"])
-    DisplayBadge --> WhichSection{"Which Section Does The Staff/Owner Open?"}
+    B -->|Confirmed bookings| T[Search for and select a confirmed booking]
+    T --> U{Select booking action}
+    U -->|Back / view only| A
+    U -->|Edit| V[Edit schedule or guest count]
+    V --> W{Details valid and slots available?}
+    W -->|No| X[Show validation or availability issue]
+    X --> V
+    W -->|Yes| Y[Update booking, adjust slots and notify customer]
+    Y --> AA[Show updated dashboard and record changes in audit log]
 
-    %% ==========================================
-    %% SECTION 1: PENDING REQUESTS
-    %% ==========================================
-    WhichSection -->|Pending Requests| DisplayPending(["Display Pending Booking Requests"])
-    DisplayPending --> SelectPending(["Select Pending Request"])
-    SelectPending --> M_ReqDetails{" "}
-    ConnE((E)) --> M_ReqDetails
+    U -->|Verify payment| AB{Hotel deposit required for this booking?}
+    AB -->|No| A
+    AB -->|Yes| AC{Is the user the owner?}
+    AC -->|No| A
+    AC -->|Yes| AD[Review proof of hotel deposit received outside the system]
+    AD --> AE{Is the proof valid?}
+    AE -->|No| AF[Mark hotel deposit invalid and notify customer]
+    AE -->|Yes| AG[Mark hotel deposit received and verified]
+    AF --> AA
+    AG --> AA
 
-    M_ReqDetails --> DisplayReqDetails(["Display Request Details"])
-    DisplayReqDetails --> PendingAction{"Select Booking Request Action"}
+    U -->|Cancel booking| AH{Can the booking be adjusted with customer agreement?}
+    AH -->|Yes| V
+    AH -->|No| AI[Enter cancellation reason]
+    AI --> AJ{Confirm cancellation?}
+    AJ -->|No| A
+    AJ -->|Yes| AK[Mark booking cancelled, release slots and notify customer]
+    AK --> AA
 
-    PendingAction -->|Back / View Only| ConnC
+    U -->|Mark as done| AL{Was the service completed?}
+    AL -->|No| A
+    AL -->|Yes| AM[Set booking status to Done]
+    AM --> AA
 
-    %% Reject Request Sub-flow
-    PendingAction -->|Reject Request| EnterRejectReason(["Enter Rejection Reason"])
-    EnterRejectReason --> ConfirmReject{"Confirm Rejection?"}
-    ConfirmReject -->|no| EnterRejectReason
-    ConfirmReject -->|yes| UpdateRejected(["Update Status to Rejected"])
-    UpdateRejected --> SendRejectNotice(["Send Rejection Notice to Customer"])
-    SendRejectNotice --> ConnB((B))
+    AA --> AN{Manage another booking?}
+    AN -->|Yes| A
+    AN -->|No| Z((End))
 
-    %% Approve Request Sub-flow
-    PendingAction -->|Approve Request| RequestType{"Request Type?"}
-
-    %% Approve Cancellation Request
-    RequestType -->|Cancellation Request| ConfirmApproveCancel{"Confirm Approval?"}
-    ConfirmApproveCancel -->|no| ConnE
-    ConfirmApproveCancel -->|yes| CancelAndReleasePend(["Update Booking Status to Cancelled & Release Slot"])
-    CancelAndReleasePend --> SendCancelConfEmail(["Send Cancellation Confirmation Email to Customer"])
-    SendCancelConfEmail --> ConnB
-
-    %% Approve New Booking or Change Request
-    RequestType -->|Change Request| ConnF((F))
-    RequestType -->|New Booking| M_SlotCheck{" "}
-    ConnF --> M_SlotCheck
-
-    M_SlotCheck --> IsSlotAvail{"Is The Requested Slot Available?"}
-    IsSlotAvail -->|no| ErrSlotUnavailPend(["Display 'Slot Unavailable'"])
-    ErrSlotUnavailPend --> ConnB
-
-    IsSlotAvail -->|yes| ConfirmApproveBook{"Confirm Approval?"}
-    ConfirmApproveBook -->|no| ConnE
-    ConfirmApproveBook -->|yes| IsChangeReq{"Is Change Request?"}
-
-    IsChangeReq -->|"no (New)"| ConfirmAndDeduct(["Update Status to Confirmed & Deduct Slot"])
-    IsChangeReq -->|"yes (Change)"| AdjustSchedAndSlots(["Update Booking Schedule/Pax & Adjust Slots"])
-
-    ConfirmAndDeduct --> M_ApproveEmail{" "}
-    AdjustSchedAndSlots --> M_ApproveEmail
-    M_ApproveEmail --> SendConfEmail(["Send Confirmation Email to Customer"])
-    SendConfEmail --> ConnB
-
-    %% ==========================================
-    %% SECTION 2: CONFIRMED BOOKINGS
-    %% ==========================================
-    WhichSection -->|Confirmed Bookings| DisplayConfirmed(["Display Confirmed Bookings"])
-    DisplayConfirmed --> SelectConfirmed(["Select Booking Record(s)"])
-    SelectConfirmed --> M_ConfAction{" "}
-    ConnA((A)) --> M_ConfAction
-
-    M_ConfAction --> ConfirmedAction{"Select Confirmed Booking Action"}
-    ConfirmedAction -->|Back / View Only| ConnC
-
-    %% Edit Confirmed Booking
-    ConfirmedAction -->|Edit Booking| ModifySchedGuests(["Modify Schedule or Guest Count"])
-    ModifySchedGuests --> SaveEditBtn(["Click Save Changes Button"])
-    SaveEditBtn --> NewSlotsAvail{"Are New Slots Available?"}
-    NewSlotsAvail -->|no| ErrSlotUnavailConf(["Display 'Slot Unavailable'"])
-    ErrSlotUnavailConf --> ConnB
-    NewSlotsAvail -->|yes| Update
+    B -->|Create booking| BA[Enter guest name, email and contact number]
+    BA --> BB[Select activity, date and number of guests]
+    BB --> BC{Enough slots for all guests?}
+    BC -->|No| BD[Show insufficient capacity warning]
+    BD --> BB
+    BC -->|Yes| BE[Add activity to itinerary]
+    BE --> BF[Display itinerary]
+    BF --> BG{Select itinerary action}
+    BG -->|Add activity| BB
+    BG -->|Cancel| BH{Discard itinerary and lose progress?}
+    BH -->|No| BF
+    BH -->|Yes| A
+    BG -->|Review| BI[Review itemized price and payment terms - hotel bookings: 50% hotel deposit; other bookings: no deposit]
+    BI --> BJ{Confirm booking request?}
+    BJ -->|No / edit itinerary| BB
+    BJ -->|Yes| BK{Guest and booking details complete?}
+    BK -->|No| BL[Complete missing details]
+    BL --> BJ
+    BK -->|Yes| BM[Save as pending, display summary and send acknowledgment email]
+    BM --> AA

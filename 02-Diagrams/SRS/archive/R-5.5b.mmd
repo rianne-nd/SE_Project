@@ -1,0 +1,20 @@
+flowchart TD
+    S([Start]) --> A{What is needed?}
+    A -->|own account| B[View personal account details]
+    B --> C[Update the details or the password]
+    C --> End1([Own account updated])
+    A -->|staff accounts| D[Open View User Accounts]
+    D --> E{Is the user the Owner?}
+    E -->|no| F[Display Access denied]
+    F --> End2([Refused])
+    E -->|yes| G{What next?}
+    G -->|register| H[Enter the staff name, email, and mobile number]
+    H --> I[Set the role and the permissions]
+    I --> J[Send the invite]
+    J --> End3([Staff account created])
+    G -->|update| K[Change the staff details]
+    K --> End4([Staff account updated])
+    G -->|delete| L[Confirm the deletion]
+    L --> M[Delete the staff account]
+    M --> N[Keep the logs with the identity anonymized]
+    N --> End5([Staff account deleted])

@@ -4,13 +4,13 @@
 
 **The Traces to column.** It names the board items the requirement came from, spelled out so nothing rides on shorthand. Problem first, then the assumption it produced, then the solution built on the assumption, and the experiment result where one exists. The full wording of every problem, assumption, solution, and experiment sits in the board reference at the bottom of this file, so no second tab is needed. The chains are copied from the Source column of `REQUIREMENTS-INDEX.md`, which mirrors `SRS.md` section 7.1. If this file and the trace map disagree, the trace map wins.
 
-**Drawn files.** Generated canvases live in `../02-Diagrams/SRS/drawio/` with exports in `../02-Diagrams/SRS/svg/`. The group-drawn Authenticate Access pair is `../02-Diagrams/SRS/svg/R-5.1a-AuthenticateAccess-Customer.png` and `R-5.1b-AuthenticateAccess-OwnerStaff.png`.
+**Drawn files.** The PNG exports for all twelve canvases were replaced with the group's new exports on November 29, 2026, in `../02-Diagrams/SRS/svg/` under the house names. The drawio re-exports are pending, and the svg previews still show the previous flows. The previous exports are archived in `../02-Diagrams/SRS/archive/`.
 
 ---
 
 ## R-5.1a Authenticate Access, Customer side
 
-**Status.** Completed. Approved and drawn, November 17, 2026. Flow redrawn and re-transcribed November 19, 2026, now covering registration with email verification, 2FA with its resend and cooldown loop, and password reset with the password-rules check. The drawio and PNG re-exports are pending
+**Status.** Completed. Approved and drawn, November 17, 2026. Flow redrawn and re-transcribed November 19, 2026, now covering registration with email verification, 2FA with its resend and cooldown loop, and password reset with the password-rules check. The PNG export was replaced November 29, 2026. The drawio re-export is pending
 
 | Tick | Requirement | Traces to | What the drawn PNG must show |
 |---|---|---|---|
@@ -23,7 +23,7 @@
 
 ## R-5.1b Authenticate Access, Owner and Staff side
 
-**Status.** Completed. Approved and drawn, November 17, 2026. Flow redrawn and re-transcribed November 19, 2026, now covering failed-attempt logging, conditional email verification, 2FA with its resend and cooldown loop, and password reset with the password-rules check. The drawio and PNG re-exports are pending
+**Status.** Completed. Approved and drawn, November 17, 2026. Flow redrawn and re-transcribed November 19, 2026, now covering failed-attempt logging, conditional email verification, 2FA with its resend and cooldown loop, and password reset with the password-rules check. The PNG export was replaced November 29, 2026. The drawio re-export is pending
 
 | Tick | Requirement | Traces to | What the drawn PNG must show |
 |---|---|---|---|
@@ -61,7 +61,7 @@
 
 ## R-5.3a Manage Booking, Customer side
 
-**Status.** Completed. Drawn and revised, November 18, 2026, and redrawn with the flow re-transcribed November 19, 2026, covering confirmed booking management, pending request editing and cancellation, and new booking requests with itinerary building. The request stays Pending. The drawio and PNG re-exports are pending
+**Status.** Completed. Drawn and revised, November 18, 2026, and redrawn with the flow re-transcribed November 19, 2026, covering confirmed booking management, pending request editing and cancellation, and new booking requests with itinerary building. The request stays Pending. The PNG export was replaced November 29, 2026. The drawio re-export is pending
 
 | Tick | Requirement | Traces to | What the drawn PNG must show |
 |---|---|---|---|
@@ -83,7 +83,7 @@
 
 ## R-5.3b Manage Booking, Owner and Staff side
 
-**Status.** Generated. The request is confirmed into a Booking. Flow redrawn and re-transcribed November 19, 2026, covering request approval and rejection, confirmed booking management with payment-proof verification, and bookings created on behalf of customers. The drawio and PNG re-exports are pending
+**Status.** Generated. The request is confirmed into a Booking. Flow redrawn and re-transcribed November 19, 2026, covering request approval and rejection, confirmed booking management with payment-proof verification, and bookings created on behalf of customers. The PNG export was replaced November 29, 2026. The drawio re-export is pending
 
 | Tick | Requirement | Traces to | What the drawn PNG must show |
 |---|---|---|---|
@@ -95,21 +95,9 @@
 | [ ] | **FR-UP-09** Must | Swimlane diagram, send email notifying customer of booking status. Supports FR-BK-07 | An approval or rejection email stating the outcome and the next step |
 | [ ] | **FR-PY-04** Should | Problem P10, assumption A10.1. Client staff record cash collection by hand today | Staff mark proof of payment received and verified, with the staff member and timestamp recorded |
 
-## R-5.3c Manage Booking, Batch change and advisory
+## R-5.3c Manage Booking, Batch change and advisory (retired)
 
-**Status.** Generated
-
-| Tick | Requirement | Traces to | What the drawn PNG must show |
-|---|---|---|---|
-| [ ] | **FR-UP-01** Must | Problem P9, assumption A9.1, solution S9.1 | Checkbox multi-select over bookings, then one status change or date move |
-| [ ] | **FR-UP-02** Must | Problem P9, assumption A9.3, solution S9.3 | One notification to every guest affected by the selected change |
-| [ ] | **FR-UP-03** Should | Problem P9, assumption A9.2, solution S9.2 | Cancelled dates entered once, affected bookings identified and emailed with the option to change the itinerary |
-| [ ] | **FR-UP-04** Must | Problem P7, assumption A7.1, solution S7.1. Experiment 3, persevere | Bookings tagged by date and a single-click broadcast during a Coast Guard advisory |
-| [ ] | **FR-CX-01** Must | Problem P13, assumption A13.3, solution S13.3 | The advisory management section. Staff select the water activities and date range, and affected bookings are highlighted at the top of the list |
-| [ ] | **FR-CX-02** Must | Problem P13, assumption A13.1, solution S13.1. Experiment 10 pivot, so this tracks refunds rather than computes them | A refund status per booking, using Pending Review, Approved, Processing, and Completed |
-| [ ] | **FR-CX-03** Must | Problem P13, assumption A13.3. Client cost of untangling package itineraries | A package itinerary is not cancelled in full. Transfers, hotel nights, and unaffected land activities survive |
-| [ ] | **FR-CX-04** Should | Problem P13, assumption A13.3. Supports FR-CX-01 | A confirmed booking covered by the advisory cannot stay confirmed. Staff resolve it to rescheduled, refunded, or cancelled |
-| [ ] | **FR-DB-03** Should | Problem P7, assumption A7.1. Supports FR-CX-01 and FR-CX-04 | The owner sees the advisory-affected bookings as one grouped view with counts by outcome |
+**Status.** **Retired November 29, 2026.** The redrawn set contains no batch and advisory canvas, and the new Manage Booking Owner and Staff canvas carries none of this canvas's content. Nine requirements traced here, FR-UP-01 to FR-UP-04, FR-CX-01 to FR-CX-04, and FR-DB-03, currently have no canvas. The team confirms whether the flow merged into R-5.3b or the canvas returns, recorded in `SRS.md` section 8.1. The previous canvas, transcription, and exports are archived.
 
 ## R-5.4a Manage Inquiries, Customer side
 
@@ -132,20 +120,28 @@
 
 ## R-5.5a Manage Account, Customer side
 
-**Status.** Generated. Flow redrawn and re-transcribed November 19, 2026, covering profile, email, and password updates with validation and email verification, and account deletion with active booking checks and log anonymization. The drawio and PNG re-exports are pending
+**Status.** Generated. Flow redrawn and re-transcribed November 19, 2026, covering profile, email, and password updates with validation and email verification, and account deletion with active booking checks and log anonymization. The PNG export was replaced November 29, 2026. The drawio re-export is pending
 
 | Tick | Requirement | Traces to | What the drawn PNG must show |
 |---|---|---|---|
 | [ ] | **FR-AC-04** Must | Client stated privacy requirement. RA 10173 | The customer account flow never exposes payment records or guest contact details beyond the customer's own |
 
-## R-5.5b Manage Account, Owner and Staff side
+## R-5.5b Manage Account, Owner
 
-**Status.** Generated
+**Status.** Drawn by the group, transcribed November 29, 2026. Manage Account is now three canvases, R-5.5a Customer, R-5.5b Owner, and R-5.5c Staff.
 
 | Tick | Requirement | Traces to | What the drawn PNG must show |
 |---|---|---|---|
-| [ ] | **FR-AC-03** Must | Client statement that payment and guest records must be restricted. Constraint in 2.4 | Owner and Staff roles are distinct, and the account actions respect the permission split |
-| [ ] | **FR-AC-04** Must | Client stated privacy requirement. RA 10173 | Payment records and guest contact details stay restricted to these roles |
+| [ ] | **FR-AC-03** Must | Client statement that payment and guest records must be restricted. Constraint in 2.4 | The Owner account actions respect the permission split, and staff accounts are managed under this function |
+| [ ] | **FR-AC-04** Must | Client stated privacy requirement. RA 10173 | Payment records and guest contact details stay restricted to the Owner and Staff |
+
+## R-5.5c Manage Account, Staff
+
+**Status.** Drawn by the group, transcribed November 29, 2026. New canvas from the split of the earlier combined Owner and Staff canvas.
+
+| Tick | Requirement | Traces to | What the drawn PNG must show |
+|---|---|---|---|
+| [ ] | **FR-AC-03** Must | Client statement that payment and guest records must be restricted. Constraint in 2.4 | The Staff account actions respect the permission split. The trace map still maps this canvas's requirements through R-5.5b, the earlier combined canvas, until the team updates section 7.1 |
 
 ## R-5.6 Manage Logs, Owner only
 
