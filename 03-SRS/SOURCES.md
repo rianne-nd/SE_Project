@@ -41,6 +41,8 @@ These files contain what the client said or what the experiments measured.
 | [`Experiment_Travel Booking Inquiry Experience Survey_Response.md`](../Validation-Board/Experiment_Travel%20Booking%20Inquiry%20Experience%20Survey_Response.md) | Seven customer survey responses on inquiry, catalog, booking, and payment experience | FR-SC, FR-BK, FR-PY, FR-IQ, and the usability NFRs | **Primary** |
 | [`Interview_Guide.md`](../01-Interview/Interview_Guide.md) | The interview instrument and question plan | Helps interpret the transcript. Not evidence by itself | Secondary |
 | [`Interview_Synthesis_KeyFindings.md`](../01-Interview/Interview_Synthesis_KeyFindings.md) | Analyst synthesis of the first interview | Locating a topic in the transcript. Not a substitute for the client's words | Secondary |
+| [`CLIENT-FACT-REGISTER.md`](../01-Interview/CLIENT-FACT-REGISTER.md) | Every established client and business fact, each linked to the exact primary line. Also lists the claims that could not be traced | Fact lookup and auditing. Primary sources only | Navigation |
+| [`BA-Chat-Client-Messages.md`](../01-Interview/BA-Chat-Client-Messages.md) | Client statements on the hotel payment flow, relayed by the Business Analyst. Names the hotel-direct payment channel and the confirmation handoff | Pending team use in section 7.1 and the FR-PY rows | **Primary for the statements**, relayed |
 | [`ActualValidationBoard.md`](../Validation-Board/archive/ValidationBoard-Canvas-WorkInProgress.md) | A transcribed mirror of the board by role | Reading the Owner, Staff, and Customer columns together | Secondary |
 | [`VB_ProfFeedback.md`](../Validation-Board/VB_ProfFeedback.md) | Professor feedback on the board | Explains why the board is shaped this way | Secondary |
 

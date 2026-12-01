@@ -6,6 +6,14 @@
 
 ---
 
+## 2026-12-01, the client fact register
+
+- New `01-Interview/CLIENT-FACT-REGISTER.md`. Every established fact about the client and the business in one file, each row carrying the exact primary line that proves it, as a clickable link to the transcript, follow-up answers, or the board transcription. The synthesis is deliberately not cited as a source because it is itself derived.
+- The audit caught four claims that exist only in the derived documents and could not be traced to a primary line. Excel as a tracking tool, phone calls to provider secretaries, the no-minimum-participants wording, and the revenue model wording. They are listed in the register's unverified section rather than stated as fact.
+- New `01-Interview/BA-Chat-Client-Messages.md`. Three client statements relayed by the Business Analyst, kept verbatim. They name the hotel payment channel, the 50 percent deposit paid directly to the hotel's account, the confirmation handoff from hotel to business to guest, and full payment accepted on request. Secondary evidence, pending the team's SRS decision, recorded in SOURCES.md.
+
+---
+
 ## 2026-11-29, the full activity diagram set replaced
 
 - The group's redrawn set replaced all twelve canvas transcriptions and PNG exports under the house names, with the previous versions archived. Manage Account is now three canvases, R-5.5a Customer, R-5.5b Owner, and R-5.5c Staff, and the batch and advisory canvas R-5.3c is retired. Nine requirements traced to it have no canvas pending the team's decision, recorded in SRS section 8.1.

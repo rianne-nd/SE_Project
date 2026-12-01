@@ -62,6 +62,8 @@
 | `FollowUpQuestions_AndAnswers.md` | Follow-up questions sent after the initial interview with the client's written answers. Covers AI consent, general, manpower, provider coordination, and bookings. **This is the most recent client input** |
 | `Interview_Synthesis_KeyFindings.md` | The synthesis. Business profile, end-to-end process, sixteen ranked findings, business rules, data artifacts, gaps |
 | `Interview_Guide.md` | Preparation guide for the initial interviewer. Opening script, question-by-question expectations, follow-up questions, scope test. Historical now, useful as a template for round two |
+| `CLIENT-FACT-REGISTER.md` | **Every established client and business fact, each linked to the exact primary line.** The auditing file. Also lists the claims that could not be traced to a primary source |
+| `BA-Chat-Client-Messages.md` | Client statements on the hotel payment flow, relayed by the Business Analyst. Secondary evidence, pending the team's SRS decision |
 
 ### Validation-Board
 
@@ -215,6 +217,7 @@ Use this when you need a fact and are not sure which file holds it.
 | You want | Go to |
 |---|---|
 | What the client said, verbatim | `01-Interview/InterviewTranscript.md` |
+| Every known fact about the client, with the exact primary line for auditing | `01-Interview/CLIENT-FACT-REGISTER.md` |
 | What the client said in writing, after the interview | `01-Interview/FollowUpQuestions_AndAnswers.md` |
 | The analysis of what it all means | `01-Interview/Interview_Synthesis_KeyFindings.md` |
 | Business rules, stated formally | `01-Interview/Interview_Synthesis_KeyFindings.md`, section 5 |
