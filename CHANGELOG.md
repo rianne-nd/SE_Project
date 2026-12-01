@@ -6,6 +6,14 @@
 
 ---
 
+## 2026-12-01, the requirements evidence audit
+
+- New `03-SRS/REQUIREMENTS-EVIDENCE-AUDIT.md`. All 45 functional requirements classified by provenance with primary line anchors. 8 are board-tested with completed experiments, 28 are board-derived with experiments pending or absent, 2 are direct client statements, 6 are model-derived inferences, and 1, FR-IQ-04, is a context inference and the weakest evidence in the document.
+- The audit restates the open evidence conflicts that touch requirements. Experiment 11 tested A8.4 on the board while the chain records A8.2, affecting FR-BK-05 and FR-BK-07. S4.1 exists in two versions, affecting FR-BK-08. The retired R-5.3c canvas leaves nine requirements without a canvas.
+- The 30 NFRs are assessed as a group. They are team-chosen engineering constraints per the course rule, with client anchors named where they exist.
+
+---
+
 ## 2026-12-01, the client fact register
 
 - New `01-Interview/CLIENT-FACT-REGISTER.md`. Every established fact about the client and the business in one file, each row carrying the exact primary line that proves it, as a clickable link to the transcript, follow-up answers, or the board transcription. The synthesis is deliberately not cited as a source because it is itself derived.

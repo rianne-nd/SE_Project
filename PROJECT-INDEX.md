@@ -165,6 +165,7 @@ python 02-Diagrams/tools/build_d21.py
 | `Ed-R5-Activity-Diagram-Brief.md` | **The original Figure R-5 brief.** Narrative format, symbol rules, and drawing steps. Superseded for the flows by `R5-Steps-For-Aurora.md` |
 | `R5-Steps-For-Aurora.md` | **The reviewed R-5 blueprint.** Six functions and twelve canvases, with Mermaid source, pre and post conditions, requirement traces, and the fixes to the two existing PNGs. Ready to send to Aurora |
 | `R5-FEATURE-CHECKLIST.md` | **The per-canvas content checklist.** Every functional requirement each canvas must show, with tick boxes, the four requirements with no canvas by design, and the guard rails |
+| `REQUIREMENTS-EVIDENCE-AUDIT.md` | **The provenance audit of all 45 requirements.** Each requirement classified as board-tested, board-derived, client statement, model-derived, or context-inferred, with primary line anchors |
 | `tools/build_srs_index.py` | Generator for `SRS-MAP.md`, `REQUIREMENTS-INDEX.md`, `TRACEABILITY-MAP.md`, and `GLOSSARY.md` |
 | `tools/validate_docs.py` | Validator for punctuation, local links, Mermaid blocks, and requirement counts |
 | `README.md` | Human and AI entry point, requirement scheme, current state, and the traceability rule |
@@ -218,6 +219,7 @@ Use this when you need a fact and are not sure which file holds it.
 |---|---|
 | What the client said, verbatim | `01-Interview/InterviewTranscript.md` |
 | Every known fact about the client, with the exact primary line for auditing | `01-Interview/CLIENT-FACT-REGISTER.md` |
+| The provenance of each of the 45 requirements, audited | `03-SRS/REQUIREMENTS-EVIDENCE-AUDIT.md` |
 | What the client said in writing, after the interview | `01-Interview/FollowUpQuestions_AndAnswers.md` |
 | The analysis of what it all means | `01-Interview/Interview_Synthesis_KeyFindings.md` |
 | Business rules, stated formally | `01-Interview/Interview_Synthesis_KeyFindings.md`, section 5 |
