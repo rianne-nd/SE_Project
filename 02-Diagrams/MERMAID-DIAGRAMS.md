@@ -132,7 +132,7 @@ flowchart TD
     D --> E{Catalog action?}
     E -->|Browse / Filter| F[Select category]
     F --> G{Matching services found?}
-    G -->|No| H[Display "No matching services found" and reset filters]
+    G -->|No| H["Display #quot;No matching services found#quot; and reset filters"]
     H --> D
     G -->|Yes| I[Display filtered services list]
     I --> J
@@ -156,7 +156,6 @@ flowchart TD
     V -->|Proceed to Book| W[Click button to booking page with selected service and slot]
     W --> Z
 ```
-
 ## R-5.2b, Manage Services | Owner and Staff Side
 
 > Re-transcribed November 29, 2026 from the group's redrawn, approved diagram. The drawio
@@ -168,7 +167,7 @@ flowchart TD
     A --> B{Services exist?}
     B -->|No| C[Display empty catalog message]
     C --> D{Is user Owner?}
-    D -->|No| E[Display "Access restricted to Owner"]
+    D -->|No| E["Display #quot;Access restricted to Owner#quot;"]
     E --> A
     D -->|Yes| F{Add service?}
     F -->|No| Z((End))
@@ -225,13 +224,13 @@ flowchart TD
     AN --> MA
 
     AH -->|Add / Remove / Edit Service| AO{Is user Owner?}
-    AO -->|No| AP[Display "Access restricted to Owner"]
+    AO -->|No| AP["Display #quot;Access restricted to Owner#quot;"]
     AP --> T
     AO -->|Yes| AQ{Select action}
 
     AQ -->|Add service| CA
     AQ -->|Update service| AR[Select service]
-    AR --> AS[Edit service details - price, image, category, active / archived status]
+    AR --> AS[Edit service details - price, image, category, active]
     AS --> AU{Are service details valid?}
     AU -->|No| AV[Display invalid service details error]
     AV --> AT{Cancel edit?}
@@ -261,7 +260,8 @@ flowchart TD
     BK --> BL{Archive service instead of deleting?}
     BL -->|No| BM[Show error: cannot delete a service with an associated active booking]
     BM --> MA
-    BL -->|Yes| BO
+    BL -->|Yes| BX[Archive service record]
+    BX --> BO
     BI --> BO{Record updated / deleted successfully?}
     BO -->|No| BP[Display database error]
     BP --> MA
@@ -273,7 +273,6 @@ flowchart TD
     BT --> BU[Display updated services list]
     BU --> MA
 ```
-
 ## R-5.3a, Manage Booking | Customer Side
 
 > Re-transcribed November 29, 2026 from the group's redrawn, approved diagram. The drawio
@@ -315,9 +314,7 @@ flowchart TD
     V -->|No| O
     V -->|Yes| W[Mark Request as Cancelled and Update Staff Bookings Table]
     W --> M
-    P -->|Create booking request| X[Open Booking Request Flow]
-
-    X --> Y{Contact Details Available in Profile?}
+    P -->|Create booking request| Y{Contact Details Available in Profile?}
     Y -->|No| AA[Enter or Complete Contact Details]
     Y -->|Yes| AB[Review and Validate Required Contact Details]
     AA --> AB
@@ -359,7 +356,6 @@ flowchart TD
     AT --> BC[Send Final Confirmation Email with Booking Reference, Secured Reservation Details and Payment Terms]
     BC --> M
 ```
-
 ## R-5.3b, Manage Booking | Owner and Staff Side
 
 > Re-transcribed November 29, 2026 from the group's redrawn, approved diagram. The drawio
@@ -387,7 +383,7 @@ flowchart TD
     L -->|No| A
     L -->|Yes| M[Reject request and email customer]
     M --> AA
-    N --> O[Email approval / rejection outcome to customer]
+    N --> O[Email approval outcome to customer]
     J --> P{Apply approval by request type}
     P -->|Reschedule| Q[Apply booking changes and adjust reserved slots]
     P -->|New booking| R[Confirm booking and reserve slots]
@@ -412,7 +408,7 @@ flowchart TD
     AC -->|No| A
     AC -->|Yes| AD[Review proof of hotel deposit received outside the system]
     AD --> AE{Is the proof valid?}
-    AE -->|No| AF[Mark hotel deposit invalid and notify customer]
+    AE -->|No| AF[Mark proof invalid and notify customer]
     AE -->|Yes| AG[Mark hotel deposit received and verified]
     AF --> AA
     AG --> AA
@@ -425,7 +421,11 @@ flowchart TD
     AJ -->|Yes| AK[Mark booking cancelled, release slots and notify customer]
     AK --> AA
 
-    U -->|Mark as done| AL{Was the service completed?}
+    U -->|Mark as done| AL0{Hotel booking included?}
+    AL0 -->|No| AL{Was the service completed?}
+    AL0 -->|Yes| AL1{Is the hotel deposit verified?}
+    AL1 -->|No| A
+    AL1 -->|Yes| AL
     AL -->|No| A
     AL -->|Yes| AM[Set booking status to Done]
     AM --> AA
@@ -455,7 +455,6 @@ flowchart TD
     BK -->|Yes| BM[Save as pending, display summary and send acknowledgment email]
     BM --> AA
 ```
-
 ## R-5.4a, Manage Inquiries | Customer Side
 
 > Re-transcribed November 29, 2026 from the group's redrawn, approved diagram. The drawio
@@ -504,7 +503,7 @@ flowchart TD
 flowchart TD
     S((Start)) --> A[Open Manage Inquiries and Load Inquiries]
     A --> B{Any Inquiries?}
-    B -->|No| C[Show "No Inquiries"]
+    B -->|No| C["Show #quot;No Inquiries#quot;"]
     C --> Z((End))
     B -->|Yes| D[Display Inquiries List]
     D --> E[Select an Inquiry and View Details]
@@ -532,7 +531,7 @@ flowchart TD
     R -->|No| CM
     P -->|Yes| T[Email Reply to Customer]
     T --> U{Email Sent?}
-    U -->|No| V[Record Failed Email, Show Error and Alert Staff]
+    U -->|No| V[Record Failed Email and Display Error]
     U -->|Yes| W[Mark Inquiry as Answered and Show Success Message]
     V --> RE{Retry Email?}
     RE -->|Yes| T
@@ -559,7 +558,6 @@ flowchart TD
     AJ --> AK[Show Success and Refresh Inquiries List]
     AK --> CM
 ```
-
 ## R-5.5a, Manage Account | Customer Side
 
 > Re-transcribed November 29, 2026 from the group's redrawn, approved diagram. The drawio
@@ -573,21 +571,21 @@ flowchart TD
     C --> E((End))
     B -->|Update Account Details| D[Edit Account Details - Profile & Email]
     D --> F{Change Password?}
-    F -->|Yes| G[Enter & Confirm New Password]
-    F -->|No| H{Are Profile & Email Details Valid?}
+    F -->|Yes| G0[Enter Current Password]
+    G0 --> G1{Correct Password?}
+    G1 -->|No| G2[Display Password Error]
+    G2 --> G0
+    G1 -->|Yes| G[Enter & Confirm New Password]
     G --> I{Meets Rules & Passwords Match?}
     I -->|No| J[Display Password Error]
     J --> G
     I -->|Yes| H
+    F -->|No| H{Are Profile & Email Details Valid?}
     H -->|No| K[Display Error Message]
     K --> D
     H -->|Yes| L{Was Email Changed?}
     L -->|No| M[Save & Display Updated Account Details]
-    L -->|Yes| G2[Enter & Confirm New Password]
-    G2 --> I2{Meets Rules & Passwords Match?}
-    I2 -->|No| J2[Display Password Error]
-    J2 --> G2
-    I2 -->|Yes| N[Send & Enter Verification Code]
+    L -->|Yes| N[Send & Enter Verification Code]
     N --> O{Code Correct & Unexpired?}
     O -->|No| P["Display #quot;Invalid/Expired Code#quot;"]
     P --> N
@@ -597,7 +595,7 @@ flowchart TD
     Q -->|No| R((End))
 
     B -->|Delete Account| T{Has Pending or Confirmed Bookings?}
-    T -->|Yes| U[Display Error: Cannot Delete Account with Active/Confirmed Bookings]
+    T -->|Yes| U["Display Error Message #quot;Cannot Delete Account with Active/Confirmed Bookings#quot;"]
     U --> A
     T -->|No| V{Delete this Account?}
     V -->|No| A
@@ -606,7 +604,6 @@ flowchart TD
     X --> Y[Log Out User & Return to Homepage]
     Y --> Z((End))
 ```
-
 ## R-5.5b, Manage Account | Owner
 
 > Re-transcribed November 29, 2026 from the group's redrawn, approved diagram. The drawio
@@ -624,7 +621,10 @@ flowchart TD
     F -->|Update Account Details| G[Edit Account Details - Profile & Email]
     G --> H{Change Password?}
     H -->|Yes| I[Enter Current Password]
-    I --> J[Enter & Confirm New Password]
+    I --> I2{Correct Password?}
+    I2 -->|No| I3[Display Password Error]
+    I3 --> I
+    I2 -->|Yes| J[Enter & Confirm New Password]
     J --> K{Meets Rules & Matches?}
     K -->|No| L[Display Password Error]
     L --> J
@@ -632,7 +632,13 @@ flowchart TD
     H -->|No| M
     M -->|No| N[Display Validation / No Changes Error]
     N --> G
-    M -->|Yes| O[Save Account Details & Record Audit Log Entry]
+    M -->|Yes| M2{Was Email Changed?}
+    M2 -->|Yes| M3[Send & Enter Verification Code]
+    M3 --> M4{Code Correct & Unexpired?}
+    M4 -->|No| M5["Display #quot;Invalid/Expired Code#quot;"]
+    M5 --> M3
+    M4 -->|Yes| O
+    M2 -->|No| O[Save Account Details & Record Audit Log Entry]
     O --> P{Was Password Changed?}
     P -->|Yes| Q[Send Security Email Notice & Log Out Other Sessions]
     P -->|No| R[Display Updated Account Details]
@@ -659,14 +665,15 @@ flowchart TD
     AF --> AB
     T -->|Delete Staff Account| AG{Staff Accounts Exist?}
     AG -->|No| V
-    AG -->|Yes| AH[Select Staff and Confirm Deletion]
+    AG -->|Yes| AH[Select Staff]
     AH --> AI{Has Active or Assigned Inquiries or Bookings?}
     AI -->|Yes| AJ[Display Active Assignments Error]
     AJ --> D
-    AI -->|No| AK[Delete Staff Account, Log Audit and Display Success]
+    AI -->|No| AI2{Delete this Account?}
+    AI2 -->|No| D
+    AI2 -->|Yes| AK[Delete Staff Account, Log Audit and Display Success]
     AK --> AB
 ```
-
 ## R-5.5c, Manage Account | Staff
 
 > Re-transcribed November 29, 2026 from the group's redrawn, approved diagram. The drawio
@@ -679,20 +686,26 @@ flowchart TD
     B -->|Back| Z((End))
     B -->|Update account details| C[Display Edit Form - Role Locked; Edit Name, Contact No., and Email]
     C --> D{Change Password?}
-    D -->|Yes| E[Enter & Confirm New Password]
-    D -->|No| F{Are Details Valid and Any Changes Made?}
-    E --> G{Meets Password Rules & Passwords Match?}
+    D -->|Yes| E[Enter current password]
+    E --> E2{Current password correct?}
+    E2 -->|No| E3[Display invalid current password error]
+    E3 --> E4{Retry?}
+    E4 -->|Yes| E
+    E4 -->|No| C
+    E2 -->|Yes| E5[Enter & Confirm New Password]
+    E5 --> G{Meets Password Rules & Passwords Match?}
     G -->|No| H[Display Password Error]
     H --> I{Retry?}
-    I -->|Yes| E
+    I -->|Yes| E5
     I -->|No| C
     G -->|Yes| F
+    D -->|No| F{Are Details Valid and Any Changes Made?}
     F -->|Invalid| J[Display Validation Error]
     J --> C
     F -->|No Changes| K[Display Updated Account Details]
     F -->|Yes| L{Was email changed?}
     L -->|Yes| M{Email available - not in use?}
-    M -->|No| N[Display "Email Taken"]
+    M -->|No| N["Display #quot;Email Taken#quot;"]
     N --> C
     M -->|Yes| O[Send & Enter Verification Code]
     O --> P{Code correct and unexpired?}
@@ -700,15 +713,16 @@ flowchart TD
     Q --> R{Resend code?}
     R -->|Yes| O
     R -->|No| C
-    P -->|Yes| T{Password or email changed?}
-    L -->|No| T
-    T -->|Yes| U[Enter current password]
-    T -->|No| V[Save Account Details & Record Audit Log Entry]
-    U --> W{Current password correct?}
-    W -->|No| X[Display invalid current password error]
-    X --> Y{Retry?}
-    Y -->|Yes| U
-    Y -->|No - Cancel| C
+    P -->|Yes| V
+    L -->|No| V[Save Account Details & Record Audit Log Entry]
+    V --> AA{Was password changed?}
+    AA -->|Yes| AB[Send Security Email Notice, Log Out Other Sessions & Display Success]
+    AA -->|No| K
+    AB --> K
+    K --> AC{Continue managing account?}
+    AC -->|Yes| B
+    AC -->|No| Z
+```
     W -->|Yes| V
     V --> AA{Was password changed?}
     AA -->|Yes| AB[Send Security Email Notice, Log Out Other Sessions & Display Success]

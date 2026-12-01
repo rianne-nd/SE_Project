@@ -6,6 +6,15 @@
 
 ---
 
+## 2026-12-02, activity diagram refinements and the R-5.5b owner canvas
+
+- Seven canvas transcriptions refined by the group, R-5.2a, R-5.2b, R-5.3a, R-5.3b, R-5.4b, R-5.5a, and R-5.5c, and the redrawn R-5.5b Owner canvas adopted under the canonical name. Every canvas now carries its precondition and postcondition.
+- R-5.3a now draws the hotel-direct deposit flow from the BA chat messages. Deposit required decision, approval email with the booking reference, separate deposit instructions email with the amount, the customer pays outside the system and shares proof, and staff verification.
+- `R-5_Activity_Diagrams_Combined.md` was added as the combined view, and `MERMAID-DIAGRAMS.md` was synced for the changed canvases. `mmd/R-5.5b.mmd` was rewritten.
+- A Manage Account customer Mermaid source was added under `02-Diagrams/SDD/mermaid/`.
+
+---
+
 ## 2026-12-01, the requirements evidence audit
 
 - New `03-SRS/REQUIREMENTS-EVIDENCE-AUDIT.md`. All 45 functional requirements classified by provenance with primary line anchors. 8 are board-tested with completed experiments, 28 are board-derived with experiments pending or absent, 2 are direct client statements, 6 are model-derived inferences, and 1, FR-IQ-04, is a context inference and the weakest evidence in the document.
