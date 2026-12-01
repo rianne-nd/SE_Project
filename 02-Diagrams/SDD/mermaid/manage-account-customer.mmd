@@ -1,0 +1,86 @@
+flowchart TD
+    %% Pre-Condition: Customer is logged into their verified account
+    Start(( )) --> OpenAcct["Open Manage Account"]
+
+    %% Connector A & Merge before Display Personal Account Details
+    ConnA((A)) --> MergeDisp{" "}
+    OpenAcct --> MergeDisp
+    MergeDisp --> DispDetails["Display Personal Account Details"]
+
+    DispDetails --> ChooseAction{"Choose An Action"}
+
+    %% Branch 1: Back
+    ChooseAction -->|Back| ReturnPrev["Return to Previous Page"]
+    ReturnPrev --> EndBack((( )))
+
+    %% Branch 2: Update Account Details
+    ChooseAction -->|Update Account Details| MergeEdit{" "}
+    MergeEdit --> EditDetails["Edit Account Details<br/>(Profile & Email)"]
+    EditDetails --> ChgPwd{"Change Password?"}
+
+    ChgPwd -->|yes| MergePwd{" "}
+    MergePwd --> EntPwd["Enter New Password"]
+    EntPwd --> ConfPwd["Confirm New Password"]
+    ConfPwd --> MergeBtn{" "}
+
+    ChgPwd -->|no| MergeBtn
+    MergeBtn --> ClickSave["Click Save Changes Button"]
+
+    ClickSave --> ValidDetails{"Are Profile & Email<br/>Details Valid?"}
+    ValidDetails -->|no| ErrDetails["Display Error Message"]
+    ErrDetails --> MergeEdit
+
+    ValidDetails -->|yes| PwdEntered{"Was Password Entered?"}
+    PwdEntered -->|yes| PwdRules{"Meets Password Rules?"}
+    PwdRules -->|no| ErrPwdRule["Display Password Rule Failed"]
+    ErrPwdRule --> MergePwd
+
+    PwdRules -->|yes| PwdMatch{"Do Passwords Match?"}
+    PwdMatch -->|no| ErrPwdMatch["Display Error Message<br/>'Passwords Do Not Match'"]
+    ErrPwdMatch --> MergePwd
+
+    PwdMatch -->|yes| MergePwdDone{" "}
+    PwdEntered -->|no| MergePwdDone
+
+    MergePwdDone --> EmailChg{"Was Email Changed?"}
+    EmailChg -->|yes| SendVer["Send Verification Code<br/>to New Email"]
+    SendVer --> MergeVer{" "}
+    MergeVer --> EntVer["Enter & Verify Code"]
+    EntVer --> VerOk{"Code Correct &<br/>Unexpired?"}
+    VerOk -->|no| ErrVer["Display Error Message<br/>'Invalid/Expired Code'"]
+    ErrVer --> MergeVer
+    VerOk -->|yes| MergeSave{" "}
+
+    EmailChg -->|no| MergeSave
+    MergeSave --> SaveDetails["Save Account Details"]
+    SaveDetails --> DispUpdated["Display Updated Account Details"]
+    DispUpdated --> ContMgmt{"Continue Managing Account?"}
+    ContMgmt -->|yes| ConnA
+    ContMgmt -->|no| EndUpdate((( )))
+
+    %% Branch 3: Delete Account
+    ChooseAction -->|Delete Account| ClickDel["Click Delete Account"]
+    ClickDel --> ChkBook{"Has Active or<br/>Confirmed Bookings?"}
+    ChkBook -->|yes| ErrBook["Display Error Message<br/>'Cannot Delete Account with<br/>Active/Confirmed Bookings'"]
+    ErrBook --> ConnA
+
+    ChkBook -->|no| ConfDel{"Delete this Account?"}
+    ConfDel -->|no| ConnA
+    ConfDel -->|yes| DelData["Delete Personal Data"]
+    DelData --> KeepLogs["Keep the logs and anonymize logs"]
+    KeepLogs --> DispDelMsg["Display Account Deletion Message"]
+    DispDelMsg --> Logout["Log out User"]
+    Logout --> ReturnHome["Return to Homepage"]
+    ReturnHome --> EndDel((( )))
+
+    %% Post-Condition: The customer exits Manage Account after viewing or updating their details,
+    %% or is signed out and returned to the homepage after account deletion.
+
+    %% Styling (Yellow = Original Flow, Pink = Added / Revised)
+    classDef orig fill:#ffffc0,stroke:#ff0000,color:#000000,stroke-width:1.5px;
+    classDef rev fill:#FFCCE6,stroke:#ff0000,color:#000000,stroke-width:1.5px;
+    classDef startEnd fill:#000000,stroke:#ff0000,color:#ffffff,stroke-width:2px;
+
+    class Start,EndBack,EndUpdate,EndDel startEnd;
+    class ConnA,OpenAcct,DispDetails,ChooseAction,ErrDetails,SaveDetails,DispUpdated,ContMgmt,ClickDel,ConfDel,DelData,KeepLogs,DispDelMsg,Logout,ReturnHome orig;
+    class MergeDisp,ReturnPrev,MergeEdit,EditDetails,ChgPwd,MergePwd,EntPwd,ConfPwd,MergeBtn,ClickSave,ValidDetails,PwdEntered,PwdRules,ErrPwdRule,PwdMatch,ErrPwdMatch,MergePwdDone,EmailChg,SendVer,MergeVer,EntVer,VerOk,ErrVer,MergeSave,ChkBook,ErrBook rev;
