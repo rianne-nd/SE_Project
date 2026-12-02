@@ -178,6 +178,9 @@ python 02-Diagrams/tools/build_d21.py
 | `SDD-LESSONS-GUIDE.md` | The distilled rules from every SDD lesson PDF |
 | `reference/` | Class samples and the manual template. The superseded Admin-era figures moved to `../02-Diagrams/SDD/archive/` |
 | `SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
+| `unified_erd_and_ssd_blueprint.md` | **The unified ERD and SSD blueprint.** The proposed data design with 19 entities and the aligned SSD plan, from the group, December 2026 |
+| `ssd_group_blueprint_and_naming_guide.md` | The group-facing SSD naming guide for D2.3 |
+| `BLUEPRINT-HOLES-AND-RECONCILIATION.md` | The audit of the blueprint against SRS section 6, with the decision list |
 | `README.md` | What belongs here, the figure status per SRS section 5.4, and what the STP takes from the SDD |
 
 ### 05-STP
@@ -219,6 +222,7 @@ Use this when you need a fact and are not sure which file holds it.
 |---|---|
 | What the client said, verbatim | `01-Interview/InterviewTranscript.md` |
 | Every known fact about the client, with the exact primary line for auditing | `01-Interview/CLIENT-FACT-REGISTER.md` |
+| The proposed ERD for figure D3, with its audit | `02-Diagrams/SDD/mermaid/D3-ERD-Diagram.md` and `04-SDD/BLUEPRINT-HOLES-AND-RECONCILIATION.md` |
 | The provenance of each of the 45 requirements, audited | `03-SRS/REQUIREMENTS-EVIDENCE-AUDIT.md` |
 | What the client said in writing, after the interview | `01-Interview/FollowUpQuestions_AndAnswers.md` |
 | The analysis of what it all means | `01-Interview/Interview_Synthesis_KeyFindings.md` |

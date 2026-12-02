@@ -6,6 +6,15 @@
 
 ---
 
+## 2026-12-02, the unified ERD and SSD blueprint adopted and audited
+
+- Two group files moved from the root into `04-SDD/`. `unified_erd_and_ssd_blueprint.md`, the proposed data design with 19 entities and the aligned SSD plan for Authenticate Access, Manage Account, and Manage Logs, and `ssd_group_blueprint_and_naming_guide.md`, the group-facing D2.3 naming guide extracted from it.
+- New `02-Diagrams/SDD/mermaid/D3-ERD-Diagram.md`. The blueprint's ERD extracted as Figure D3, pending reconciliation.
+- New `04-SDD/BLUEPRINT-HOLES-AND-RECONCILIATION.md`. The audit found eight divergences from the approved SRS section 6 data dictionary and two data holes. Provider tracking demoted to a text field, and the per-guest manifest rows have no home, which breaks NFR-PRIV-05. Six new entities are legitimately backed. A decision list for the team is included.
+- Flagged at the root, not moved. `SPMP Group 4.md` and `.pdf` belong with the PM, and `SRS Document.md` and `.pdf` duplicate `03-SRS/SRS-Document.md`.
+
+---
+
 ## 2026-12-02, activity diagram refinements and the R-5.5b owner canvas
 
 - Seven canvas transcriptions refined by the group, R-5.2a, R-5.2b, R-5.3a, R-5.3b, R-5.4b, R-5.5a, and R-5.5c, and the redrawn R-5.5b Owner canvas adopted under the canonical name. Every canvas now carries its precondition and postcondition.
