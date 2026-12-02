@@ -6,6 +6,14 @@
 
 ---
 
+## 2026-12-02, the SDD document completed
+
+- The team's working SDD draft moved from the root into `04-SDD/` and completed against the professor's guidelines. System Overview kept as written. The swimlane section added with the three drawn swimlanes and their narratives. The main system sequence diagram inserted with its narrative, with the subsystem sequence diagrams correctly left for SE2. The data design section now carries the ERD and the full alphabetical data dictionary with methods and parameters. The component design section carries the class diagram with its narrative. The human interface section now has the interface overview and captions for the three mockups.
+- The data dictionary figure source was extended to alphabetical entity order with methods and method parameters.
+- The cover role spelling was aligned with the SRS (System Analyst).
+
+---
+
 ## 2026-12-02, the working SRS validated and the three SDD figures built from it
 
 - The team's working SRS (`SRS Document.md` at the root, 823 lines with 18 embedded figures) was validated end to end. The verdict: consistent, complete for the SE1 scope, with its own sequential requirement numbering, 24 FRs and 10 NFRs, matching the twelve activity diagrams and the test-case workbook.

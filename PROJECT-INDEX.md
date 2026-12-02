@@ -178,6 +178,7 @@ python 02-Diagrams/tools/build_d21.py
 | `SDD-LESSONS-GUIDE.md` | The distilled rules from every SDD lesson PDF |
 | `reference/` | Class samples and the manual template. The superseded Admin-era figures moved to `../02-Diagrams/SDD/archive/` |
 | `SAMPLE_SDD SwimLane diagrams-Page-1.drawio.png` | Reference sample, not the group's work |
+| `SDD Document.md` and `.pdf` | **The working SDD document**, completed December 2, 2026 against the professor's guidelines, with the DUCD, swimlanes, main SSD, ERD, data dictionary, class diagram, and mockups |
 | `unified_erd_and_ssd_blueprint.md` | **The unified ERD and SSD blueprint.** The proposed data design with 19 entities and the aligned SSD plan, from the group, December 2026 |
 | `ssd_group_blueprint_and_naming_guide.md` | The group-facing SSD naming guide for D2.3 |
 | `BLUEPRINT-HOLES-AND-RECONCILIATION.md` | The audit of the blueprint against SRS section 6, with the decision list |

@@ -26,6 +26,7 @@ A solution is only useful if the developers know what it looks like. From the fe
 | File | What it is |
 |---|---|
 | `SDD-LESSONS-GUIDE.md` | **The distilled rules from every lesson PDF in this folder.** Read it before drawing any SDD figure, so the PDFs never need re-reading |
+| `SDD Document.md` with `.pdf` | **The working SDD document.** The team draft completed on December 2, 2026: System Overview, the Detailed Use Case diagrams, the swimlanes, the main SSD, the ERD, the data dictionary, the class diagram, and the interface overview with mockups. The subsystem sequence diagrams are marked for SE2 |
 | `unified_erd_and_ssd_blueprint.md` | **The unified ERD and SSD blueprint.** The proposed data design (19 entities with full SQL types) and the aligned SSD plan for Authenticate Access, Manage Account, and Manage Logs. From the group, December 2026 |
 | `ssd_group_blueprint_and_naming_guide.md` | **The group-facing SSD naming guide** extracted from the blueprint. Actor names, operation signatures, parameter types, and fragment guards for D2.3 |
 | `BLUEPRINT-HOLES-AND-RECONCILIATION.md` | **The audit of the unified blueprint.** Eight divergences from the approved SRS section 6 data dictionary, two data holes (Provider, Manifest), and the decision list for the team |
@@ -52,7 +53,7 @@ Cross-checked against `../03-SRS/SRS.md` section 5.4, which is the handover list
 | D2.2 | Swimlane diagram, one per main function, six under the new model | **Two exist, November 17, 2026.** Authenticate Access, Customer and Staff/Owner, generated from the approved R-5.1a and R-5.1b activity canvases. Lanes are the actor, System, and API. The Manage Booking swimlane still uses Admin. Three swimlanes remain |
 | D2.3 | System sequence diagram, one, actor to system | **Started, November 17, 2026.** The Login SSD exists in this folder, drawn from the approved R-5.1a and R-5.1b canvases and UC-01, with the alt, opt, and retry structure of the approved flows. The remaining functions follow when their activity canvases are approved |
 | D2.4.x | Subsystem sequence diagrams | **SE2 only**, per the manual |
-| D3 | E-R diagram, crow's foot, attributes, primary key underlined | **Drafted, December 2, 2026.** The unified blueprint's ERD is extracted at `../02-Diagrams/SDD/mermaid/D3-ERD-Diagram.md`. Pending the team's reconciliation of the blueprint divergences in `BLUEPRINT-HOLES-AND-RECONCILIATION.md` before submission |
+| D3 | E-R diagram, crow's foot, attributes, primary key underlined | **In the SDD document, December 2, 2026.** The unified blueprint's ERD is extracted at `../02-Diagrams/SDD/mermaid/D3-ERD-Diagram.md`. Pending the team's reconciliation of the blueprint divergences in `BLUEPRINT-HOLES-AND-RECONCILIATION.md` before submission |
 | Table 3 | Data dictionary | Started, in SRS section 6.2 |
 | D4 | Class diagram, one only, no crow's foot, no filled or hollow arrows | Missing |
 | 5.2 | Screen mockups, Balsamiq, Figma, or Canva | Missing. Not interactive in SE1 |
