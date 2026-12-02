@@ -6,6 +6,16 @@
 
 ---
 
+## 2026-12-02, the working SRS validated and the three SDD figures built from it
+
+- The team's working SRS (`SRS Document.md` at the root, 823 lines with 18 embedded figures) was validated end to end. The verdict: consistent, complete for the SE1 scope, with its own sequential requirement numbering, 24 FRs and 10 NFRs, matching the twelve activity diagrams and the test-case workbook.
+- **Numbering discovery.** The workbook's Req notes (FR-01 to FR-25) cite THIS SRS, not the repo's older 45-FR hub. The earlier remap of the workbook to the older scheme was reverted. The workbook now cites the working SRS correctly, except the Manage Logs test cases cited FR-25, which does not exist. Fixed to FR-24, eleven cells.
+- **Three SDD figures built from the working SRS.** `02-Diagrams/SDD/mermaid/Table3-DataDictionary.md` (12 entities, every attribute with type and description), `D3-ERD-Diagram.md` (the Crow's foot ERD with 12 entities and 11 relationships), and `D4-ClassDiagram.md` (each class with stored attributes and the operations its module performs). All three supersede the earlier blueprint draft for these figures.
+- New `04-SDD/SRS-DOCUMENT-VALIDATION.md` holds the full validation findings and the project inconsistencies.
+- Flagged at the root, not moved. `SPMP Group 4.md` and `.pdf` belong with the PM.
+
+---
+
 ## 2026-12-02, the test-case workbook verified and completed
 
 - The team's drafted test-case workbook moved into `05-STP/` as `Boracay_Jade_Test_Cases.xlsx`, with the verified copy as `Boracay_Jade_Test_Cases_VERIFIED.xlsx`. 217 test cases across 14 sheets in the professor's ACTUAL FORMAT, one sheet per activity canvas.
