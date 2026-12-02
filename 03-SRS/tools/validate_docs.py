@@ -92,6 +92,8 @@ def check_punctuation(files: list[Path]) -> list[str]:
     for path in files:
         text = path.read_text(encoding="utf-8")
         for number, line in prose_lines(text):
+            if "data:image" in line:
+                continue
             for char, name in [("\u2013", "en dash"), ("\u2014", "em dash"), (";", "semicolon")]:
                 if char in line:
                     problems.append(f"{path.relative_to(BASE)}:{number}: {name}")

@@ -54,19 +54,19 @@ checks permissions, validates submitted information, and stores changes in the c
 **Detailed Use Case Diagram**   
 The Detailed Use Case diagrams provide a simple yet comprehensive insight into each specific function of the system. They serve to highlight which subfunctions each user group is able to access in a certain context   
 ![][image1]  
-*Figure D2.1.1. Detailed Use Case Diagram — Customer* 
+*Figure D2.1.1. Detailed Use Case Diagram (Customer)* 
 
 Figure 2.1.1 illustrates the functions available to the Customer. The Customer can create an account, verify their email address, log in, recover their password, and view the agency’s services. They can create, update, or cancel eligible pending booking requests. For confirmed bookings, they can submit a change or cancellation request for review. The Customer can also submit and view inquiries and manage their personal account. 
 
 ![][image2]  
-*Figure D2.1.2. Detailed Use Case Diagram — Staff* 
+*Figure D2.1.2. Detailed Use Case Diagram (Staff)* 
 
 	
 
 Figure 2.1.2 illustrates the functions available to Staff in handling the agency’s daily operations. Staff can log in, recover their password, view services, and maintain slot availability. They can approve or reject booking requests, create requests on behalf of Customers, and update or cancel confirmed bookings. Staff can also review and respond to inquiries and update their personal account details. 
 
 ![][image3]  
-*Figure D2.1.3. Detailed Use Case Diagram — Owner* 
+*Figure D2.1.3. Detailed Use Case Diagram (Owner)* 
 
 Figure 2.1.3 illustrates the functions available to the Owner. The Owner can manage service listings, review booking requests, handle confirmed bookings, and respond to Customer inquiries. The Owner can also maintain their personal account, register and manage Staff accounts, and view or download Staff activity logs. The «include» relationship shows a required step, as when Login includes Authenticate User. The extend relationship shows behavior that applies when a particular option is selected, as when the Owner chooses Download Staff Logs while viewing logs. 
 
