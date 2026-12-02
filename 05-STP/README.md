@@ -2,6 +2,8 @@
 
 Software Test Plan. The **fourth and last SE1 document**, after the SPMP, the SRS, and the SDD.
 
+**Test cases, December 2, 2026.** `Boracay_Jade_Test_Cases.xlsx` (working copy) and `Boracay_Jade_Test_Cases_VERIFIED.xlsx` (verified and corrected) hold 217 test cases across 14 sheets in the professor's ACTUAL FORMAT, one sheet per activity canvas. The traceability was remapped to the canonical SRS requirement ids, nine missing test cases were added, and the coverage report is `TEST-CASE-COVERAGE-REPORT.md`. The audit scripts live in `tools/`.
+
 ## What this folder is for
 
 The STP is a **plan**. It says what will be tested, how, by whom, and what counts as passing. The actual testing, execution, and results happen in SE2, in the Software Test Document (STD).

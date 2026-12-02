@@ -1,0 +1,284 @@
+[
+ {
+  "sheet": "Manage Booking (Customer)",
+  "tcid": "TC-BOOK-C-023",
+  "prio": "High",
+  "module": "Manage Booking - Customer",
+  "title": "Booking steps show a visible progress indicator",
+  "desc": "Verify the guided booking flow presents ordered steps and a visible progress indicator so the customer can tell how many steps remain",
+  "pre": "Customer is on the booking form with a service chosen",
+  "deps": "Booking form",
+  "steps": [
+   {
+    "n": 1,
+    "step": "Start a new booking request and fill the first step.",
+    "data": "Valid service and date",
+    "expected": "1. The form advances to the next step. 2. The progress indicator shows the current step and the remaining steps."
+   },
+   {
+    "n": 2,
+    "step": "Complete each required step and observe the indicator.",
+    "data": "Valid details per step",
+    "expected": "1. The indicator advances with every completed step. 2. No step is skipped."
+   },
+   {
+    "n": 3,
+    "step": "Submit the request.",
+    "data": "Valid complete details",
+    "expected": "1. The request is submitted with the progress indicator complete."
+   }
+  ],
+  "post": "Booking request is submitted with the progress indicator shown throughout.",
+  "req": "FR-SC-03, FR-SC-01",
+  "ref": "Manage Booking for Customer"
+ },
+ {
+  "sheet": "Manage Booking (Staff-Owner)",
+  "tcid": "TC-BOOK-A-026",
+  "prio": "High",
+  "module": "Manage Booking - Staff/Owner",
+  "title": "Availability is derived from confirmed bookings",
+  "desc": "Verify that confirming or cancelling a booking changes the remaining slot count without any manual edit",
+  "pre": "A service slot with known capacity. One pending booking exists",
+  "deps": "Confirmed booking with slots",
+  "steps": [
+   {
+    "n": 1,
+    "step": "Note the remaining slot count for the target date.",
+    "data": "Known slot capacity",
+    "expected": "1. The remaining count reflects current confirmed pax."
+   },
+   {
+    "n": 2,
+    "step": "Approve the pending booking that uses the same slot.",
+    "data": "Valid pending booking",
+    "expected": "1. The booking becomes Confirmed. 2. The remaining slot count drops by the booking pax without manual edit."
+   }
+  ],
+  "post": "Remaining slot counts update automatically from confirmed bookings.",
+  "req": "FR-SC-07, FR-SC-04",
+  "ref": "Manage Booking for Staff/Owner"
+ },
+ {
+  "sheet": "Manage Booking (Staff-Owner)",
+  "tcid": "TC-BOOK-A-027",
+  "prio": "High",
+  "module": "Manage Booking - Staff/Owner",
+  "title": "Incomplete and standby bookings dashboard tab",
+  "desc": "Verify the dashboard tab lists incomplete or standby bookings sorted by how many days the customer has been waiting",
+  "pre": "At least two incomplete bookings with different ages",
+  "deps": "Incomplete bookings",
+  "steps": [
+   {
+    "n": 1,
+    "step": "Open the bookings dashboard and switch to the incomplete or standby tab.",
+    "data": "Staff account",
+    "expected": "1. The tab lists only incomplete or standby bookings. 2. Rows are sorted by waiting days with the oldest first."
+   }
+  ],
+  "post": "The standby tab lists the oldest waiting bookings first.",
+  "req": "FR-BK-07, FR-BK-03",
+  "ref": "Manage Booking for Staff/Owner"
+ },
+ {
+  "sheet": "Manage Booking (Staff-Owner)",
+  "tcid": "TC-BOOK-A-028",
+  "prio": "Medium",
+  "module": "Manage Booking - Staff/Owner",
+  "title": "Supplier follow-up reminder after one business day",
+  "desc": "Verify the system reminds staff to follow up with a supplier when alternative arrangements remain unconfirmed after one business day",
+  "pre": "A booking with requested alternative arrangements sent to a supplier more than one business day ago",
+  "deps": "Unconfirmed supplier arrangement",
+  "steps": [
+   {
+    "n": 1,
+    "step": "Open the affected booking after the one business day threshold.",
+    "data": "Aged unconfirmed arrangement",
+    "expected": "1. The system shows a follow-up reminder for the supplier arrangement."
+   }
+  ],
+  "post": "The follow-up reminder appears after one business day.",
+  "req": "FR-UP-05",
+  "ref": "Manage Booking for Staff/Owner"
+ },
+ {
+  "sheet": "Manage Booking (Customer)",
+  "tcid": "TC-BOOK-C-024",
+  "prio": "Should",
+  "module": "Manage Booking - Customer",
+  "title": "Reservation acknowledgment summarizes saved details",
+  "desc": "Verify the acknowledgment email summarizes the details saved for staff processing",
+  "pre": "A customer submitting a complete booking request",
+  "deps": "Valid booking request",
+  "steps": [
+   {
+    "n": 1,
+    "step": "Submit a complete booking request.",
+    "data": "Valid details",
+    "expected": "1. The request is saved as Pending. 2. An acknowledgment email is sent summarizing the saved details."
+   }
+  ],
+  "post": "The acknowledgment email states the saved details.",
+  "req": "FR-UP-06",
+  "ref": "Manage Booking for Customer"
+ },
+ {
+  "sheet": "Manage Booking (Customer)",
+  "tcid": "TC-BOOK-C-025",
+  "prio": "Should",
+  "module": "Manage Booking - Customer",
+  "title": "Request under review acknowledgment with estimated time",
+  "desc": "Verify the customer receives an acknowledgment stating the request is under review with an estimated confirmation time",
+  "pre": "A customer submitting a complete booking request",
+  "deps": "Valid booking request",
+  "steps": [
+   {
+    "n": 1,
+    "step": "Submit a complete booking request.",
+    "data": "Valid details",
+    "expected": "1. An email states the request is under review. 2. The email gives an estimated time for the confirmation."
+   }
+  ],
+  "post": "The under-review acknowledgment states the estimated time.",
+  "req": "FR-UP-08",
+  "ref": "Manage Booking for Customer"
+ },
+ {
+  "sheet": "Manage Booking (Staff-Owner)",
+  "tcid": "TC-BOOK-A-029",
+  "prio": "Should",
+  "module": "Manage Booking - Staff/Owner",
+  "title": "Staff table updates automatically on customer actions",
+  "desc": "Verify the staff-side booking table updates automatically when a customer submits, reschedules, or cancels, without re-entry",
+  "pre": "A customer performs a booking action while a staff member views the table",
+  "deps": "Staff viewing the booking table",
+  "steps": [
+   {
+    "n": 1,
+    "step": "Have a customer submit, reschedule, or cancel a booking.",
+    "data": "Valid customer action",
+    "expected": "1. The staff-side booking table updates automatically. 2. Staff do not re-enter the change."
+   }
+  ],
+  "post": "The staff table reflects customer actions automatically.",
+  "req": "FR-UP-07",
+  "ref": "Manage Booking for Staff/Owner"
+ },
+ {
+  "sheet": "Manage Booking (Customer)",
+  "tcid": "TC-BOOK-C-026",
+  "prio": "Should",
+  "module": "Manage Booking - Customer",
+  "title": "Payment instructions email states methods and proof submission",
+  "desc": "Verify the confirmation email states the accepted payment methods and where to submit proof of payment",
+  "pre": "A customer with a booking that requires payment",
+  "deps": "Booking requiring payment",
+  "steps": [
+   {
+    "n": 1,
+    "step": "Reach the payment step of the booking.",
+    "data": "Valid booking",
+    "expected": "1. A confirmation email is sent. 2. It states the accepted payment methods and where to submit proof of payment."
+   }
+  ],
+  "post": "The payment instructions email names methods and the proof channel.",
+  "req": "FR-PY-03, FR-PY-02",
+  "ref": "Manage Booking for Customer"
+ },
+ {
+  "sheet": "Manage Booking (Staff-Owner)",
+  "tcid": "TC-BOOK-A-030",
+  "prio": "Should",
+  "module": "Manage Booking - Staff/Owner",
+  "title": "Color-coded pending supplier badge on the dashboard",
+  "desc": "Verify the owner sees a color-coded badge showing how long each booking has been pending supplier confirmation",
+  "pre": "Bookings pending supplier confirmation for different durations",
+  "deps": "Pending bookings",
+  "steps": [
+   {
+    "n": 1,
+    "step": "Open the owner dashboard with pending bookings.",
+    "data": "Mixed pending ages",
+    "expected": "1. Each pending booking shows a color-coded badge by pending duration. 2. A lagging booking is visible without opening it."
+   }
+  ],
+  "post": "The color-coded pending badge is visible per booking.",
+  "req": "FR-DB-02",
+  "ref": "Manage Booking for Staff/Owner"
+ },
+ {
+  "sheet": "Manage Inquiries (Customer)",
+  "tcid": "TC-INQ-C-008",
+  "prio": "Should",
+  "module": "Manage Inquiries",
+  "title": "Submit a post-trip review with rating, photo, and date",
+  "desc": "Verify a customer with a completed booking can submit a rating, a photo, and the experience date",
+  "pre": "Customer is signed in with a completed booking",
+  "deps": "Review form",
+  "steps": [
+   {
+    "n": 1,
+    "step": "Open the review form for the completed booking.",
+    "data": "Completed booking",
+    "expected": "1. The review form opens with rating, photo, and date fields."
+   },
+   {
+    "n": 2,
+    "step": "Submit a rating with a photo and the experience date.",
+    "data": "5 stars, photo, date",
+    "expected": "1. The review is saved and displayed on the service. 2. Req: FR-IQ-03"
+   }
+  ],
+  "post": "The review is saved and visible on the service.",
+  "req": "FR-IQ-03",
+  "ref": "Manage Inquiries for Customer"
+ },
+ {
+  "sheet": "Manage Booking (Staff-Owner)",
+  "tcid": "TC-BOOK-A-031",
+  "prio": "Must",
+  "module": "Manage Booking - Staff/Owner",
+  "title": "Verify hotel deposit proof and record the verifier",
+  "desc": "Verify staff can mark the hotel deposit proof as received and verified, with the verifying staff member and timestamp recorded",
+  "pre": "A booking with submitted deposit proof awaiting verification",
+  "deps": "Submitted proof",
+  "steps": [
+   {
+    "n": 1,
+    "step": "Open the booking with submitted proof and review it.",
+    "data": "Valid proof",
+    "expected": "1. The proof is displayed. 2. Marking it verified records the deposit as received with the staff member and timestamp."
+   },
+   {
+    "n": 2,
+    "step": "Check the verification record.",
+    "data": "Verified deposit",
+    "expected": "1. The verification metadata names the staff member and the time. 2. Req: FR-PY-04"
+   }
+  ],
+  "post": "The deposit verification is recorded with staff member and timestamp.",
+  "req": "FR-PY-04",
+  "ref": "Manage Booking for Staff/Owner"
+ },
+ {
+  "sheet": "Manage Booking (Customer)",
+  "tcid": "TC-BOOK-C-027",
+  "prio": "Must",
+  "module": "Manage Booking - Customer",
+  "title": "Hotel booking records the 50 percent deposit as a status only",
+  "desc": "Verify a hotel booking records the 50 percent deposit as a payment status, collects no card data, and processes no online payment",
+  "pre": "A customer booking a hotel accommodation",
+  "deps": "Hotel booking form",
+  "steps": [
+   {
+    "n": 1,
+    "step": "Complete a hotel booking and observe the deposit handling.",
+    "data": "Hotel booking",
+    "expected": "1. The booking records the 50 percent deposit as a payment status. 2. No card number or CVV field is collected anywhere. 3. Req: FR-PY-05, NFR-PRIV-02"
+   }
+  ],
+  "post": "The deposit is recorded as a status with no card data collected.",
+  "req": "FR-PY-05, NFR-PRIV-02",
+  "ref": "Manage Booking for Customer"
+ }
+]

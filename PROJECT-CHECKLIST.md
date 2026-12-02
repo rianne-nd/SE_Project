@@ -144,6 +144,15 @@ Source of truth is `03-SRS/SRS.md` section 5.4. The manual's Appendix C is the t
 
 ### 2.4 STP sections
 
+**Test cases, December 2, 2026.**
+
+- [x] Draft and verify the test-case workbook in the professor's ACTUAL FORMAT. 217 test cases across 14 sheets, remapped to the canonical SRS requirement ids, with the coverage report in 05-STP/TEST-CASE-COVERAGE-REPORT.md
+- [x] Add the nine missing test cases, FR-SC-03, FR-SC-07, FR-BK-07, FR-UP-05 to FR-UP-08, FR-PY-03, and FR-DB-02
+- [ ] Team reviews the six R-5.3c pending requirements before their test cases are written, recorded in SRS section 8.1
+- [ ] Fill the Test Design by and date fields per test case
+
+### 2.4 STP sections
+
 Full guidance is in `00-Lessons/Lesson_STP.md` and `05-STP/README.md`.
 
 - [ ] Confirm the appendix reference. The class note said "Appendix B". The VER3_2026 manual places the STP in **Appendix D** and the SRS in Appendix B
