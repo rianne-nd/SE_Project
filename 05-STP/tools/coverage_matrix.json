@@ -95,6 +95,7 @@
   "TC-BOOK-A-011",
   "TC-BOOK-A-012",
   "TC-BOOK-A-014",
+  "TC-BOOK-A-016",
   "TC-BOOK-A-017",
   "TC-INQ-C-005",
   "TC-INQ-C-006",
@@ -119,8 +120,17 @@
   "TC-AUTH-012",
   "TC-AUTH-013",
   "TC-AUTH-022",
+  "TC-SVC-A-010",
+  "TC-ACC-001",
+  "TC-ACC-002",
+  "TC-ACC-007",
+  "TC-ACC-013",
   "TC-ACC-014",
   "TC-ACC-015",
+  "TC-ACC-019",
+  "TC-ACC-021",
+  "TC-ACC-022",
+  "TC-ACC-023",
   "TC-ACC-026",
   "TC-ACC-027",
   "TC-ACC-028",
@@ -154,6 +164,8 @@
   "TC-SVC-A-013",
   "TC-SVC-A-014",
   "TC-SVC-A-015",
+  "TC-SVC-A-017",
+  "TC-SVC-A-018",
   "TC-SVC-A-019",
   "TC-BOOK-C-023",
   "TC-BOOK-A-005",
@@ -174,12 +186,31 @@
   "TC-BOOK-A-003"
  ],
  "FR-SC-04": [
+  "TC-SVC-C-006",
   "TC-SVC-C-007",
+  "TC-SVC-C-008",
+  "TC-SVC-C-009",
   "TC-SVC-A-005",
   "TC-SVC-A-006",
   "TC-SVC-A-007",
   "TC-SVC-A-008",
+  "TC-BOOK-C-013",
+  "TC-BOOK-C-015",
   "TC-BOOK-A-026"
+ ],
+ "FR-SC-07": [
+  "TC-SVC-C-006",
+  "TC-BOOK-A-015",
+  "TC-BOOK-A-026"
+ ],
+ "FR-BK-01": [
+  "TC-SVC-C-009",
+  "TC-BOOK-C-010",
+  "TC-BOOK-C-013",
+  "TC-BOOK-C-014",
+  "TC-BOOK-C-015",
+  "TC-BOOK-C-016",
+  "TC-NFR-004"
  ],
  "FR-BK-04": [
   "TC-SVC-A-003",
@@ -199,6 +230,10 @@
   "TC-BOOK-C-003",
   "TC-BOOK-C-004",
   "TC-BOOK-C-005",
+  "TC-BOOK-C-006",
+  "TC-BOOK-C-007",
+  "TC-BOOK-C-008",
+  "TC-BOOK-C-009",
   "TC-BOOK-C-022",
   "TC-BOOK-A-001",
   "TC-BOOK-A-002",
@@ -206,6 +241,11 @@
   "TC-BOOK-A-006",
   "TC-BOOK-A-007",
   "TC-BOOK-A-008",
+  "TC-BOOK-A-016",
+  "TC-BOOK-A-018",
+  "TC-BOOK-A-019",
+  "TC-BOOK-A-020",
+  "TC-BOOK-A-021",
   "TC-BOOK-A-027",
   "TC-ACC-009",
   "TC-UAT-002",
@@ -215,7 +255,15 @@
   "TC-BOOK-C-011",
   "TC-BOOK-C-012",
   "TC-BOOK-A-013",
+  "TC-ACC-001",
+  "TC-ACC-010",
+  "TC-ACC-011",
+  "TC-ACC-012",
   "TC-UAT-004"
+ ],
+ "FR-PY-05": [
+  "TC-BOOK-C-014",
+  "TC-BOOK-C-027"
  ],
  "NFR-PRIV-02": [
   "TC-BOOK-C-017",
@@ -247,9 +295,6 @@
  "FR-PY-03": [
   "TC-BOOK-C-026"
  ],
- "FR-PY-05": [
-  "TC-BOOK-C-027"
- ],
  "FR-BK-08": [
   "TC-BOOK-A-001",
   "TC-BOOK-A-022"
@@ -257,10 +302,8 @@
  "FR-BK-09": [
   "TC-BOOK-A-013",
   "TC-BOOK-A-014",
+  "TC-BOOK-A-015",
   "TC-UAT-004"
- ],
- "FR-SC-07": [
-  "TC-BOOK-A-026"
  ],
  "FR-BK-07": [
   "TC-BOOK-A-027"
@@ -298,8 +341,12 @@
  "FR-IQ-03": [
   "TC-INQ-C-008"
  ],
- "FR-BK-01": [
-  "TC-NFR-004"
+ "NFR-PRIV-01": [
+  "TC-ACC-010",
+  "TC-ACC-011"
+ ],
+ "NFR-01": [
+  "TC-NFR-001"
  ],
  "FR-IQ-04": [
   "TC-NFR-004"
@@ -315,5 +362,15 @@
  ],
  "NFR-AVAIL-01": [
   "TC-NFR-010"
+ ],
+ "NFR-04": [
+  "TC-NFR-011"
+ ],
+ "NFR-08": [
+  "TC-NFR-011"
+ ],
+ "NFR-11": [
+  "TC-NFR-025",
+  "TC-NFR-026"
  ]
 }

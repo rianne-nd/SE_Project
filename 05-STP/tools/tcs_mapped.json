@@ -1668,7 +1668,7 @@
   "post": "The selected slot can proceed to booking.",
   "desc": "This test verifies the system's expected behavior for the scenario: Accept a slot when requested guests equal remaining capacity.",
   "deps": "Remaining capacity 2; requested guests 2.",
-  "canonical": []
+  "canonical": "FR-SC-04, FR-SC-07"
  },
  {
   "sheet": "Manage Services (Customer)",
@@ -1768,7 +1768,7 @@
   "post": "The system does not accept a quantity above remaining capacity.",
   "desc": "This test verifies the system's expected behavior for the scenario: Prevent selection when requested guests exceed remaining capacity.",
   "deps": "Remaining 2; requested 3.",
-  "canonical": []
+  "canonical": "FR-SC-04"
  },
  {
   "sheet": "Manage Services (Customer)",
@@ -1818,7 +1818,7 @@
   "post": "The booking page retains the selected service and slot.",
   "desc": "This test verifies the system's expected behavior for the scenario: Carry selected service and slot into booking.",
   "deps": "Service, future date, time, guest count.",
-  "canonical": []
+  "canonical": "FR-SC-04, FR-BK-01"
  },
  {
   "sheet": "Manage Services (Staff-Owner)",
@@ -2280,7 +2280,7 @@
   "post": "Existing bookings are not silently affected.",
   "desc": "This test verifies the system's expected behavior for the scenario: Require confirmation when marking Full affects confirmed bookings.",
   "deps": "Slot with confirmed bookings.",
-  "canonical": []
+  "canonical": "FR-SC-06, FR-SC-07"
  },
  {
   "sheet": "Manage Services (Staff-Owner)",
@@ -2330,7 +2330,7 @@
   "post": "Only Owner can administer service records.",
   "desc": "This test verifies the system's expected behavior for the scenario: Prevent Staff from administering service records.",
   "deps": "Staff account; Owner-only service actions.",
-  "canonical": []
+  "canonical": "FR-AC-03"
  },
  {
   "sheet": "Manage Services (Staff-Owner)",
@@ -2687,7 +2687,7 @@
   "post": "Service no longer appears in active records.",
   "desc": "This test verifies the system's expected behavior for the scenario: Delete a service with no associated bookings after confirmation.",
   "deps": "Service record with no bookings.",
-  "canonical": []
+  "canonical": "FR-SC-01"
  },
  {
   "sheet": "Manage Services (Staff-Owner)",
@@ -2736,7 +2736,7 @@
   "post": "Service is archived and booking history is retained.",
   "desc": "This test verifies the system's expected behavior for the scenario: Archive a service with existing bookings instead of deleting it.",
   "deps": "Service linked to booking history.",
-  "canonical": []
+  "canonical": "FR-SC-01"
  },
  {
   "sheet": "Manage Services (Staff-Owner)",
@@ -3095,7 +3095,7 @@
   "post": "Customer can view their own confirmed bookings.",
   "desc": "This test verifies the system's expected behavior for the scenario: View confirmed bookings.",
   "deps": "Customer account with confirmed reservation.",
-  "canonical": []
+  "canonical": "FR-BK-03"
  },
  {
   "sheet": "Manage Booking (Customer)",
@@ -3144,7 +3144,7 @@
   "post": "Change request is pending for Staff/Owner review; original booking remains unchanged.",
   "desc": "This test verifies the system's expected behavior for the scenario: Submit a change request for a confirmed booking.",
   "deps": "Confirmed booking; revised schedule, guest count, or service.",
-  "canonical": []
+  "canonical": "FR-BK-03"
  },
  {
   "sheet": "Manage Booking (Customer)",
@@ -3193,7 +3193,7 @@
   "post": "Original confirmed booking remains unchanged pending review.",
   "desc": "This test verifies the system's expected behavior for the scenario: Submit a cancellation request for a confirmed booking.",
   "deps": "Confirmed booking; cancellation reason.",
-  "canonical": []
+  "canonical": "FR-BK-03"
  },
  {
   "sheet": "Manage Booking (Customer)",
@@ -3242,7 +3242,7 @@
   "post": "Original confirmed booking remains unchanged.",
   "desc": "This test verifies the system's expected behavior for the scenario: Cancel a confirmed-booking change request before submission.",
   "deps": "Proposed change details.",
-  "canonical": []
+  "canonical": "FR-BK-03"
  },
  {
   "sheet": "Manage Booking (Customer)",
@@ -3291,7 +3291,7 @@
   "post": "Booking form uses the stored Customer contact information.",
   "desc": "This test verifies the system's expected behavior for the scenario: Use contact information already stored in the profile.",
   "deps": "Complete Customer profile.",
-  "canonical": []
+  "canonical": "FR-BK-01"
  },
  {
   "sheet": "Manage Booking (Customer)",
@@ -3448,7 +3448,7 @@
   "post": "Selected activity appears in the itinerary.",
   "desc": "This test verifies the system's expected behavior for the scenario: Add an available activity to the itinerary.",
   "deps": "Activity; future date; time; guest count within capacity.",
-  "canonical": []
+  "canonical": "FR-BK-01, FR-SC-04"
  },
  {
   "sheet": "Manage Booking (Customer)",
@@ -3497,7 +3497,7 @@
   "post": "The itinerary contains the selected room information.",
   "desc": "This test verifies the system's expected behavior for the scenario: Enter room type, room quantity, and guests per room for a stay.",
   "deps": "Hotel stay; room type; room quantity; guests per room.",
-  "canonical": []
+  "canonical": "FR-BK-01, FR-PY-05"
  },
  {
   "sheet": "Manage Booking (Customer)",
@@ -3547,7 +3547,7 @@
   "post": "The unavailable activity is not added to the itinerary.",
   "desc": "This test verifies the system's expected behavior for the scenario: Prevent adding an activity when capacity is insufficient.",
   "deps": "Remaining 2; requested 3.",
-  "canonical": []
+  "canonical": "FR-BK-01, FR-SC-04"
  },
  {
   "sheet": "Manage Booking (Customer)",
@@ -3596,7 +3596,7 @@
   "post": "The itinerary contains both selected activities and retains the Customer's selections.",
   "desc": "This test verifies the system's expected behavior for the scenario: Add multiple activities to the itinerary.",
   "deps": "Activity A and Activity B.",
-  "canonical": []
+  "canonical": "FR-BK-01"
  },
  {
   "sheet": "Manage Booking (Customer)",
@@ -4690,7 +4690,7 @@
   "post": "Booking cannot proceed through insufficient-capacity slot.",
   "desc": "This test verifies the system's expected behavior for the scenario: Prevent a staff-created booking from exceeding capacity.",
   "deps": "Remaining 2; requested 3.",
-  "canonical": []
+  "canonical": "FR-BK-09, FR-SC-07"
  },
  {
   "sheet": "Manage Booking (Staff-Owner)",
@@ -4739,7 +4739,7 @@
   "post": "Confirmed booking and capacity are updated consistently.",
   "desc": "This test verifies the system's expected behavior for the scenario: Edit a confirmed booking with valid changes.",
   "deps": "Valid revised schedule or guest count.",
-  "canonical": []
+  "canonical": "FR-BK-03, FR-UP-09"
  },
  {
   "sheet": "Manage Booking (Staff-Owner)",
@@ -4839,7 +4839,7 @@
   "post": "Booking is cancelled, capacity released, and Customer notified.",
   "desc": "This test verifies the system's expected behavior for the scenario: Cancel a confirmed booking with reason and confirmation.",
   "deps": "Cancellation reason.",
-  "canonical": []
+  "canonical": "FR-BK-03"
  },
  {
   "sheet": "Manage Booking (Staff-Owner)",
@@ -4888,7 +4888,7 @@
   "post": "Booking remains Confirmed and capacity remains reserved.",
   "desc": "This test verifies the system's expected behavior for the scenario: Keep confirmed booking when cancellation is declined.",
   "deps": "Confirmed booking.",
-  "canonical": []
+  "canonical": "FR-BK-03"
  },
  {
   "sheet": "Manage Booking (Staff-Owner)",
@@ -4937,7 +4937,7 @@
   "post": "Booking is recorded as Done.",
   "desc": "This test verifies the system's expected behavior for the scenario: Mark completed service booking as Done.",
   "deps": "Completed booking.",
-  "canonical": []
+  "canonical": "FR-BK-03"
  },
  {
   "sheet": "Manage Booking (Staff-Owner)",
@@ -4986,7 +4986,7 @@
   "post": "Booking remains in its appropriate status.",
   "desc": "This test verifies the system's expected behavior for the scenario: Do not mark an uncompleted service booking as Done.",
   "deps": "Uncompleted confirmed booking.",
-  "canonical": []
+  "canonical": "FR-BK-03"
  },
  {
   "sheet": "Manage Booking (Staff-Owner)",
@@ -6530,7 +6530,7 @@
   "post": "Customer can view their own account.",
   "desc": "This test verifies the system's expected behavior for the scenario: View Customer's own personal account details.",
   "deps": "Customer test profile.",
-  "canonical": []
+  "canonical": "FR-AC-03, FR-AC-04"
  },
  {
   "sheet": "Manage Account (Customer)",
@@ -6579,7 +6579,7 @@
   "post": "Customer profile reflects saved values.",
   "desc": "This test verifies the system's expected behavior for the scenario: Update permitted Customer profile details.",
   "deps": "Revised name and contact number.",
-  "canonical": []
+  "canonical": "FR-AC-03"
  },
  {
   "sheet": "Manage Account (Customer)",
@@ -6835,7 +6835,7 @@
   "post": "Existing password remains unchanged.",
   "desc": "This test verifies the system's expected behavior for the scenario: Validate Customer password rules and confirmation.",
   "deps": "Invalid password; mismatched confirmation.",
-  "canonical": []
+  "canonical": "FR-AC-03"
  },
  {
   "sheet": "Manage Account (Customer)",
@@ -6882,7 +6882,7 @@
   "post": "Password is not changed without current-password validation.",
   "desc": "This test verifies the system's expected behavior for the scenario: Require current password for Customer password change.",
   "deps": "Current password; new password; confirmation.",
-  "canonical": []
+  "canonical": "FR-AC-03"
  },
  {
   "sheet": "Manage Account (Customer)",
@@ -6982,7 +6982,7 @@
   "post": "Account and booking records remain intact.",
   "desc": "This test verifies the system's expected behavior for the scenario: Block Customer account deletion when confirmed bookings exist.",
   "deps": "Customer account with confirmed booking.",
-  "canonical": []
+  "canonical": "FR-AC-04, NFR-PRIV-01"
  },
  {
   "sheet": "Manage Account (Customer)",
@@ -7031,7 +7031,7 @@
   "post": "Account is deleted only when restrictions are satisfied.",
   "desc": "This test verifies the system's expected behavior for the scenario: Delete eligible Customer account and anonymize required logs.",
   "deps": "Eligible Customer account.",
-  "canonical": []
+  "canonical": "FR-AC-04, NFR-PRIV-01"
  },
  {
   "sheet": "Manage Account (Customer)",
@@ -7080,7 +7080,7 @@
   "post": "Customer account remains active.",
   "desc": "This test verifies the system's expected behavior for the scenario: Cancel Customer account deletion.",
   "deps": "Eligible Customer account.",
-  "canonical": []
+  "canonical": "FR-AC-04"
  },
  {
   "sheet": "Manage Account (Staff)",
@@ -7129,7 +7129,7 @@
   "post": "Staff can view their own profile.",
   "desc": "This test verifies the system's expected behavior for the scenario: View Staff member's own profile.",
   "deps": "Staff test account.",
-  "canonical": []
+  "canonical": "FR-AC-03"
  },
  {
   "sheet": "Manage Account (Staff)",
@@ -7436,7 +7436,7 @@
   "post": "Password is changed and security response is completed.",
   "desc": "This test verifies the system's expected behavior for the scenario: Change Staff password with correct current password.",
   "deps": "Correct current password; valid new password; second active session; test inbox.",
-  "canonical": []
+  "canonical": "FR-AC-03"
  },
  {
   "sheet": "Manage Account (Staff)",
@@ -7537,7 +7537,7 @@
   "post": "Staff can update only their own permitted account information.",
   "desc": "This test verifies the system's expected behavior for the scenario: Prevent Staff from managing another account or deleting an account.",
   "deps": "Another account ID.",
-  "canonical": []
+  "canonical": "FR-AC-03"
  },
  {
   "sheet": "Manage Account (Owner)",
@@ -7586,7 +7586,7 @@
   "post": "Owner profile reflects the saved changes.",
   "desc": "This test verifies the system's expected behavior for the scenario: View and update Owner personal account.",
   "deps": "Owner profile; revised permitted details.",
-  "canonical": []
+  "canonical": "FR-AC-03"
  },
  {
   "sheet": "Manage Account (Owner)",
@@ -7635,7 +7635,7 @@
   "post": "Owner password is changed and security response is completed.",
   "desc": "This test verifies the system's expected behavior for the scenario: Change Owner password with current-password validation.",
   "deps": "Current password; valid new password; second active session; test inbox.",
-  "canonical": []
+  "canonical": "FR-AC-03"
  },
  {
   "sheet": "Manage Account (Owner)",
@@ -7733,7 +7733,7 @@
   "post": "Owner email is updated only after required verification.",
   "desc": "This test verifies the system's expected behavior for the scenario: Verify Owner email-change requirements.",
   "deps": "Unique new email; current password; test inbox.",
-  "canonical": []
+  "canonical": "FR-AC-03"
  },
  {
   "sheet": "Manage Account (Owner)",
@@ -8753,7 +8753,9 @@
   "post": "Users can identify main actions and navigate the system consistently.",
   "desc": "This test verifies the system's expected behavior for the scenario: Check consistent navigation, labels, and action placement.",
   "deps": "Representative screens for each role.",
-  "canonical": []
+  "canonical": [
+   "NFR-01"
+  ]
  },
  {
   "sheet": "Non-Functional",
@@ -9270,7 +9272,10 @@
   "post": "Email outcomes are distinguishable.",
   "desc": "This test verifies the system's expected behavior for the scenario: Distinguish failed email attempts from successful sends.",
   "deps": "Successful and failed email scenarios.",
-  "canonical": []
+  "canonical": [
+   "NFR-04",
+   "NFR-08"
+  ]
  },
  {
   "sheet": "Non-Functional",
@@ -9986,7 +9991,9 @@
   "post": "Principal forms support readable labels and logical keyboard navigation.",
   "desc": "This test verifies the system's expected behavior for the scenario: Check keyboard navigation and readable form labels.",
   "deps": "Keyboard and browser.",
-  "canonical": []
+  "canonical": [
+   "NFR-11"
+  ]
  },
  {
   "sheet": "Non-Functional",
@@ -10035,7 +10042,9 @@
   "post": "Statuses and errors can be distinguished without relying only on color.",
   "desc": "This test verifies the system's expected behavior for the scenario: Ensure status and error indicators are not color-only.",
   "deps": "Customer and administrative views.",
-  "canonical": []
+  "canonical": [
+   "NFR-11"
+  ]
  },
  {
   "sheet": "Non-Functional",

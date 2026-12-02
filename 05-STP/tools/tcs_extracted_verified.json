@@ -1559,7 +1559,10 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-SC-04",
+   "FR-SC-07"
+  ],
   "refs": [],
   "title": "Accept a slot when requested guests equal remaining capacity",
   "prio": "High",
@@ -1653,7 +1656,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-SC-04"
+  ],
   "refs": [],
   "title": "Prevent selection when requested guests exceed remaining capacity",
   "prio": "High",
@@ -1699,7 +1704,10 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-01",
+   "FR-SC-04"
+  ],
   "refs": [],
   "title": "Carry selected service and slot into booking",
   "prio": "Medium",
@@ -2180,7 +2188,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-AC-03"
+  ],
   "refs": [],
   "title": "Prevent Staff from administering service records",
   "prio": "High",
@@ -2512,7 +2522,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-SC-01"
+  ],
   "refs": [],
   "title": "Delete a service with no associated bookings after confirmation",
   "prio": "Medium",
@@ -2558,7 +2570,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-SC-01"
+  ],
   "refs": [],
   "title": "Archive a service with existing bookings instead of deleting it",
   "prio": "High",
@@ -2895,7 +2909,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-03"
+  ],
   "refs": [],
   "title": "View confirmed bookings",
   "prio": "Medium",
@@ -2941,7 +2957,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-03"
+  ],
   "refs": [],
   "title": "Submit a change request for a confirmed booking",
   "prio": "Medium",
@@ -2987,7 +3005,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-03"
+  ],
   "refs": [],
   "title": "Submit a cancellation request for a confirmed booking",
   "prio": "High",
@@ -3033,7 +3053,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-03"
+  ],
   "refs": [],
   "title": "Cancel a confirmed-booking change request before submission",
   "prio": "High",
@@ -3079,7 +3101,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-01"
+  ],
   "refs": [],
   "title": "Use contact information already stored in the profile",
   "prio": "Medium",
@@ -3226,7 +3250,10 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-01",
+   "FR-SC-04"
+  ],
   "refs": [],
   "title": "Add an available activity to the itinerary",
   "prio": "Medium",
@@ -3272,7 +3299,10 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-01",
+   "FR-PY-05"
+  ],
   "refs": [],
   "title": "Enter room type, room quantity, and guests per room for a stay",
   "prio": "Medium",
@@ -3318,7 +3348,10 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-01",
+   "FR-SC-04"
+  ],
   "refs": [],
   "title": "Prevent adding an activity when capacity is insufficient",
   "prio": "High",
@@ -3364,7 +3397,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-01"
+  ],
   "refs": [],
   "title": "Add multiple activities to the itinerary",
   "prio": "Medium",
@@ -4522,7 +4557,10 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-09",
+   "FR-SC-07"
+  ],
   "refs": [],
   "title": "Prevent a staff-created booking from exceeding capacity",
   "prio": "High",
@@ -4568,7 +4606,10 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-03",
+   "FR-UP-09"
+  ],
   "refs": [],
   "title": "Edit a confirmed booking with valid changes",
   "prio": "Medium",
@@ -4662,7 +4703,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-03"
+  ],
   "refs": [],
   "title": "Cancel a confirmed booking with reason and confirmation",
   "prio": "High",
@@ -4708,7 +4751,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-03"
+  ],
   "refs": [],
   "title": "Keep confirmed booking when cancellation is declined",
   "prio": "High",
@@ -4754,7 +4799,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-03"
+  ],
   "refs": [],
   "title": "Mark completed service booking as Done",
   "prio": "Medium",
@@ -4800,7 +4847,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-BK-03"
+  ],
   "refs": [],
   "title": "Do not mark an uncompleted service booking as Done",
   "prio": "Medium",
@@ -6439,7 +6488,10 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-AC-03",
+   "FR-AC-04"
+  ],
   "refs": [],
   "title": "View Customer's own personal account details",
   "prio": "Medium",
@@ -6485,7 +6537,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-AC-03"
+  ],
   "refs": [],
   "title": "Update permitted Customer profile details",
   "prio": "Medium",
@@ -6726,7 +6780,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-AC-03"
+  ],
   "refs": [],
   "title": "Validate Customer password rules and confirmation",
   "prio": "High",
@@ -6866,7 +6922,10 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-AC-04",
+   "NFR-PRIV-01"
+  ],
   "refs": [],
   "title": "Block Customer account deletion when confirmed bookings exist",
   "prio": "Medium",
@@ -6912,7 +6971,10 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-AC-04",
+   "NFR-PRIV-01"
+  ],
   "refs": [],
   "title": "Delete eligible Customer account and anonymize required logs",
   "prio": "Medium",
@@ -6958,7 +7020,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-AC-04"
+  ],
   "refs": [],
   "title": "Cancel Customer account deletion",
   "prio": "High",
@@ -7004,7 +7068,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-AC-03"
+  ],
   "refs": [],
   "title": "View Staff member's own profile",
   "prio": "Medium",
@@ -7291,7 +7357,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-AC-03"
+  ],
   "refs": [],
   "title": "Change Staff password with correct current password",
   "prio": "High",
@@ -7385,7 +7453,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-AC-03"
+  ],
   "refs": [],
   "title": "Prevent Staff from managing another account or deleting an account",
   "prio": "High",
@@ -7431,7 +7501,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-AC-03"
+  ],
   "refs": [],
   "title": "View and update Owner personal account",
   "prio": "Medium",
@@ -7477,7 +7549,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "FR-AC-03"
+  ],
   "refs": [],
   "title": "Change Owner password with current-password validation",
   "prio": "High",
@@ -8538,7 +8612,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "NFR-01"
+  ],
   "refs": [],
   "title": "Check consistent navigation, labels, and action placement",
   "prio": "Medium",
@@ -9017,7 +9093,10 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "NFR-04",
+   "NFR-08"
+  ],
   "refs": [],
   "title": "Distinguish failed email attempts from successful sends",
   "prio": "High",
@@ -9679,7 +9758,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "NFR-11"
+  ],
   "refs": [],
   "title": "Check keyboard navigation and readable form labels",
   "prio": "Medium",
@@ -9725,7 +9806,9 @@
     "expected": ""
    }
   ],
-  "reqs": [],
+  "reqs": [
+   "NFR-11"
+  ],
   "refs": [],
   "title": "Ensure status and error indicators are not color-only",
   "prio": "Medium",
